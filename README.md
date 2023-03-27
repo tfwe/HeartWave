@@ -10,7 +10,9 @@ Before you start: `git pull` (to get the most up to date versions first)
 When you're done working:
 
 `git add .` (if you created any new files)
+
 `git commit .`
+
 `git push`
   
 pushing will ask you for your username and password

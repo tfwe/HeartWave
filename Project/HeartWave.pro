@@ -22,7 +22,7 @@ SOURCES += \
     qcustomplot.cpp
 
 HEADERS += \
-    dataCollector.h
+    dataCollector.h \
     mainwindow.h \
     qcustomplot.h
 

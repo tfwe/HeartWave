@@ -7,12 +7,35 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // make the three coloured rectangles
     redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::red));
     blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::blue));
     greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::green));
     ui->redRect->setScene(&redScene);
     ui->blueRect->setScene(&blueScene);
     ui->greenRect->setScene(&greenScene);
+
+    // setup buttons
+    ui->returnArrow->setIcon(QIcon(":/icons/return"));
+    ui->returnArrow->setIconSize(QSize(64, 64));
+    ui->upArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->upArrow->setIconSize(QSize(64, 64));
+    ui->leftArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->leftArrow->setIconSize(QSize(64, 64));
+    ui->downArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->downArrow->setIconSize(QSize(64, 64));
+    ui->rightArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->rightArrow->setIconSize(QSize(64, 64));
+    ui->circleButton->setIcon(QIcon(":/icons/circle"));
+    ui->circleButton->setIconSize(QSize(64, 64));
+    ui->powerButton->setIcon(QIcon(":/icons/power"));
+    ui->powerButton->setIconSize(QSize(64, 64));
+
+    // setup icons that are not buttons
+    ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
+    ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
+    ui->heart->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
+
 
 // if it hangs the first time you try to build, comment out from here
     // generate some data:

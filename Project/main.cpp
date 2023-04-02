@@ -9,7 +9,7 @@ int main(int argc, char *argv[])
     QApplication app( argc, argv );
 
     // Load an application style
-    QFile styleFile( ":rstyle.qss" );
+    QFile styleFile( ":/qss/style" );
     styleFile.open( QFile::ReadOnly );
 
     // Apply the loaded stylesheet

@@ -36,6 +36,11 @@ MainWindow::MainWindow(QWidget *parent)
     ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
     ui->heart->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
 
+    // setup icons that are not buttons
+    ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
+    ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
+    ui->heart->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
+
 
 // if it hangs the first time you try to build, comment out from here
     // generate some data:

@@ -1,6 +1,6 @@
-QT       += core gui
+QT += core gui
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets printsupport
 
 CONFIG += c++11
 
@@ -16,16 +16,21 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    dataCollector.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    qcustomplot.cpp \
+
 
 HEADERS += \
-    dataCollector.h \
+    mainwindow.h \
+    qcustomplot.h \
     mainwindow.h
 
 FORMS += \
     mainwindow.ui
+
+RESOURCES += \
+    resources/style/style.qss
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

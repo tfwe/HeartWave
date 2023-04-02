@@ -14,7 +14,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->blueRect->setScene(&blueScene);
     ui->greenRect->setScene(&greenScene);
 
-
+// if it hangs the first time you try to build, comment out from here
     // generate some data:
     QVector<double> x(101), y(101); // initialize with entries 0..100
     for (int i=0; i<101; ++i)
@@ -32,6 +32,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->graph->xAxis->setRange(-1, 1);
     ui->graph->yAxis->setRange(0, 1);
     ui->graph->replot();
+// to here. then build once, uncomment and build again
 }
 
 MainWindow::~MainWindow()

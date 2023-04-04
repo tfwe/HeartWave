@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/qss">
+        <file alias="style">qss/styles.qss</file>
+    </qresource>
+    <qresource prefix="/img">
+        <file>img/001-power-button.png</file>
+        <file>img/002-heart-attack.png</file>
+        <file>img/003-right-arrow.png</file>
+        <file>img/004-return.png</file>
+        <file>img/005-phone.png</file>
+        <file>img/006-dry-clean.png</file>
+        <file>img/007-battery-status.png</file>
+        <file>img/008-battery-status-1.png</file>
+        <file>img/009-battery-status-full.png</file>
+        <file>img/010-battery-status-2.png</file>
+    </qresource>
+</RCC>

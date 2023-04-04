@@ -16,21 +16,21 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    dataCollector.cpp \
     main.cpp \
     mainwindow.cpp \
-    qcustomplot.cpp \
-
+    qcustomplot.cpp
 
 HEADERS += \
+    dataCollector.h \
     mainwindow.h \
-    qcustomplot.h \
-    mainwindow.h
+    qcustomplot.h
 
 FORMS += \
     mainwindow.ui
 
 RESOURCES += \
-    resources/style/style.qss
+    resources/resources.qrc
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

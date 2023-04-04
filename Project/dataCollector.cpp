@@ -8,7 +8,7 @@ dataCollector::dataCollector(){
     generator = new QRandomGenerator();
     numDataPoints = 0;
     arraySize = 20;
-    HRVData = new float[arraySize];
+    HRVData = new float[arraySize]; // why not use vectors?
 }
 
 //Timer start
@@ -19,7 +19,7 @@ void dataCollector::startTimer(){
 
 //resize data array if needed. Then add new random float to array.
 void dataCollector::getData(){
-    if(numDataPoints >= arraySize){
+    if(numDataPoints >= arraySize){ // not needed with vectors
         resizeArray();
     }
 
@@ -29,7 +29,7 @@ void dataCollector::getData(){
 }
 
 //Doubles array size.
-void dataCollector::resizeArray(){
+void dataCollector::resizeArray(){ // not needed with vectors
     float* newArray = new float[arraySize*2];
 
     memcpy( newArray, HRVData, arraySize * sizeof(float) );

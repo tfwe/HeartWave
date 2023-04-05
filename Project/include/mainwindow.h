@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QGraphicsScene>
 #include <QGraphicsView>
+#include <QGroupBox>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -17,11 +18,19 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+    /** SLOTS **/
+    void powerOn();
+    void powerOff();
+
 private:
     Ui::MainWindow *ui;
     QGraphicsScene redScene;
     QGraphicsScene blueScene;
     QGraphicsScene greenScene;
+
+    bool on = false; // is the device on or off
+    QWidget* currentScreen;
+
 
 
 };

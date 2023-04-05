@@ -8,4 +8,15 @@ QPushButton, QGroupBox, QGraphicsView {
     border: 0;
 }
 
+QGroupBox {
+    border: 2px solid black;
+}
 
+QPushButton#menuButton {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel {
+    font-size: 16px;
+}

@@ -15,51 +15,49 @@ MainWindow::MainWindow(QWidget *parent)
     ui->blueRect->setScene(&blueScene);
     ui->greenRect->setScene(&greenScene);
 
-    // setup buttons
+    // setup buttons/icons off screen
     ui->returnArrow->setIcon(QIcon(":/icons/return"));
     ui->returnArrow->setIconSize(QSize(64, 64));
-    ui->upArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->upArrow->setIcon(QIcon(":/icons/up"));
     ui->upArrow->setIconSize(QSize(64, 64));
-    ui->leftArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->leftArrow->setIcon(QIcon(":/icons/left"));
     ui->leftArrow->setIconSize(QSize(64, 64));
-    ui->downArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->downArrow->setIcon(QIcon(":/icons/down"));
     ui->downArrow->setIconSize(QSize(64, 64));
-    ui->rightArrow->setIcon(QIcon(":/icons/arrow"));
+    ui->rightArrow->setIcon(QIcon(":/icons/right"));
     ui->rightArrow->setIconSize(QSize(64, 64));
     ui->circleButton->setIcon(QIcon(":/icons/circle"));
     ui->circleButton->setIconSize(QSize(64, 64));
     ui->powerButton->setIcon(QIcon(":/icons/power"));
     ui->powerButton->setIconSize(QSize(64, 64));
-
-    // setup icons that are not buttons
     ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
-    ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
-    ui->heart->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
 
 
-// if it hangs the first time you try to build, comment out from here
-    // generate some data:
-    QVector<double> x(101), y(101); // initialize with entries 0..100
-    for (int i=0; i<101; ++i)
-    {
-      x[i] = i/50.0 - 1; // x goes from -1 to 1
-      y[i] = x[i]*x[i]; // let's plot a quadratic function
-    }
-    // create graph and assign data to it:
-    ui->graph->addGraph();
-    ui->graph->graph(0)->setData(x, y);
-    // give the axes some labels:
-    ui->graph->xAxis->setLabel("x");
-    ui->graph->yAxis->setLabel("y");
-    // set axes ranges, so we see all data:
-    ui->graph->xAxis->setRange(-1, 1);
-    ui->graph->yAxis->setRange(0, 1);
-    ui->graph->replot();
-// to here. then build once, uncomment and build again
+    // setup slots & signals
+    connect(ui->powerButton, &QPushButton::clicked, this,
+            [this]{ if (on) { this->powerOff(); }
+                    else { this->powerOn(); } });
+
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+
 }
 
+
+
+/** SLOTS **/
+
+void MainWindow::powerOn() {
+    //emptyScreen->hide();
+
+    //currentScreen = static_cast<QWidget*>(session);
+    on = true;
+}
+
+void MainWindow::powerOff() {
+    //currentScreen->hide();
+    on = false;
+}

@@ -8,8 +8,8 @@ QPushButton, QGroupBox, QGraphicsView {
     border: 0;
 }
 
-QGroupBox {
-    border: 2px solid black;
+QStackedWidget {
+    border: 1px solid black;
 }
 
 QPushButton#menuButton {

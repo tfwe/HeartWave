@@ -670,9 +670,9 @@
            </palette>
           </property>
           <property name="currentIndex">
-           <number>3</number>
+           <number>1</number>
           </property>
-          <widget class="QWidget" name="blankScreen" native="true"/>
+          <widget class="QWidget" name="blankScreen"/>
           <widget class="QWidget" name="menu">
            <layout class="QGridLayout" name="gridLayout_2">
             <item row="0" column="0">

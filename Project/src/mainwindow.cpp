@@ -6,6 +6,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ui->screen->setCurrentWidget(ui->blankScreen);
 
     // make the three coloured rectangles
     redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::red));
@@ -34,9 +35,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     // setup slots & signals
-    connect(ui->powerButton, &QPushButton::clicked, this,
-            [this]{ if (on) { this->powerOff(); }
-                    else { this->powerOn(); } });
+    connect(ui->powerButton, &QPushButton::clicked, this, &MainWindow::changePowerStatus);
 
 }
 
@@ -50,14 +49,13 @@ MainWindow::~MainWindow()
 
 /** SLOTS **/
 
-void MainWindow::powerOn() {
-    //emptyScreen->hide();
-
-    //currentScreen = static_cast<QWidget*>(session);
-    on = true;
-}
-
-void MainWindow::powerOff() {
-    //currentScreen->hide();
-    on = false;
+void MainWindow::changePowerStatus() {
+    if (on) { // device is on --> turn off device
+        on = false;
+        ui->screen->setCurrentWidget(ui->blankScreen);
+    }
+    else { // device is off --> turn on device
+        on = true;
+        ui->screen->setCurrentWidget(ui->menu);
+    }
 }

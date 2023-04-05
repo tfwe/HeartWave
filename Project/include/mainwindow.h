@@ -5,6 +5,7 @@
 #include <QGraphicsScene>
 #include <QGraphicsView>
 #include <QGroupBox>
+#include <QDebug>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -19,8 +20,7 @@ public:
     ~MainWindow();
 
     /** SLOTS **/
-    void powerOn();
-    void powerOff();
+    void changePowerStatus();
 
 private:
     Ui::MainWindow *ui;

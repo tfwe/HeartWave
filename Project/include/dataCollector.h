@@ -2,6 +2,7 @@
 #define DATACOLLECTOR_H
 
 #include <QTimer>
+#include <QVector>
 #include <QRandomGenerator>
 
 class dataCollector : public QObject{
@@ -9,13 +10,11 @@ class dataCollector : public QObject{
     public:
         dataCollector();
         void startTimer();
-        void resizeArray();
 
         QTimer *timer;
         QRandomGenerator* generator;
         int numDataPoints;
-        int arraySize;
-        float* HRVData;
+        QVector<float> HRVData;
 
     public slots:
         void getData();

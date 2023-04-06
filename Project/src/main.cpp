@@ -1,5 +1,4 @@
-#include "mainwindow.h"
-#include "dataCollector.h"
+#include "../include/mainwindow.h"
 
 #include <QApplication>
 #include <QFile>

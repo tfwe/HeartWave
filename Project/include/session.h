@@ -9,6 +9,7 @@ class Session : public QObject
 public:
     explicit Session(QObject *parent = nullptr);
 
+    //% time in different coherance levels. average coerance, length of session, achievement score.
 
 public slots:
     void arrowPressed(QString);

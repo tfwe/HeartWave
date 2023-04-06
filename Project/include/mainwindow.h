@@ -5,7 +5,11 @@
 #include <QGraphicsScene>
 #include <QGraphicsView>
 #include <QGroupBox>
-#include <QDebug>
+
+#include "menu.h"
+#include "session.h"
+#include "settings.h"
+#include "history.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -19,8 +23,13 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+    void initializeMenu();
+
+
     /** SLOTS **/
     void changePowerStatus();
+    void arrowPressed(QString);
+
 
 private:
     Ui::MainWindow *ui;
@@ -28,8 +37,15 @@ private:
     QGraphicsScene blueScene;
     QGraphicsScene greenScene;
 
+    Menu* menu;
+    Session* session;
+    Settings* settings;
+    History* history;
+
     bool on = false; // is the device on or off
-    QWidget* currentScreen;
+    int batteryLevel = 100; // when it drops to 0 device powers off and can't be powered back on until plugged in to charge
+
+
 
 
 

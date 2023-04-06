@@ -4,6 +4,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , menu(new Menu)
 {
     ui->setupUi(this);
     ui->screen->setCurrentWidget(ui->blankScreen);
@@ -32,10 +33,22 @@ MainWindow::MainWindow(QWidget *parent)
     ui->powerButton->setIcon(QIcon(":/icons/power"));
     ui->powerButton->setIconSize(QSize(64, 64));
     ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
+    ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
+    ui->heart->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
+
+
 
 
     // setup slots & signals
     connect(ui->powerButton, &QPushButton::clicked, this, &MainWindow::changePowerStatus);
+    connect(ui->downArrow, &QPushButton::clicked,
+            [this] { this->arrowPressed("Down"); });
+    connect(ui->upArrow, &QPushButton::clicked,
+            [this] { this->arrowPressed("Up"); });
+    connect(ui->leftArrow, &QPushButton::clicked,
+            [this] { this->arrowPressed("Left"); });
+    connect(ui->rightArrow, &QPushButton::clicked,
+            [this] { this->arrowPressed("Right"); });
 
 }
 
@@ -47,6 +60,14 @@ MainWindow::~MainWindow()
 
 
 
+void MainWindow::initializeMenu() {
+    // the first option is selected by default
+    ui->newSessionLabel->setProperty("selected", true);
+
+    // do other stuff probably
+}
+
+
 /** SLOTS **/
 
 void MainWindow::changePowerStatus() {
@@ -54,8 +75,29 @@ void MainWindow::changePowerStatus() {
         on = false;
         ui->screen->setCurrentWidget(ui->blankScreen);
     }
-    else { // device is off --> turn on device
+    else if (batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
         on = true;
         ui->screen->setCurrentWidget(ui->menu);
+        initializeMenu();
     }
+}
+
+
+void MainWindow::arrowPressed(QString dir) {
+    // which screen is currently displayed
+    QWidget* currentScreen = ui->screen->currentWidget();
+    if (currentScreen == ui->menu) {
+        // menu is the active screen
+        menu->arrowPressed(dir);
+    }
+    else if (currentScreen == ui->session) {
+        // session is the active screen
+    }
+    else if (currentScreen == ui->settings) {
+        // settings is the active screen
+    }
+    else if (currentScreen == ui->history) {
+        // history is the active screen
+    }
+    // else the screen is blank and the device is off --> ignore button press
 }

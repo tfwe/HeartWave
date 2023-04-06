@@ -20,14 +20,23 @@ INCLUDEPATH += \
 
 SOURCES += \
     src/dataCollector.cpp \
+    src/history.cpp \
     src/main.cpp \
     src/mainwindow.cpp \
-    src/qcustomplot.cpp
+    src/menu.cpp \
+    src/qcustomplot.cpp \
+    src/session.cpp \
+    src/settings.cpp
 
 HEADERS += \
     include/dataCollector.h \
+    include/defs.h \
+    include/history.h \
     include/mainwindow.h \
-    include/qcustomplot.h
+    include/menu.h \
+    include/qcustomplot.h \
+    include/session.h \
+    include/settings.h
 
 FORMS += \
     forms/mainwindow.ui

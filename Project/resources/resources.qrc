@@ -2,16 +2,20 @@
     <qresource prefix="/qss">
         <file alias="style">qss/styles.qss</file>
     </qresource>
-    <qresource prefix="/img">
-        <file>img/001-power-button.png</file>
+    <qresource prefix="/icons">
+        <file alias="power">img/001-power-button.png</file>
         <file>img/002-heart-attack.png</file>
-        <file>img/003-right-arrow.png</file>
-        <file>img/004-return.png</file>
-        <file>img/005-phone.png</file>
-        <file>img/006-dry-clean.png</file>
-        <file>img/007-battery-status.png</file>
-        <file>img/008-battery-status-1.png</file>
-        <file>img/009-battery-status-full.png</file>
-        <file>img/010-battery-status-2.png</file>
+        <file alias="right">img/003-right-arrow.png</file>
+        <file alias="return">img/004-return.png</file>
+        <file alias="cable">img/005-phone.png</file>
+        <file alias="circle">img/006-dry-clean.png</file>
+        <file alias="battery-empty">img/008-battery-status-1.png</file>
+        <file alias="battery-full">img/009-battery-status-full.png</file>
+        <file alias="battery-half">img/010-battery-status-2.png</file>
+        <file alias="down">img/down.png</file>
+        <file alias="left">img/left.png</file>
+        <file alias="up">img/up.png</file>
+        <file alias="heart">img/heart.png</file>
+        <file alias="no-heart">img/no-heart.png</file>
     </qresource>
 </RCC>

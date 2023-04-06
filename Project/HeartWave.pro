@@ -9,6 +9,9 @@ CONFIG += c++11
 # depend on your compiler). Please consult the documentation of the
 # deprecated API in order to know how to port your code away from it.
 DEFINES += QT_DEPRECATED_WARNINGS
+INCLUDEPATH += \
+    "/home/student/comp3004/a4/HeartWave/Project/include/" \
+    "/home/student/comp3004/a4/HeartWave/Project/src/"
 
 # You can also make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -16,18 +19,27 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    dataCollector.cpp \
-    main.cpp \
-    mainwindow.cpp \
-    qcustomplot.cpp
+    src/dataCollector.cpp \
+    src/history.cpp \
+    src/main.cpp \
+    src/mainwindow.cpp \
+    src/menu.cpp \
+    src/qcustomplot.cpp \
+    src/session.cpp \
+    src/settings.cpp
 
 HEADERS += \
-    dataCollector.h \
-    mainwindow.h \
-    qcustomplot.h
+    include/dataCollector.h \
+    include/defs.h \
+    include/history.h \
+    include/mainwindow.h \
+    include/menu.h \
+    include/qcustomplot.h \
+    include/session.h \
+    include/settings.h
 
 FORMS += \
-    mainwindow.ui
+    forms/mainwindow.ui
 
 RESOURCES += \
     resources/resources.qrc

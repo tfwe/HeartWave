@@ -1,3 +1,27 @@
 QMainWindow {
     background-color: white;
 }
+
+QPushButton, QGroupBox, QGraphicsView {
+    color: black;
+    background-color: white;
+    border: 0;
+}
+
+QStackedWidget {
+    border: 1px solid black;
+}
+
+QPushButton#menuButton {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel {
+    font-size: 16px;
+}
+
+QLabel[selected="true"] {
+    color: #A4BC92;
+    background-color: #DDFFBB;
+}

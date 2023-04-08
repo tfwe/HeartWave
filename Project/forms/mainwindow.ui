@@ -670,9 +670,9 @@
            </palette>
           </property>
           <property name="currentIndex">
-           <number>1</number>
+           <number>0</number>
           </property>
-          <widget class="QWidget" name="blankScreen"/>
+          <widget class="QWidget" name="blank"/>
           <widget class="QWidget" name="menu">
            <layout class="QVBoxLayout" name="verticalLayout_5">
             <item>
@@ -692,7 +692,7 @@
              </spacer>
             </item>
             <item>
-             <widget class="QLabel" name="newSessionLabel">
+             <widget class="OptionLabel" name="newSessionLabel">
               <property name="text">
                <string>Start a new session</string>
               </property>
@@ -702,7 +702,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLabel" name="HistoryLabel">
+             <widget class="OptionLabel" name="historyLabel">
               <property name="text">
                <string>History</string>
               </property>
@@ -712,7 +712,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLabel" name="settingsLabel">
+             <widget class="OptionLabel" name="settingsLabel">
               <property name="text">
                <string>Settings</string>
               </property>
@@ -1499,6 +1499,11 @@
    <extends>QWidget</extends>
    <header>qcustomplot.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>OptionLabel</class>
+   <extends>QLabel</extends>
+   <header>optionlabel.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

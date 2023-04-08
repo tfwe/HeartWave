@@ -23,12 +23,15 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-    void initializeMenu();
 
-
-    /** SLOTS **/
+public slots:
+    // received from ui
     void changePowerStatus();
     void arrowPressed(QString);
+    void circlePressed();
+
+    // received from back-end
+    void updateScreen(QString);
 
 
 private:

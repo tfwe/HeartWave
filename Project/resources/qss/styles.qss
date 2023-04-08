@@ -8,20 +8,24 @@ QPushButton, QGroupBox, QGraphicsView {
     border: 0;
 }
 
-QStackedWidget {
-    border: 1px solid black;
-}
-
-QPushButton#menuButton {
+QPushButton #menuButton {
     font-size: 18px;
     font-weight: bold;
 }
 
-QLabel {
-    font-size: 16px;
+QStackedWidget {
+    border: 1px solid #F4EEE0;
+    background-color: #F4EEE0;
 }
 
-QLabel[selected="true"] {
-    color: #A4BC92;
-    background-color: #DDFFBB;
+OptionLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: #393646;
+    background-color: #F4EEE0;
+}
+
+OptionLabel[selected="true"] {
+    color: #F4EEE0;
+    background-color: #393646;
 }

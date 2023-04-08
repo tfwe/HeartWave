@@ -4,10 +4,12 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , menu(new Menu)
 {
+    // create ui objects
     ui->setupUi(this);
-    ui->screen->setCurrentWidget(ui->blankScreen);
+    menu = new Menu(this, ui->menu);
+
+    updateScreen("Blank");
 
     // make the three coloured rectangles
     redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::red));
@@ -39,7 +41,9 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    // setup slots & signals
+    /** SIGNLAS AND SLOTS **/
+
+    // connecting ui button presses to back-end behaviour
     connect(ui->powerButton, &QPushButton::clicked, this, &MainWindow::changePowerStatus);
     connect(ui->downArrow, &QPushButton::clicked,
             [this] { this->arrowPressed("Down"); });
@@ -49,6 +53,12 @@ MainWindow::MainWindow(QWidget *parent)
             [this] { this->arrowPressed("Left"); });
     connect(ui->rightArrow, &QPushButton::clicked,
             [this] { this->arrowPressed("Right"); });
+    connect(ui->circleButton, &QPushButton::clicked, this, &MainWindow::circlePressed);
+
+    // back-end sending updates to ui
+    connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
+
+
 
 }
 
@@ -58,27 +68,18 @@ MainWindow::~MainWindow()
 
 }
 
-
-
-void MainWindow::initializeMenu() {
-    // the first option is selected by default
-    ui->newSessionLabel->setProperty("selected", true);
-
-    // do other stuff probably
-}
-
-
 /** SLOTS **/
 
 void MainWindow::changePowerStatus() {
+    //qInfo() << "changePowerStatus";
     if (on) { // device is on --> turn off device
         on = false;
-        ui->screen->setCurrentWidget(ui->blankScreen);
+        updateScreen("Blank");
     }
     else if (batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
         on = true;
-        ui->screen->setCurrentWidget(ui->menu);
-        initializeMenu();
+        menu->initialize();
+        updateScreen("Menu");
     }
 }
 
@@ -100,4 +101,43 @@ void MainWindow::arrowPressed(QString dir) {
         // history is the active screen
     }
     // else the screen is blank and the device is off --> ignore button press
+}
+
+void MainWindow::circlePressed() {
+    // which screen is currently displayed
+    QWidget* currentScreen = ui->screen->currentWidget();
+    if (currentScreen == ui->menu) {
+        // menu is the active screen
+        menu->circlePressed();
+    }
+    else if (currentScreen == ui->session) {
+        // session is the active screen
+    }
+    else if (currentScreen == ui->settings) {
+        // settings is the active screen
+    }
+    else if (currentScreen == ui->history) {
+        // history is the active screen
+    }
+    // else the screen is blank and the device is off --> ignore button press
+
+}
+
+
+void MainWindow::updateScreen(QString newScreen) {
+    if (newScreen == "Blank") {
+        ui->screen->setCurrentWidget(ui->blank);
+    }
+    else if (newScreen == "Menu") {
+        ui->screen->setCurrentWidget(ui->menu);
+    }
+    else if (newScreen == "Session") {
+        ui->screen->setCurrentWidget(ui->session);
+    }
+    else if (newScreen == "History") {
+        ui->screen->setCurrentWidget(ui->history);
+    }
+    else if (newScreen == "Settings") {
+        ui->screen->setCurrentWidget(ui->settings);
+    }
 }

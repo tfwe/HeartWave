@@ -32,7 +32,6 @@ HEADERS += \
     include/history.h \
     include/mainwindow.h \
     include/menu.h \
-    include/optionlabel.h \
     include/qcustomplot.h \
     include/session.h \
     include/settings.h

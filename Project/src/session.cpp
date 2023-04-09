@@ -1,20 +1,52 @@
 #include "../include/session.h"
+
+/**
+*** Session
+**/
+
+/** constructors & destructors **/
+
+Session::Session(QObject *parent) : QObject(parent) {}
+
 Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i), sessionLengthSeconds(sessionLength){
     percentageTimeHigh = 0;
     percentageTimeMedium = 0;
     percentageTimeLow = 0;
 
-    getPercentages(coheranceData);
-    averageCoherance = getAverage(coheranceData);
-    achievementScore = getAchievementScore(coheranceData);
+    //Setup for timer and number generator
+    timer = new QTimer(this);
+    connect (timer, SIGNAL(timeout()), this, SLOT(getData()));
+    generator = new QRandomGenerator();
+    numDataPoints = 0;
+
+    calculatePercentages(coheranceData);
+    averageCoherance = calculateAverage(coheranceData);
+    achievementScore = calculateAchievementScore(coheranceData);
 }
 
-Session::Session(QObject *parent) : QObject(parent)
-{
+/** getters **/
 
+
+/** slots **/
+
+void Session::startSession() {
+    timer->start(1000); // milliseconds
 }
 
-void Session::getPercentages(QVector<float> data){
+void Session::endSession() {
+    //stop timer
+    //Session newSession = new Session(1, QVector<float> coheranceData, numDataPoints);
+    //add session object to history
+    //display session summary
+    //reset session data for next session start
+}
+
+void Session::arrowPressed(QString dir) {
+    //
+}
+
+// private methods
+void Session::calculatePercentages(QVector<float> data) {
     int high = 0;
     int medium = 0;
     int low = 0;
@@ -34,7 +66,7 @@ void Session::getPercentages(QVector<float> data){
     percentageTimeLow = 100 * (low/data.size());
 }
 
-float Session::getAverage(QVector<float> data){
+float Session::calculateAverage(QVector<float> data) {
 
     float accumulator = 0;
 
@@ -45,7 +77,7 @@ float Session::getAverage(QVector<float> data){
     return accumulator/data.size();
 }
 
-float Session::getAchievementScore(QVector<float> data){
+float Session::calculateAchievementScore(QVector<float> data) {
     float accumulator = 0;
 
     for(int i = 0; i < data.size(); i++){
@@ -55,6 +87,34 @@ float Session::getAchievementScore(QVector<float> data){
     return accumulator;
 }
 
-void Session::arrowPressed(QString dir) {
-    //
+
+/**
+*** SessionSummary
+**/
+
+/* constructors & destructors */
+
+SessionSummary::SessionSummary(QObject *parent) : QObject(parent) { }
+
+SessionSummary::SessionSummary(QObject *parent, QString cl, int lct, int mct, int hct, int ac, int sl, int a) :
+    QObject(parent)
+  , challengeLevel(cl)
+  , lowCoherenceTime(lct)
+  , medCoherenceTime(mct)
+  , highCoherenceTime(hct)
+  , averageCoherence(ac)
+  , sessionLength(sl)
+  , achievement(a)
+{
+
 }
+
+/** getters **/
+
+QString SessionSummary::getChallengeLevel() { return challengeLevel; }
+int SessionSummary::getLowCoherenceTime() { return lowCoherenceTime; }
+int SessionSummary::getMedCoherenceTime() { return medCoherenceTime; }
+int SessionSummary::getHighCoherenceTime() { return highCoherenceTime; }
+int SessionSummary::getAverageCoherence() { return averageCoherence; }
+int SessionSummary::getSessionLength() { return sessionLength; }
+int SessionSummary::getAchievement() { return achievement; }

@@ -3,7 +3,13 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QFrame>
 #include <QStyle>
+#include <QTimer>
+#include <QVector>
+#include <QRandomGenerator>
 #include <QDebug>
+
+class SessionSummary;
 
 #endif // DEFS_H

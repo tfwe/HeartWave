@@ -29,6 +29,7 @@ public slots:
     void changePowerStatus();
     void arrowPressed(QString);
     void circlePressed();
+    void returnPressed();
 
     // received from back-end
     void updateScreen(QString);
@@ -42,8 +43,8 @@ private:
 
     Menu* menu;
     Session* session;
-    Settings* settings;
     History* history;
+    Settings* settings;
 
     bool on = false; // is the device on or off
     int batteryLevel = 100; // when it drops to 0 device powers off and can't be powered back on until plugged in to charge

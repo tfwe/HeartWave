@@ -18,14 +18,17 @@ QStackedWidget {
     background-color: #F4EEE0;
 }
 
-OptionLabel {
+QLabel {
     font-size: 16px;
     font-weight: bold;
-    color: #393646;
-    background-color: #F4EEE0;
 }
 
-OptionLabel[selected="true"] {
+QFrame {
+    color: #393646;
+    border: 2px solid #F4EEE0;
+}
+
+QFrame[selected="true"] {
     color: #F4EEE0;
-    background-color: #393646;
+    border: 3px solid #393646;
 }

@@ -1,12 +1,7 @@
 #ifndef MENU_H
 #define MENU_H
 
-#include <QTimer>
-#include <QVector>
-#include <QRandomGenerator>
-
 #include "defs.h"
-#include "optionlabel.h"
 
 class Menu : public QObject
 {
@@ -17,38 +12,27 @@ public:
     Menu(QObject*, QWidget*);
     ~Menu();
 
-    void startSession();
-    void endSession();
-
-    QTimer *timer;
-    QRandomGenerator* generator;
-    int numDataPoints;
-    QVector<float> HRVData;
-    QVector<float> coheranceData;
-
     //History sessionHistory;
 
+    // public methods
     void initialize();
+    void arrowPressed(QString);
+    void circlePressed();
 
 signals:
     void updateScreen(QString);
 
-public slots:
-    void arrowPressed(QString);
-    void circlePressed();
-
-
 private:
     QWidget *ui_menu;
-    OptionLabel *session;
-    OptionLabel *history;
-    OptionLabel *settings;
+    QFrame *session;
+    QFrame *history;
+    QFrame *settings;
 
-    OptionLabel *selected;
+    QFrame *selected;
 
     // private methods
-    void updateSelected(OptionLabel*);
-    void getData();
+    void updateSelected(QFrame*);
+    //void getData();
 };
 
 #endif // MENU_H

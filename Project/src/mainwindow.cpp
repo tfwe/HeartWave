@@ -8,6 +8,9 @@ MainWindow::MainWindow(QWidget *parent)
     // create ui objects
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
+    //session = new Session(this, ui->session);
+    //history = new History(this, ui->history);
+    settings = new Settings(this, ui->settings);
 
     updateScreen("Blank");
 
@@ -54,6 +57,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->rightArrow, &QPushButton::clicked,
             [this] { this->arrowPressed("Right"); });
     connect(ui->circleButton, &QPushButton::clicked, this, &MainWindow::circlePressed);
+    connect(ui->returnArrow, &QPushButton::clicked, this, &MainWindow::returnPressed);
 
     // back-end sending updates to ui
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
@@ -65,7 +69,10 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-
+    delete menu;
+    delete session;
+    delete history;
+    delete settings;
 }
 
 /** SLOTS **/
@@ -83,8 +90,9 @@ void MainWindow::changePowerStatus() {
     }
 }
 
-
 void MainWindow::arrowPressed(QString dir) {
+    qInfo() << "arrow pressed";
+
     // which screen is currently displayed
     QWidget* currentScreen = ui->screen->currentWidget();
     if (currentScreen == ui->menu) {
@@ -95,7 +103,7 @@ void MainWindow::arrowPressed(QString dir) {
         // session is the active screen
     }
     else if (currentScreen == ui->settings) {
-        // settings is the active screen
+        settings->arrowPressed(dir);
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
@@ -113,16 +121,32 @@ void MainWindow::circlePressed() {
     else if (currentScreen == ui->session) {
         // session is the active screen
     }
-    else if (currentScreen == ui->settings) {
-        // settings is the active screen
-    }
     else if (currentScreen == ui->history) {
         // history is the active screen
+    }
+    else if (currentScreen == ui->sessionSummary) {
+        // session summary is the active screen
+    }
+    else if (currentScreen == ui->settings) {
+        // settings is the active screen
     }
     // else the screen is blank and the device is off --> ignore button press
 
 }
 
+void MainWindow::returnPressed() {
+    // which screen is currently displayed
+    QWidget* currentScreen = ui->screen->currentWidget();
+    if (currentScreen == ui->menu || currentScreen == ui->blank) {
+        return;
+    }
+    else if (currentScreen == ui->session || currentScreen == ui->history || currentScreen == ui->settings) {
+        ui->screen->setCurrentWidget(ui->menu);
+    }
+    else if (currentScreen == ui->sessionSummary) {
+        ui->screen->setCurrentWidget(ui->history);
+    }
+}
 
 void MainWindow::updateScreen(QString newScreen) {
     if (newScreen == "Blank") {
@@ -136,6 +160,9 @@ void MainWindow::updateScreen(QString newScreen) {
     }
     else if (newScreen == "History") {
         ui->screen->setCurrentWidget(ui->history);
+    }
+    else if (newScreen == "SessionSummary") {
+        ui->screen->setCurrentWidget(ui->sessionSummary);
     }
     else if (newScreen == "Settings") {
         ui->screen->setCurrentWidget(ui->settings);

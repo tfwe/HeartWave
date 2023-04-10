@@ -91,7 +91,7 @@ void MainWindow::changePowerStatus() {
 }
 
 void MainWindow::arrowPressed(QString dir) {
-    qInfo() << "arrow pressed";
+    qInfo() << "arrow" << dir << "pressed";
 
     // which screen is currently displayed
     QWidget* currentScreen = ui->screen->currentWidget();
@@ -112,6 +112,7 @@ void MainWindow::arrowPressed(QString dir) {
 }
 
 void MainWindow::circlePressed() {
+    qInfo() << "circle pressed";
     // which screen is currently displayed
     QWidget* currentScreen = ui->screen->currentWidget();
     if (currentScreen == ui->menu) {
@@ -136,6 +137,7 @@ void MainWindow::circlePressed() {
 
 void MainWindow::returnPressed() {
     // which screen is currently displayed
+    qInfo() << "return pressed";
     QWidget* currentScreen = ui->screen->currentWidget();
     if (currentScreen == ui->menu || currentScreen == ui->blank) {
         return;
@@ -149,6 +151,7 @@ void MainWindow::returnPressed() {
 }
 
 void MainWindow::updateScreen(QString newScreen) {
+    qInfo() << "update screen to:" << newScreen;
     if (newScreen == "Blank") {
         ui->screen->setCurrentWidget(ui->blank);
     }

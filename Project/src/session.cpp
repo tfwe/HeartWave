@@ -15,7 +15,7 @@ Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i),
 
     //Setup for timer and number generator
     timer = new QTimer(this);
-    connect (timer, SIGNAL(timeout()), this, SLOT(getData()));
+    connect (timer, SIGNAL(timeout()), this, SLOT(timerTrigger()));
     generator = new QRandomGenerator();
     numDataPoints = 0;
 
@@ -30,22 +30,46 @@ Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i),
 /** slots **/
 
 void Session::startSession() {
+    numDataPoints = 0;
     timer->start(1000); // milliseconds
 }
 
 void Session::endSession() {
-    //stop timer
-    //Session newSession = new Session(1, QVector<float> coheranceData, numDataPoints);
-    //add session object to history
+    timer->stop();
+    /*
+     *
+    SessionSummary newSummary = new SessionSummary(1, QVector<float> coheranceData, numDataPoints);
+    History.addSession(newSummary);
     //display session summary
-    //reset session data for next session start
+    *
+    */
 }
 
 void Session::arrowPressed(QString dir) {
     //
 }
 
+void Session::timerTrigger(){
+    HRVData.append(readNewHRV());
+    coheranceData.append(readNewCoherance());
+    numDataPoints++;
+
+    //batteryLevel--;
+    //update graph
+    //update scores
+}
+
+
+
 // private methods
+float Session::readNewHRV(){
+    return HRVInputData[numDataPoints];
+}
+
+float Session::readNewCoherance(){
+    return coheranceInputData[numDataPoints];
+}
+
 void Session::calculatePercentages(QVector<float> data) {
     int high = 0;
     int medium = 0;

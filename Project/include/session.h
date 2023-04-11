@@ -20,13 +20,17 @@ public slots:
     void startSession();
     void endSession();
     void arrowPressed(QString);
+    void timerTrigger();
 
 private:
     QTimer *timer;
     QRandomGenerator* generator;
     int numDataPoints;
-    QVector<float> HRVData;
-    QVector<float> coheranceData;
+    QVector<double> HRVData;
+    QVector<double> coheranceData;
+
+    double HRVInputData [40] = {50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0}; //Data to be read and added to HRVData during session.
+    double coheranceInputData [40] = {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
 
     //% time in different coherance levels. average coherence, length of session, achievement score.
     int id; // what's id for?
@@ -39,6 +43,8 @@ private:
     int achievementScore;
 
     // private methods
+    float readNewHRV();
+    float readNewCoherance();
     float calculateAverage(QVector<float>);
     void calculatePercentages(QVector<float>);
     float calculateAchievementScore(QVector<float>);

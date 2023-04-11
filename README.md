@@ -20,3 +20,39 @@ pushing will ask you for your username and password
 username: `tfwe`
 
 psw: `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`
+
+
+
+********  Start of final README doc  *********
+# COMP3004 Team 19: HeartWave
+
+## Team Members
+- Carlo Flores
+  - Use Cases
+  - Sequence Diagrams
+- Émile Greer
+  - UI
+- Kyle Welsh
+  - Tracability matrix
+  - README
+- Vikrant Kumar
+  - Use Cases
+  - Sequence Diagrams
+
+
+## File Organization
+- Documentation
+  - Sequence Diagrams
+    -
+  - COMP 3004 - HeartWave UML.svg
+- Project
+  - forms
+  - include
+  - resources
+  - src
+  -HeartWave.pro
+- build-HeartWave-Desktop-Debug
+  -
+- .gitignore
+- README.md
+- Team Project - HeartWave.pdf

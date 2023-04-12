@@ -13,16 +13,16 @@ public:
 signals:
 
 public slots:
-
-    // getters
-
-    // public methods
     void startSession();
     void endSession();
-    void arrowPressed(QString);
+    void buttonPressed(QString);
     void timerTrigger();
+    void updateBreathLength(int);
 
 private:
+    QWidget *ui_session;
+    int breathLength = 10;
+
     QTimer *timer;
     QRandomGenerator* generator;
     int numDataPoints;

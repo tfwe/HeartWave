@@ -1,10 +1,11 @@
 #include "../include/session.h"
 
-/**
-*** Session
-**/
+/*
+ * Session
+ *
+ */
 
-/** constructors & destructors **/
+/* constructors & destructors */
 
 Session::Session(QObject *parent) : QObject(parent) {}
 
@@ -24,10 +25,7 @@ Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i),
     achievementScore = calculateAchievementScore(coheranceData);
 }
 
-/** getters **/
-
-
-/** slots **/
+/* slots */
 
 void Session::startSession() {
     numDataPoints = 0;
@@ -45,7 +43,7 @@ void Session::endSession() {
     */
 }
 
-void Session::arrowPressed(QString dir) {
+void Session::buttonPressed(QString button) {
     //
 }
 
@@ -59,9 +57,14 @@ void Session::timerTrigger(){
     //update scores
 }
 
+// this will update every time breath length is changed in settings screen
+void Session::updateBreathLength(int value) {
+    breathLength = value;
+}
 
 
-// private methods
+/* private methods */
+
 float Session::readNewHRV(){
     return HRVInputData[numDataPoints];
 }
@@ -112,9 +115,11 @@ float Session::calculateAchievementScore(QVector<float> data) {
 }
 
 
-/**
-*** SessionSummary
-**/
+
+/*
+ * SessionSummary class
+ *
+ */
 
 /* constructors & destructors */
 
@@ -133,7 +138,7 @@ SessionSummary::SessionSummary(QObject *parent, QString cl, int lct, int mct, in
 
 }
 
-/** getters **/
+/* getters */
 
 QString SessionSummary::getChallengeLevel() { return challengeLevel; }
 int SessionSummary::getLowCoherenceTime() { return lowCoherenceTime; }

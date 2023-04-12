@@ -13,7 +13,7 @@ signals:
 
 
 public slots:
-    void arrowPressed(QString);
+    void buttonPressed(QString);
 
 };
 

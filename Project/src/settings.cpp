@@ -12,15 +12,14 @@ Settings::Settings(QObject *parent, QWidget *ui_settings) :
 {
     breathOption = ui_settings->findChild<QFrame*>("breathOption");
     breathValueOption = ui_settings->findChild<QFrame*>("breathValueOption");
-    coherenceOption = ui_settings->findChild<QFrame*>("coherenceOption");
-    easyOption = ui_settings->findChild<QFrame*>("easyOption");
-    medOption = ui_settings->findChild<QFrame*>("medOption");
-    hardOption = ui_settings->findChild<QFrame*>("hardOption");
+    //QList<QLabel*> children = breathValueOption->findChildren<QLabel*>();
+    //qInfo() << children;
+    breathTimeValue = breathValueOption->findChild<QLabel*>("breathTimeValue");
+    //qInfo() << breathTimeValue->text();
     factoryDefaultOption = ui_settings->findChild<QFrame*>("factoryDefaultOption");
 
     selected = breathOption;
 }
-
 
 /*
  * public methods
@@ -31,43 +30,46 @@ void Settings::initialize() {
     updateSelected(breathOption);
 }
 
-void Settings::arrowPressed(QString dir) {
-    if (selected == breathOption) {
-        if (dir == "Down") {
-            updateSelected(coherenceOption);
+void Settings::buttonPressed(QString button) {
+    if (button == "Menu") {
+        emit updateScreen("Menu");
+    }
+    else if (selected == breathOption) {
+        if (button == "Down") {
+            updateSelected(factoryDefaultOption);
         }
-        else if (dir == "Right") {
+        else if (button == "Right" || button == "Circle") {
             updateSelected(breathValueOption);
+        }
+        else if (button == "Return") {
+            emit updateScreen("Menu");
         }
     }
     else if (selected == breathValueOption) {
-        if (dir == "Up") {
-            // increase spinbox
+        int currentValue = breathTimeValue->text().toInt();
+        if (button == "Up") {
+            int newValue = currentValue < 30 ? currentValue + 1 : currentValue;
+            breathTimeValue->setText(QString::number(newValue));
+            emit breathTime(newValue);
         }
-        else if (dir == "Down") {
-            // decrease spin box
+        else if (button == "Down") {
+            int newValue = currentValue > 1 ? currentValue - 1 : currentValue;
+            breathTimeValue->setText(QString::number(newValue));
+            emit breathTime(newValue);
         }
-        else if (dir == "Left") {
+        else if (button == "Left" || button == "Return") {
             updateSelected(breathOption);
-        }
-    }
-    else if (selected == coherenceOption) {
-        if (dir == "Up") {
-            updateSelected(breathOption);
-        }
-        else if (dir == "Down") {
-            updateSelected(factoryDefaultOption);
-        }
-        else if (dir == "Left") {
-            // decrease difficulty
-        }
-        else if (dir == "Right") {
-            // increase difficulty
         }
     }
     else if (selected == factoryDefaultOption) {
-        if (dir == "Up") {
-            updateSelected(coherenceOption);
+        if (button == "Up") {
+            updateSelected(breathOption);
+        }
+        else if (button == "Circle") {
+            //
+        }
+        else if (button == "Return") {
+            emit updateScreen("Menu");
         }
     }
 }

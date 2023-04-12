@@ -26,10 +26,9 @@ public:
 
 public slots:
     // received from ui
+    void updateBattery();
     void changePowerStatus();
-    void arrowPressed(QString);
-    void circlePressed();
-    void returnPressed();
+    void buttonPressed(QString);
 
     // received from back-end
     void updateScreen(QString);

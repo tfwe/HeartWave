@@ -5,6 +5,6 @@ History::History(QObject *parent) : QObject(parent)
 
 }
 
-void History::arrowPressed(QString dir) {
+void History::buttonPressed(QString dir) {
     //
 }

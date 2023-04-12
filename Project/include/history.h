@@ -14,7 +14,7 @@ public:
     QVector<int> intsHistory;
 
 signals:
-
+    void updateScreen(QString);
 
 public slots:
     void buttonPressed(QString);

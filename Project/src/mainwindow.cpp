@@ -74,7 +74,7 @@ MainWindow::MainWindow(QWidget *parent)
     qInfo() << "back-end to ui";
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
     //connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
-    //connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
+    connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
     connect(settings, &Settings::updateScreen, this, &MainWindow::updateScreen);
 
     // back-end to back-end

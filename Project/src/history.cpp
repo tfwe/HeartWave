@@ -54,8 +54,12 @@ void History::clearAll(){
 
 }
 
-void History::buttonPressed(QString dir) {
-    qDebug() << "ARROW PRESSED IN HISTORY" << dir;
+void History::buttonPressed(QString button) {
+    qDebug() << "ARROW PRESSED IN HISTORY" << button;
+
+    if (button == "Return") {
+        emit updateScreen("Menu");
+    }
 }
 
 void History::updateSelected(QFrame *s) {

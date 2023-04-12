@@ -50,8 +50,6 @@ void History::clearAll(){
     foreach (QFrame *f, allFrames) {
         f->deleteLater();
     }
-
-
 }
 
 void History::buttonPressed(QString button) {

@@ -122,19 +122,21 @@ void MainWindow::buttonPressed(QString button) {
     }
     else if (currentScreen == ui->session) {
         session->buttonPressed(button);
-        history->intsHistory.push_back(1);
     }
     else if (currentScreen == ui->settings) {
         settings->buttonPressed(button);
+        history->intsHistory.push_back(1);
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
         qDebug() << "THIS HIS1";
         history->buttonPressed(button);
+    }
+
+    if(button == "Return"){
         history->clearAll();
         history->initHistory();
     }
-
     // else the screen is blank and the device is off --> ignore button press*/
 }
 
@@ -159,4 +161,5 @@ void MainWindow::updateScreen(QString newScreen) {
     else if (newScreen == "Settings") {
         ui->screen->setCurrentWidget(ui->settings);
     }
+
 }

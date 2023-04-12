@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     // create ui objects
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
-    //session = new Session(this, ui->session);
+    session = new Session(this, ui->session);
     history = new History(this, ui->history);
     settings = new Settings(this, ui->settings);
 
@@ -73,7 +73,7 @@ MainWindow::MainWindow(QWidget *parent)
     // back-end sending updates to ui
     qInfo() << "back-end to ui";
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
-    //connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
+    connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
     connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
     connect(settings, &Settings::updateScreen, this, &MainWindow::updateScreen);
 
@@ -133,7 +133,7 @@ void MainWindow::buttonPressed(QString button) {
         history->buttonPressed(button);
     }
 
-    if(button == "Return"){
+    if (button == "Return") {
         history->clearAll();
         history->initHistory();
     }

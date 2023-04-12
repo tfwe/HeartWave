@@ -9,6 +9,8 @@
 
 Session::Session(QObject *parent) : QObject(parent) {}
 
+Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui) {}
+
 Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i), sessionLengthSeconds(sessionLength){
     percentageTimeHigh = 0;
     percentageTimeMedium = 0;
@@ -44,7 +46,9 @@ void Session::endSession() {
 }
 
 void Session::buttonPressed(QString button) {
-    //
+    if (button == "Return") {
+        emit updateScreen("Menu");
+    }
 }
 
 void Session::timerTrigger(){

@@ -8,9 +8,11 @@ class Session : public QObject
     Q_OBJECT
 public:
     explicit Session(QObject *parent = nullptr);
+    Session(QObject*, QWidget*); // this is the one currently being used in mainwindow constructor
     Session(int, QVector<float>, int);
 
 signals:
+    void updateScreen(QString);
 
 public slots:
     void startSession();

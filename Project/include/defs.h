@@ -11,6 +11,7 @@
 #include <QVector>
 #include <QRandomGenerator>
 #include <QDebug>
+#include <QLabel>
 
 class SessionSummary;
 

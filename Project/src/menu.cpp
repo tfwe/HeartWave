@@ -18,8 +18,8 @@ void Menu::initialize() {
     updateSelected(session);
 }
 
-void Menu::arrowPressed(QString dir) {
-    if (dir == "Up") {
+void Menu::buttonPressed(QString button) {
+    if (button == "Up") {
         if (selected == session) { // already at top of menu
             return;
         }
@@ -30,7 +30,7 @@ void Menu::arrowPressed(QString dir) {
             updateSelected(history);
         }
     }
-    else if (dir == "Down") {
+    else if (button == "Down") {
         if (selected == settings) { // already at bottom of menu
             return;
         }
@@ -41,9 +41,25 @@ void Menu::arrowPressed(QString dir) {
             updateSelected(history);
         }
     }
-    // else --> ignore left and right arrown presses when in menu
+    else if (button == "Circle") {
+        QString newScreen;
+        if (selected == session) {
+            newScreen = "Session";
+        }
+        else if (selected == history) {
+            newScreen = "History";
+        }
+        else if (selected == settings) {
+            newScreen = "Settings";
+        }
+
+        emit updateScreen(newScreen);
+    }
+
+    // else --> ignore left/right arrow, menu, return when in menu
 }
 
+/*
 void Menu::circlePressed() {
     QString newScreen;
     if (selected == session) {
@@ -57,7 +73,7 @@ void Menu::circlePressed() {
     }
 
     emit updateScreen(newScreen);
-}
+} */
 
 
 

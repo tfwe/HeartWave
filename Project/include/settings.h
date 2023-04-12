@@ -13,18 +13,20 @@ public:
 
     // public methods
     void initialize();
-    void arrowPressed(QString);
+    void buttonPressed(QString);
     void updateSelected(QWidget*);
 
+signals:
+    void breathTime(int);
+    void updateScreen(QString);
+
+
 private:
-    QWidget *ui_settings; // the settings screen
-    QFrame *breathOption; // the label and spinbox
-    QFrame *breathValueOption; // just the spinbox
-    QFrame *coherenceOption; // the lable and three difficulty settings
-    QFrame *easyOption;
-    QFrame *medOption;
-    QFrame *hardOption;
-    QFrame *factoryDefaultOption;
+    QWidget *ui_settings; // settings screen
+    QFrame *breathOption; // name + arrows + number)
+    QFrame *breathValueOption; // arrows + number
+    QLabel *breathTimeValue; // number
+    QFrame *factoryDefaultOption; // factory reset option
 
     QFrame *selected;
 

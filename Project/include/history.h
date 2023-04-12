@@ -17,7 +17,7 @@ signals:
 
 
 public slots:
-    void arrowPressed(QString);
+    void buttonPressed(QString);
     void updateSelected(QFrame*);
     void initHistory();
     void clearAll();

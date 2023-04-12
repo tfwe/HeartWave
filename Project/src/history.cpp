@@ -54,7 +54,7 @@ void History::clearAll(){
 
 }
 
-void History::arrowPressed(QString dir) {
+void History::buttonPressed(QString dir) {
     qDebug() << "ARROW PRESSED IN HISTORY" << dir;
 }
 
@@ -87,6 +87,6 @@ void History::deleteSession(Session* sess){
     }
 }
 
-Session* History::getSession(int id){
+Session* History::getSession(int id){}
 
-}
+

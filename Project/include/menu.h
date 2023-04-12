@@ -16,8 +16,7 @@ public:
 
     // public methods
     void initialize();
-    void arrowPressed(QString);
-    void circlePressed();
+    void buttonPressed(QString);
 
 signals:
     void updateScreen(QString);

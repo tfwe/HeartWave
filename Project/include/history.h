@@ -33,7 +33,6 @@ private:
     QWidget *ui_history;
     QVBoxLayout *layoutHistory;
     QVector<Session*> sessionHistory;
-
     QFrame *selected;
     QTimer* time;
 

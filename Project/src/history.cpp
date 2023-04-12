@@ -17,7 +17,7 @@ void History::initHistory(){
     qDebug()<<"LETS GOOOOOOOOO in INIT HIST";
     qDebug()<<sessionHistory.size();
 
-    if(sessionHistory.size() == 0){
+    if(intsHistory.size() == 0){
         qDebug()<<"HIST VEC EMPTY";
         QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", ui_history);
         emptyHistory->setGeometry(130,70,400,100);

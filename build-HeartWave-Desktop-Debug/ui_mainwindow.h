@@ -23,7 +23,7 @@
 #include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
-#include "qcustomplot.h"
+#include "../Project/include/qcustomplot.h"
 
 QT_BEGIN_NAMESPACE
 

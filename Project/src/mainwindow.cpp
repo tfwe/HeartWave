@@ -1,4 +1,4 @@
-#include "../include/mainwindow.h"
+ #include "../include/mainwindow.h"
 #include "ui_mainwindow.h"
 
 MainWindow::MainWindow(QWidget *parent)
@@ -9,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
     //session = new Session(this, ui->session);
-    //history = new History(this, ui->history);
+    history = new History(this, ui->history);
     settings = new Settings(this, ui->settings);
 
     updateScreen("Blank");
@@ -107,6 +107,9 @@ void MainWindow::arrowPressed(QString dir) {
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
+        qDebug() << "THIS HIS1";
+
+
     }
     // else the screen is blank and the device is off --> ignore button press
 }
@@ -120,9 +123,14 @@ void MainWindow::circlePressed() {
     }
     else if (currentScreen == ui->session) {
         // session is the active screen
+        qDebug()<<"PUSHING CHANGE TO HIST VEC";
+        //history->sessionHistory;
+
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
+        qDebug() << "THIS HIS2";
+
     }
     else if (currentScreen == ui->sessionSummary) {
         // session summary is the active screen
@@ -146,6 +154,8 @@ void MainWindow::returnPressed() {
     else if (currentScreen == ui->sessionSummary) {
         ui->screen->setCurrentWidget(ui->history);
     }
+    history->clearAll();
+    history->initHistory();
 }
 
 void MainWindow::updateScreen(QString newScreen) {

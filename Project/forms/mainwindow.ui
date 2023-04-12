@@ -670,7 +670,7 @@
            </palette>
           </property>
           <property name="currentIndex">
-           <number>2</number>
+           <number>3</number>
           </property>
           <widget class="QWidget" name="blank"/>
           <widget class="QWidget" name="menu">

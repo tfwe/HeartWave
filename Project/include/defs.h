@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QWidget>
 #include <QFrame>
+#include <QLabel>
+#include <QVBoxLayout>
 #include <QStyle>
 #include <QTimer>
 #include <QVector>

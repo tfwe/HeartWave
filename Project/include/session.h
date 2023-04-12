@@ -20,6 +20,7 @@ public slots:
     void startSession();
     void endSession();
     void arrowPressed(QString);
+    int getSessionID() { return id; }
 
 private:
     QTimer *timer;

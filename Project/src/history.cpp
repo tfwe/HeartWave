@@ -2,9 +2,18 @@
 
 History::History(QObject *parent) : QObject(parent) {}
 
-History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_history(ui_history) {
-    qDebug()<<sessionHistory.size();
-    layoutHistory = new QVBoxLayout(ui_history);
+History::History(QObject *parent, QWidget *ui_history) : QObject(parent) {
+
+    scrollHistory = new QScrollArea(ui_history);
+    scrollHistory->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    scrollHistory->setWidgetResizable(true);
+    scrollHistory->setGeometry(0,0,450,250);
+
+    uiHistory = new QWidget();
+    scrollHistory->setWidget(uiHistory);
+    layoutHistory = new QVBoxLayout();
+    uiHistory->setLayout(layoutHistory);
+    //uiHistory->setStyleSheet("background-color: #F4EEE0");
     initHistory();
 }
 
@@ -16,34 +25,18 @@ void History::initHistory(){
 
     if(sessionHistory.size() == 0){
         qDebug()<<"HIST VEC EMPTY";
-        QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", ui_history);
+        QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", scrollHistory);
         emptyHistory->setGeometry(120,70,400,100);
     }
     else{
         qDebug()<<"HIST VEC NOT EMPTY";
-        /*
-        QFrame *newhisOption = new QFrame(ui_history);
-        QLabel *t1 = new QLabel("S1", newhisOption);
-        QFrame *newhisOption2 = new QFrame(ui_history);
-        QLabel *t2 = new QLabel("S2", newhisOption2);
-        QFrame *newhisOption3 = new QFrame(ui_history);
-        QLabel *t3 = new QLabel("S3", newhisOption3);
-
-        layoutHistory->addWidget(newhisOption);
-        layoutHistory->addWidget(newhisOption2);
-        layoutHistory->addWidget(newhisOption3);
-
-        newhisOption->setProperty("selected", true);
-        newhisOption->style()->unpolish(newhisOption);
-        newhisOption->style()->polish(newhisOption);
-
-        selectedOption = newhisOption;
-        */
         for(int i=0; i < sessionHistory.size(); i++){
-            QFrame *add = new QFrame(ui_history);           // Update to use date as label getDate()->toString()
-            QLabel *t1 = new QLabel(" S"+QString::number(i), add);
-            t1->setAlignment(Qt::AlignHCenter);
-            add->setFixedHeight(35);
+            QFrame *add = new QFrame();
+            QString date = " "+sessionHistory.at(i)->getDate()->toString();
+            //QLabel *t1 = new QLabel(" S"+QString::number(i), add);
+            QLabel *t1 = new QLabel(date, add);
+            //t1->setAlignment(Qt::AlignHCenter);
+            add->setFixedHeight(45);
             layoutHistory->addWidget(add);
 
             if(i == 0){
@@ -52,21 +45,23 @@ void History::initHistory(){
                 add->style()->polish(add);
 
                 selectedOption = add;
+                scrollHistory->ensureWidgetVisible(add,50,50);
             }
         }
+
+        scrollHistory->show();
         layoutHistory->setAlignment(Qt::AlignTop);
     }
 }
 
 void History::clearAll(){
     qDebug()<<"CLEAR ALL";
-
-    QList<QLabel*> allLabels = ui_history->findChildren<QLabel*>();
+    QList<QLabel*> allLabels = scrollHistory->findChildren<QLabel*>();
     foreach (QLabel *l, allLabels) {
         l->deleteLater();
     }
 
-    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     foreach (QFrame *f, allFrames) {
         f->deleteLater();
     }
@@ -74,7 +69,7 @@ void History::clearAll(){
 
 void History::buttonPressed(QString button) {
     qDebug() << "ARROW PRESSED IN HISTORY" << button;
-    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     QFrame* frame;
 
     qDebug()<<allFrames.size();
@@ -86,12 +81,14 @@ void History::buttonPressed(QString button) {
         frame = getSelected();
         if(getIndex(frame) + 2 < allFrames.size() && frame != nullptr){
             updateSelected(allFrames.at(getIndex(frame)+2));
+            scrollHistory->ensureWidgetVisible(frame,50,50);
         }
     }
     else if(button == "Up"){
         frame = getSelected();
         if(getIndex(frame) - 2 >= 0 && frame != nullptr){
             updateSelected(allFrames.at(getIndex(frame)-2));
+            scrollHistory->ensureWidgetVisible(frame,50,50);
         }
     }
 }
@@ -113,7 +110,7 @@ void History::updateSelected(QFrame *s) {
 
 
 QFrame* History::getSelected(){
-    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     foreach (QFrame *f, allFrames) {
         if(f->property("selected").toBool() == true){
             return f;
@@ -123,13 +120,12 @@ QFrame* History::getSelected(){
 }
 
 int History::getIndex(QFrame* frame){
-    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     for(int i=0; i < allFrames.size(); ++i){
         if(allFrames.at(i) == frame){
             return i;
         }
     }
-    //return nullptr;
 }
 
 

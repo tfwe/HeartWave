@@ -2,6 +2,7 @@
 #define HISTORY_H
 
 #include "defs.h"
+#include "QScrollArea"
 #include <string>
 #include <iostream>
 #include "session.h"
@@ -13,7 +14,7 @@ public:
     explicit History(QObject *parent = nullptr);
     History(QObject*, QWidget*);
     History();
-    QVector<int> intsHistory;
+    //QVector<int> intsHistory;
 
 signals:
     void updateScreen(QString);
@@ -35,7 +36,8 @@ public slots:
 
 
 private:
-    QWidget *ui_history;
+    QWidget *uiHistory;
+    QScrollArea* scrollHistory;
     QVBoxLayout *layoutHistory;
     QVector<SessionSummary*> sessionHistory;
     QFrame *selectedOption;

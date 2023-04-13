@@ -39,7 +39,7 @@ void Session::endSession() {
     SessionSummary* newSummary = new SessionSummary(calculateAverage(), numDataPoints, calculateAchievementScore(), coherenceData);
 
     qInfo() << newSummary->getDate()->toString();
-    //History.addSession(newSummary);
+    emit addSummaryToHistory(newSummary);
 
     //display session summary
 }
@@ -170,3 +170,8 @@ double SessionSummary::getAverageCoherence() { return averageCoherence; }
 int SessionSummary::getSessionLength() { return sessionLength; }
 double SessionSummary::getAchievement() { return achievement; }
 QDateTime* SessionSummary::getDate() { return date; }
+int SessionSummary::getSessionID() { return id;}
+
+
+
+void SessionSummary::setId(int i) { id = i; }

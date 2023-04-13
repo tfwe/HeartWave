@@ -14,7 +14,7 @@ void History::initHistory(){
     clearAll();
     qDebug()<<sessionHistory.size();
 
-    if(intsHistory.size() == 0){
+    if(sessionHistory.size() == 0){
         qDebug()<<"HIST VEC EMPTY";
         QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", ui_history);
         emptyHistory->setGeometry(120,70,400,100);
@@ -39,8 +39,8 @@ void History::initHistory(){
 
         selectedOption = newhisOption;
         */
-        for(int i=0; i < intsHistory.size(); i++){
-            QFrame *add = new QFrame(ui_history);
+        for(int i=0; i < sessionHistory.size(); i++){
+            QFrame *add = new QFrame(ui_history);           // Update to use date as label getDate()->toString()
             QLabel *t1 = new QLabel(" S"+QString::number(i), add);
             t1->setAlignment(Qt::AlignHCenter);
             add->setFixedHeight(35);
@@ -133,12 +133,13 @@ int History::getIndex(QFrame* frame){
 }
 
 
-void History::addSession(Session* sess){
+void History::addSession(SessionSummary* sess){
+    sess->setId(sessionHistory.size());
     sessionHistory.push_back(sess);
 }
 
 
-void History::deleteSession(Session* sess){
+void History::deleteSession(SessionSummary* sess){
     for(int i=0; i < sessionHistory.size(); ++i){
         if(sessionHistory.at(i)->getSessionID() == sess->getSessionID()){
             sessionHistory.removeAt(i);
@@ -151,6 +152,6 @@ void History::deleteHistory(){
 }
 
 
-Session* History::getSession(int id){}
+SessionSummary* History::getSession(int id){}
 
 

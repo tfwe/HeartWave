@@ -14,6 +14,7 @@ public:
 signals:
     void updateScreen(QString);
     void updateCoherence(QString); // to change the lights on the device
+    void addSummaryToHistory(SessionSummary*);
 
 public slots:
     void startSession();
@@ -76,6 +77,8 @@ public:
     int getSessionLength();
     double getAchievement();
     QDateTime* getDate();
+    int getSessionID();
+    void setId(int);
 
 private:
     QDateTime* date;
@@ -86,6 +89,8 @@ private:
     double averageCoherence = 0;
     int sessionLength = 0;
     double achievement = 0;
+    int id;
+
     //QCustomPlot graph;  // optional?
 
 };

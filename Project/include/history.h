@@ -26,19 +26,18 @@ public slots:
     void initHistory();
     void clearAll();
 
-    //Make sessionsummary
-    void addSession(Session* sess);
-    void deleteSession(Session* sess);
+    void addSession(SessionSummary* sess);
+    void deleteSession(SessionSummary* sess);
 
     void deleteHistory();
 
-    Session* getSession(int);
+    SessionSummary* getSession(int);
 
 
 private:
     QWidget *ui_history;
     QVBoxLayout *layoutHistory;
-    QVector<Session*> sessionHistory;
+    QVector<SessionSummary*> sessionHistory;
     QFrame *selectedOption;
     QTimer* time;
 

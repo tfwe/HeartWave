@@ -3,7 +3,6 @@
 History::History(QObject *parent) : QObject(parent) {}
 
 History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_history(ui_history) {
-    qDebug()<<"LETS GOOOOOOOOO";
     qDebug()<<sessionHistory.size();
     layoutHistory = new QVBoxLayout(ui_history);
     initHistory();
@@ -12,7 +11,6 @@ History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_his
 History::History() {}
 
 void History::initHistory(){
-    qDebug()<<"LETS GOOOOOOOOO in INIT HIST";
     clearAll();
     qDebug()<<sessionHistory.size();
 
@@ -43,8 +41,11 @@ void History::initHistory(){
         */
         for(int i=0; i < intsHistory.size(); i++){
             QFrame *add = new QFrame(ui_history);
-            QLabel *t1 = new QLabel("S"+QString::number(i), add);
+            QLabel *t1 = new QLabel(" S"+QString::number(i), add);
+            t1->setAlignment(Qt::AlignHCenter);
+            add->setFixedHeight(35);
             layoutHistory->addWidget(add);
+
             if(i == 0){
                 add->setProperty("selected", true);
                 add->style()->unpolish(add);
@@ -53,6 +54,7 @@ void History::initHistory(){
                 selectedOption = add;
             }
         }
+        layoutHistory->setAlignment(Qt::AlignTop);
     }
 }
 

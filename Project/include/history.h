@@ -26,9 +26,10 @@ public slots:
     void initHistory();
     void clearAll();
 
-
+    //Make sessionsummary
     void addSession(Session* sess);
     void deleteSession(Session* sess);
+
     void deleteHistory();
 
     Session* getSession(int);

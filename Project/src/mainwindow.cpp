@@ -108,14 +108,14 @@ void MainWindow::buttonPressed(QString button) {
     }
     else if (currentScreen == ui->session) {
         session->buttonPressed(button);
-        //history->intsHistory.push_back(1);
+        history->intsHistory.push_back(1);
     }
     else if (currentScreen == ui->settings) {
         settings->buttonPressed(button);
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
-        qDebug() << "THIS HIS1";
+        //qDebug() << "THIS HIS1";
         history->buttonPressed(button);
     }
 

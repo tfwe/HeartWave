@@ -41,8 +41,11 @@ void History::initHistory(){
         */
         for(int i=0; i < intsHistory.size(); i++){
             QFrame *add = new QFrame(ui_history);
-            QLabel *t1 = new QLabel("S"+QString::number(i), add);
+            QLabel *t1 = new QLabel(" S"+QString::number(i), add);
+            t1->setAlignment(Qt::AlignHCenter);
+            add->setFixedHeight(35);
             layoutHistory->addWidget(add);
+
             if(i == 0){
                 add->setProperty("selected", true);
                 add->style()->unpolish(add);
@@ -51,6 +54,7 @@ void History::initHistory(){
                 selectedOption = add;
             }
         }
+        layoutHistory->setAlignment(Qt::AlignTop);
     }
 }
 

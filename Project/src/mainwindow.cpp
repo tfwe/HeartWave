@@ -88,7 +88,7 @@ MainWindow::~MainWindow()
     delete ui;
     delete menu;
     //delete session;
-    //delete history;
+    delete history;
     delete settings;
 }
 
@@ -122,10 +122,10 @@ void MainWindow::buttonPressed(QString button) {
     }
     else if (currentScreen == ui->session) {
         session->buttonPressed(button);
+        history->intsHistory.push_back(1);
     }
     else if (currentScreen == ui->settings) {
         settings->buttonPressed(button);
-        history->intsHistory.push_back(1);
     }
     else if (currentScreen == ui->history) {
         // history is the active screen
@@ -134,7 +134,7 @@ void MainWindow::buttonPressed(QString button) {
     }
 
     if (button == "Return") {
-        history->clearAll();
+        //history->clearAll();
         history->initHistory();
     }
     // else the screen is blank and the device is off --> ignore button press*/

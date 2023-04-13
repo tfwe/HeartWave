@@ -3,27 +3,27 @@
 History::History(QObject *parent) : QObject(parent) {}
 
 History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_history(ui_history) {
-
     qDebug()<<"LETS GOOOOOOOOO";
     qDebug()<<sessionHistory.size();
     layoutHistory = new QVBoxLayout(ui_history);
     initHistory();
-
 }
 
 History::History() {}
 
 void History::initHistory(){
     qDebug()<<"LETS GOOOOOOOOO in INIT HIST";
+    clearAll();
     qDebug()<<sessionHistory.size();
 
     if(intsHistory.size() == 0){
         qDebug()<<"HIST VEC EMPTY";
         QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", ui_history);
-        emptyHistory->setGeometry(130,70,400,100);
+        emptyHistory->setGeometry(120,70,400,100);
     }
     else{
         qDebug()<<"HIST VEC NOT EMPTY";
+        /*
         QFrame *newhisOption = new QFrame(ui_history);
         QLabel *t1 = new QLabel("S1", newhisOption);
         QFrame *newhisOption2 = new QFrame(ui_history);
@@ -35,6 +35,24 @@ void History::initHistory(){
         layoutHistory->addWidget(newhisOption2);
         layoutHistory->addWidget(newhisOption3);
 
+        newhisOption->setProperty("selected", true);
+        newhisOption->style()->unpolish(newhisOption);
+        newhisOption->style()->polish(newhisOption);
+
+        selectedOption = newhisOption;
+        */
+        for(int i=0; i < intsHistory.size(); i++){
+            QFrame *add = new QFrame(ui_history);
+            QLabel *t1 = new QLabel("S"+QString::number(i), add);
+            layoutHistory->addWidget(add);
+            if(i == 0){
+                add->setProperty("selected", true);
+                add->style()->unpolish(add);
+                add->style()->polish(add);
+
+                selectedOption = add;
+            }
+        }
     }
 }
 
@@ -54,25 +72,62 @@ void History::clearAll(){
 
 void History::buttonPressed(QString button) {
     qDebug() << "ARROW PRESSED IN HISTORY" << button;
+    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    QFrame* frame;
+
+    qDebug()<<allFrames.size();
 
     if (button == "Return") {
         emit updateScreen("Menu");
     }
+    else if(button == "Down"){
+        frame = getSelected();
+        if(getIndex(frame) + 2 < allFrames.size() && frame != nullptr){
+            updateSelected(allFrames.at(getIndex(frame)+2));
+        }
+    }
+    else if(button == "Up"){
+        frame = getSelected();
+        if(getIndex(frame) - 2 >= 0 && frame != nullptr){
+            updateSelected(allFrames.at(getIndex(frame)-2));
+        }
+    }
 }
 
 void History::updateSelected(QFrame *s) {
-    if (selected == s) { // nothing has changed
+    if (selectedOption == s) { // nothing has changed
         return;
     }
 
-    selected->setProperty("selected", false);
-    selected->style()->unpolish(selected);
-    selected->style()->polish(selected);
+    selectedOption->setProperty("selected", false);
+    selectedOption->style()->unpolish(selectedOption);
+    selectedOption->style()->polish(selectedOption);
 
     s->setProperty("selected", true);
     s->style()->unpolish(s);
     s->style()->polish(s);
-    selected = s;
+    selectedOption = s;
+}
+
+
+QFrame* History::getSelected(){
+    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    foreach (QFrame *f, allFrames) {
+        if(f->property("selected").toBool() == true){
+            return f;
+        }
+    }
+    return nullptr;
+}
+
+int History::getIndex(QFrame* frame){
+    QList<QFrame*> allFrames = ui_history->findChildren<QFrame*>();
+    for(int i=0; i < allFrames.size(); ++i){
+        if(allFrames.at(i) == frame){
+            return i;
+        }
+    }
+    //return nullptr;
 }
 
 
@@ -88,6 +143,11 @@ void History::deleteSession(Session* sess){
         }
     }
 }
+
+void History::deleteHistory(){
+    sessionHistory.clear();
+}
+
 
 Session* History::getSession(int id){}
 

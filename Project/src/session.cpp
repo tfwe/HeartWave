@@ -38,11 +38,12 @@ void Session::endSession() {
     timer->stop();
     /*
      *
-    SessionSummary newSummary = new SessionSummary(1, QVector<float> coheranceData, numDataPoints);
-    History.addSession(newSummary);
+
     //display session summary
     *
     */
+    //SessionSummary newSummary = new SessionSummary(1, QVector<float> coheranceData, numDataPoints);
+    //History.addSession(newSummary);
 }
 
 void Session::buttonPressed(QString button) {

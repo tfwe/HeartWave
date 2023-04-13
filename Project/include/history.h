@@ -2,6 +2,8 @@
 #define HISTORY_H
 
 #include "defs.h"
+#include <string>
+#include <iostream>
 #include "session.h"
 
 class History : public QObject
@@ -19,12 +21,15 @@ signals:
 public slots:
     void buttonPressed(QString);
     void updateSelected(QFrame*);
+    QFrame* getSelected();
+    int getIndex(QFrame* frame);
     void initHistory();
     void clearAll();
 
 
     void addSession(Session* sess);
     void deleteSession(Session* sess);
+    void deleteHistory();
 
     Session* getSession(int);
 
@@ -33,7 +38,7 @@ private:
     QWidget *ui_history;
     QVBoxLayout *layoutHistory;
     QVector<Session*> sessionHistory;
-    QFrame *selected;
+    QFrame *selectedOption;
     QTimer* time;
 
 

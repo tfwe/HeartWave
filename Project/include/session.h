@@ -29,27 +29,27 @@ private:
     QTimer *timer;
     int numDataPoints;
     QVector<double> HRVData;
-    QVector<double> coheranceData;
+    QVector<double> coherenceData;
 
     double HRVInputData [40] = {50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0}; //Data to be read and added to HRVData during session.
-    double coheranceInputData [40] = {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
+    double coherenceInputData [40] = {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
 
     //% time in different coherance levels. average coherence, length of session, achievement score.
     int id; // what's id for?
-    float percentageTimeHigh;
-    float percentageTimeMedium;
-    float percentageTimeLow;
+    double percentageTimeHigh;
+    double percentageTimeMedium;
+    double percentageTimeLow;
 
-    float averageCoherance;
+    double averageCoherence;
     int sessionLengthSeconds;
     int achievementScore;
 
     // private methods
-    float readNewHRV();
-    float readNewCoherance();
-    float calculateAverage(QVector<float>);
-    void calculatePercentages(QVector<float>);
-    float calculateAchievementScore();
+    double readNewHRV();
+    double readNewCoherence();
+    double calculateAverage();
+    void calculatePercentages(QVector<double>);
+    double calculateAchievementScore();
 };
 
 class SessionSummary : public QObject
@@ -57,28 +57,28 @@ class SessionSummary : public QObject
     Q_OBJECT
 public:
     explicit SessionSummary(QObject *parent = nullptr);
-    SessionSummary(int, int, int, QVector<float>);
+    SessionSummary(double, int, double, QVector<double>);
 
-    void calculatePercentages(QVector<float>);
+    void calculatePercentages(QVector<double>);
 
     // getters
     QString getChallengeLevel();
-    int getLowCoherenceTime();
-    int getMedCoherenceTime();
-    int getHighCoherenceTime();
-    int getAverageCoherence();
+    double getLowCoherenceTime();
+    double getMedCoherenceTime();
+    double getHighCoherenceTime();
+    double getAverageCoherence();
     int getSessionLength();
-    int getAchievement();
+    double getAchievement();
 
 private:
     QDateTime* date;
     QString challengeLevel = "";
-    float lowCoherenceTime = 0;
-    float medCoherenceTime = 0;
-    float highCoherenceTime = 0;
-    int averageCoherence = 0;
+    double lowCoherenceTime = 0;
+    double medCoherenceTime = 0;
+    double highCoherenceTime = 0;
+    double averageCoherence = 0;
     int sessionLength = 0;
-    int achievement = 0;
+    double achievement = 0;
     //QCustomPlot graph;  // optional?
 
 };

@@ -925,7 +925,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        screen->setCurrentIndex(3);
+        screen->setCurrentIndex(4);
 
 
         QMetaObject::connectSlotsByName(MainWindow);

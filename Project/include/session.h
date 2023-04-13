@@ -13,6 +13,7 @@ public:
 
 signals:
     void updateScreen(QString);
+    void updateCoherence(QString); // to change the lights on the device
 
 public slots:
     void startSession();

@@ -16,9 +16,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     qInfo() << "setup ui";
     // make the three coloured rectangles
-    redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::red));
-    blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::blue));
-    greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(Qt::green));
+    redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(255, 128, 128))); // (255, 0, 0)
+    blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 128, 255))); // (0, 0, 255)
+    greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 255, 128))); // (0, 255, 0)
     ui->redRect->setScene(&redScene);
     ui->blueRect->setScene(&blueScene);
     ui->greenRect->setScene(&greenScene);
@@ -76,10 +76,12 @@ MainWindow::MainWindow(QWidget *parent)
     connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
     connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
     connect(settings, &Settings::updateScreen, this, &MainWindow::updateScreen);
+    connect(session, &Session::updateCoherence, this, &MainWindow::updateCoherence);
+    // TODO: connect updateBattery
 
     // back-end to back-end
     qInfo() << "back-end to back-end";
-    //connect(settings, &Settings::breathTime, session, &Session::updateBreathLength);
+    connect(settings, &Settings::breathTime, session, &Session::updateBreathLength);
 
 }
 
@@ -87,7 +89,7 @@ MainWindow::~MainWindow()
 {
     delete ui;
     delete menu;
-    //delete session;
+    delete session;
     delete history;
     delete settings;
 }
@@ -95,22 +97,6 @@ MainWindow::~MainWindow()
 
 /* slots */
 
-void MainWindow::updateBattery() {
-    --batteryLevel;
-}
-
-void MainWindow::changePowerStatus() {
-    //qInfo() << "changePowerStatus";
-    if (on) { // device is on --> turn off device
-        on = false;
-        updateScreen("Blank");
-    }
-    else if (batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
-        on = true;
-        menu->initialize();
-        updateScreen("Menu");
-    }
-}
 
 void MainWindow::buttonPressed(QString button) {
     qInfo() << button << "pressed";
@@ -138,6 +124,41 @@ void MainWindow::buttonPressed(QString button) {
         history->initHistory();
     }
     // else the screen is blank and the device is off --> ignore button press*/
+
+    updateCoherence("Red");
+}
+
+void MainWindow::updateCoherence(QString level) {
+    if (level == "Low") { // red light
+        coherenceLight("Red");
+    }
+    else if (level == "Med") { // blue light
+        coherenceLight("Blue");
+    }
+    else if (level == "High") { // green light
+        coherenceLight("Green");
+    }
+    else if (level == "Off") {
+        coherenceLight("Off");
+    }
+}
+
+void MainWindow::updateBattery() {
+    --batteryLevel;
+}
+
+void MainWindow::changePowerStatus() {
+    //qInfo() << "changePowerStatus";
+    if (on) { // device is on --> turn off device
+        on = false;
+        updateScreen("Blank");
+        updateCoherence("Off");
+    }
+    else if (batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
+        on = true;
+        menu->initialize();
+        updateScreen("Menu");
+    }
 }
 
 void MainWindow::updateScreen(QString newScreen) {
@@ -162,4 +183,20 @@ void MainWindow::updateScreen(QString newScreen) {
         ui->screen->setCurrentWidget(ui->settings);
     }
 
+}
+
+/* private methods */
+
+void MainWindow::coherenceLight(QString color) {
+    if (color == "Red") {
+        redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(255, 0, 0)));
+        blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 128, 255)));
+        greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 255, 128)));
+    }
+    else if (color == "Blue") {
+        //
+    }
+    else if (color == "Green") {
+        //
+    }
 }

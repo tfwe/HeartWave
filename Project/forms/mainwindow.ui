@@ -670,7 +670,7 @@
            </palette>
           </property>
           <property name="currentIndex">
-           <number>4</number>
+           <number>2</number>
           </property>
           <widget class="QWidget" name="blank"/>
           <widget class="QWidget" name="menu">
@@ -1099,18 +1099,21 @@
                    </spacer>
                   </item>
                   <item>
-                   <widget class="QLabel" name="breath">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
+                   <widget class="QSlider" name="breathPacer">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
                     </property>
-                    <property name="text">
-                     <string>Breathe in... Breathe out...</string>
+                    <property name="invertedAppearance">
+                     <bool>false</bool>
                     </property>
-                    <property name="alignment">
-                     <set>Qt::AlignCenter</set>
+                    <property name="invertedControls">
+                     <bool>false</bool>
+                    </property>
+                    <property name="tickPosition">
+                     <enum>QSlider::TicksBothSides</enum>
+                    </property>
+                    <property name="tickInterval">
+                     <number>1</number>
                     </property>
                    </widget>
                   </item>

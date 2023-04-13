@@ -19,6 +19,7 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QPushButton>
+#include <QtWidgets/QSlider>
 #include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QVBoxLayout>
@@ -90,12 +91,13 @@ public:
     QLabel *label_6;
     QLabel *achievementValue;
     QLabel *heart;
+    QSpacerItem *verticalSpacer;
     QHBoxLayout *horizontalLayout_2;
     QSpacerItem *horizontalSpacer;
     QVBoxLayout *verticalLayout_4;
     QCustomPlot *graph;
     QSpacerItem *verticalSpacer_2;
-    QLabel *breath;
+    QSlider *breathPacer;
     QSpacerItem *horizontalSpacer_2;
     QWidget *sessionSummary;
     QVBoxLayout *verticalLayout_15;
@@ -472,14 +474,12 @@ public:
         verticalLayout->setObjectName(QString::fromUtf8("verticalLayout"));
         label_2 = new QLabel(session);
         label_2->setObjectName(QString::fromUtf8("label_2"));
-        label_2->setMaximumSize(QSize(16777215, 22));
         label_2->setAlignment(Qt::AlignCenter);
 
         verticalLayout->addWidget(label_2);
 
         coherenceValue = new QLabel(session);
         coherenceValue->setObjectName(QString::fromUtf8("coherenceValue"));
-        coherenceValue->setMaximumSize(QSize(16777215, 20));
         coherenceValue->setAlignment(Qt::AlignCenter);
 
         verticalLayout->addWidget(coherenceValue);
@@ -491,14 +491,12 @@ public:
         verticalLayout_2->setObjectName(QString::fromUtf8("verticalLayout_2"));
         label_4 = new QLabel(session);
         label_4->setObjectName(QString::fromUtf8("label_4"));
-        label_4->setMaximumSize(QSize(16777215, 22));
         label_4->setAlignment(Qt::AlignCenter);
 
         verticalLayout_2->addWidget(label_4);
 
         lengthValue = new QLabel(session);
         lengthValue->setObjectName(QString::fromUtf8("lengthValue"));
-        lengthValue->setMaximumSize(QSize(16777215, 20));
         lengthValue->setAlignment(Qt::AlignCenter);
 
         verticalLayout_2->addWidget(lengthValue);
@@ -510,14 +508,12 @@ public:
         verticalLayout_3->setObjectName(QString::fromUtf8("verticalLayout_3"));
         label_6 = new QLabel(session);
         label_6->setObjectName(QString::fromUtf8("label_6"));
-        label_6->setMaximumSize(QSize(16777215, 22));
         label_6->setAlignment(Qt::AlignCenter);
 
         verticalLayout_3->addWidget(label_6);
 
         achievementValue = new QLabel(session);
         achievementValue->setObjectName(QString::fromUtf8("achievementValue"));
-        achievementValue->setMaximumSize(QSize(16777215, 20));
         achievementValue->setAlignment(Qt::AlignCenter);
 
         verticalLayout_3->addWidget(achievementValue);
@@ -533,6 +529,10 @@ public:
 
 
         layout->addLayout(horizontalLayout);
+
+        verticalSpacer = new QSpacerItem(20, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
+
+        layout->addItem(verticalSpacer);
 
         horizontalLayout_2 = new QHBoxLayout();
         horizontalLayout_2->setObjectName(QString::fromUtf8("horizontalLayout_2"));
@@ -558,16 +558,15 @@ public:
 
         verticalLayout_4->addItem(verticalSpacer_2);
 
-        breath = new QLabel(session);
-        breath->setObjectName(QString::fromUtf8("breath"));
-        QSizePolicy sizePolicy5(QSizePolicy::Preferred, QSizePolicy::Fixed);
-        sizePolicy5.setHorizontalStretch(0);
-        sizePolicy5.setVerticalStretch(0);
-        sizePolicy5.setHeightForWidth(breath->sizePolicy().hasHeightForWidth());
-        breath->setSizePolicy(sizePolicy5);
-        breath->setAlignment(Qt::AlignCenter);
+        breathPacer = new QSlider(session);
+        breathPacer->setObjectName(QString::fromUtf8("breathPacer"));
+        breathPacer->setOrientation(Qt::Horizontal);
+        breathPacer->setInvertedAppearance(false);
+        breathPacer->setInvertedControls(false);
+        breathPacer->setTickPosition(QSlider::TicksBothSides);
+        breathPacer->setTickInterval(1);
 
-        verticalLayout_4->addWidget(breath);
+        verticalLayout_4->addWidget(breathPacer);
 
 
         horizontalLayout_2->addLayout(verticalLayout_4);
@@ -901,7 +900,6 @@ public:
         cable = new QLabel(centralwidget);
         cable->setObjectName(QString::fromUtf8("cable"));
         cable->setMinimumSize(QSize(32, 0));
-        cable->setAlignment(Qt::AlignCenter);
 
         horizontalLayout_8->addWidget(cable);
 
@@ -927,7 +925,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        screen->setCurrentIndex(4);
+        screen->setCurrentIndex(2);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -952,7 +950,6 @@ public:
         label_6->setText(QApplication::translate("MainWindow", "Achievement", nullptr));
         achievementValue->setText(QApplication::translate("MainWindow", "0.0", nullptr));
         heart->setText(QString());
-        breath->setText(QApplication::translate("MainWindow", "Breathe in... Breathe out...", nullptr));
         challengeLevelSummary->setText(QApplication::translate("MainWindow", "Challenge level:", nullptr));
         challengeLevelSummaryValue->setText(QString());
         coherenceSummary->setTitle(QApplication::translate("MainWindow", "Coherence", nullptr));

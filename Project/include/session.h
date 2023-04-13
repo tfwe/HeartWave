@@ -27,6 +27,8 @@ public slots:
 private:
     QWidget *ui_session;
     int breathLength = 10;
+    int breathCounter = 1;
+    int breathDirection = 1; //either 1 or -1 to add every time to breathCounter value (slider)
 
     QTimer *timer;
     int numDataPoints;

@@ -3,7 +3,6 @@
 History::History(QObject *parent) : QObject(parent) {}
 
 History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_history(ui_history) {
-    qDebug()<<"LETS GOOOOOOOOO";
     qDebug()<<sessionHistory.size();
     layoutHistory = new QVBoxLayout(ui_history);
     initHistory();
@@ -12,7 +11,6 @@ History::History(QObject *parent, QWidget *ui_history) : QObject(parent), ui_his
 History::History() {}
 
 void History::initHistory(){
-    qDebug()<<"LETS GOOOOOOOOO in INIT HIST";
     clearAll();
     qDebug()<<sessionHistory.size();
 

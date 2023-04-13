@@ -2,6 +2,7 @@
 #define SESSION_H
 
 #include "defs.h"
+#include "qcustomplot.h"
 
 class Session : public QObject
 {
@@ -31,8 +32,13 @@ private:
     QVector<double> HRVData;
     QVector<double> coherenceData;
 
-    double HRVInputData [40] = {50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0}; //Data to be read and added to HRVData during session.
-    double coherenceInputData [40] = {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
+    double HRVInputData [40] =
+    {50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0,
+     50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0, 50.0, 60.0, 60.0, 50.0, 70.0}; //Data to be read and added to HRVData during session.
+    double coherenceInputData [40] =
+    {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0,
+     1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
+    QVector<double> graphXAxis;
 
     //% time in different coherance levels. average coherence, length of session, achievement score.
     int id; // what's id for?

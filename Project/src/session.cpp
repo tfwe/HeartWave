@@ -14,6 +14,10 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     timer = new QTimer(this);
     connect (timer, SIGNAL(timeout()), this, SLOT(timerTrigger()));
     numDataPoints = 0;
+
+    ui_session->findChild<QCustomPlot*>("graph")->addGraph();
+    ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,1);
+    ui_session->findChild<QCustomPlot*>("graph")->yAxis->setRange(45,90);
 }
 
 
@@ -21,6 +25,9 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
 
 void Session::startSession() {
     numDataPoints = 0;
+    HRVData.clear();
+    coherenceData.clear();
+    graphXAxis.clear();
     qInfo("-----------Timer starting");
     timer->start(1000); // milliseconds
 }
@@ -30,7 +37,7 @@ void Session::endSession() {
     timer->stop();
 
     SessionSummary* newSummary = new SessionSummary(calculateAverage(), numDataPoints, calculateAchievementScore(), coherenceData);
-    History.addSession(newSummary);
+    //History.addSession(newSummary);
 
     //display session summary
 }
@@ -38,6 +45,8 @@ void Session::endSession() {
 void Session::buttonPressed(QString button) {
     if (button == "Return") {
         emit updateScreen("Menu");
+
+        timer->stop();
     }
     else if(button == "Circle"){
         if(!timer->isActive()){
@@ -51,18 +60,25 @@ void Session::buttonPressed(QString button) {
 
 //Updates screen and data every second.
 void Session::timerTrigger(){
-    qInfo("-----------Timer trigger");
+    qInfo() << "Reading new HRV: " << readNewHRV();
+
     HRVData.append(readNewHRV());
-    coherenceData.append(readNewCoherence());
+    coherenceData.append(readNewCoherence()); //only every 5 seconds
+    graphXAxis.append(numDataPoints);
+
+
+    ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
+    //ui_session->findChild<QLabel*>("lengthValue")->setText(QString::number(calculateAchievementScore()));
+    ui_session->findChild<QLabel*>("achievementValue")->setText(QString::number(calculateAchievementScore()));
+
+    ui_session->findChild<QCustomPlot*>("graph")->graph(0)->setData(graphXAxis, HRVData);
+    ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,numDataPoints);
+    ui_session->findChild<QCustomPlot*>("graph")->replot();
     numDataPoints++;
 
 
-
-
     //batteryLevel--;
-    //customPlot.replot();
-    //score = calculateAchievementScore();
-    //time =
+
 }
 
 // this will update every time breath length is changed in settings screen
@@ -80,8 +96,6 @@ double Session::readNewHRV(){
 double Session::readNewCoherence(){
     return coherenceInputData[numDataPoints];
 }
-
-
 
 double Session::calculateAverage() {
 

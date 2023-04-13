@@ -108,7 +108,7 @@ void MainWindow::buttonPressed(QString button) {
     }
     else if (currentScreen == ui->session) {
         session->buttonPressed(button);
-        history->intsHistory.push_back(1);
+        history->intsHistory.push_back(1); //for testing history UI - remove later
     }
     else if (currentScreen == ui->settings) {
         settings->buttonPressed(button);

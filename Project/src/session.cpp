@@ -37,6 +37,8 @@ void Session::endSession() {
     timer->stop();
 
     SessionSummary* newSummary = new SessionSummary(calculateAverage(), numDataPoints, calculateAchievementScore(), coherenceData);
+
+    qInfo() << newSummary->getDate()->toString();
     //History.addSession(newSummary);
 
     //display session summary
@@ -134,7 +136,7 @@ SessionSummary::SessionSummary(double ac, int sl, double a, QVector<double> data
   , sessionLength(sl)
   , achievement(a)
 {
-    //date = date->currentDateTime();
+    date = new QDateTime(QDateTime::currentDateTime());
     calculatePercentages(data);
 }
 
@@ -167,3 +169,4 @@ double SessionSummary::getHighCoherenceTime() { return highCoherenceTime; }
 double SessionSummary::getAverageCoherence() { return averageCoherence; }
 int SessionSummary::getSessionLength() { return sessionLength; }
 double SessionSummary::getAchievement() { return achievement; }
+QDateTime* SessionSummary::getDate() { return date; }

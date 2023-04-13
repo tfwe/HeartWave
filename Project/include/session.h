@@ -75,6 +75,7 @@ public:
     double getAverageCoherence();
     int getSessionLength();
     double getAchievement();
+    QDateTime* getDate();
 
 private:
     QDateTime* date;

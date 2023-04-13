@@ -26,11 +26,12 @@ public:
 
 public slots:
     // received from ui
-    void updateBattery();
-    void changePowerStatus();
     void buttonPressed(QString);
 
     // received from back-end
+    void updateCoherence(QString);
+    void updateBattery();
+    void changePowerStatus();
     void updateScreen(QString);
 
 
@@ -48,6 +49,8 @@ private:
     bool on = false; // is the device on or off
     int batteryLevel = 100; // when it drops to 0 device powers off and can't be powered back on until plugged in to charge
 
+    // private methods
+    void coherenceLight(QString);
 
 
 

@@ -5,7 +5,7 @@ QMainWindow {
 QPushButton, QGroupBox, QGraphicsView {
     color: black;
     background-color: white;
-    border: 0;
+    border: 0px solid black;
 }
 
 QPushButton #menuButton {
@@ -23,7 +23,7 @@ QLabel {
     font-weight: bold;
 }
 
-QFrame {
+.QFrame {
     color: #393646;
     border: 2px solid #F4EEE0;
 }

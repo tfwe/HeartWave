@@ -9,57 +9,60 @@
 
 Session::Session(QObject *parent) : QObject(parent) {}
 
-Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui) {}
-
-Session::Session(int i, QVector<float> coheranceData, int sessionLength): id(i), sessionLengthSeconds(sessionLength){
-    percentageTimeHigh = 0;
-    percentageTimeMedium = 0;
-    percentageTimeLow = 0;
-
-    //Setup for timer and number generator
+Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui) {
+    //Setup for timer
     timer = new QTimer(this);
     connect (timer, SIGNAL(timeout()), this, SLOT(timerTrigger()));
-    generator = new QRandomGenerator();
     numDataPoints = 0;
-
-    calculatePercentages(coheranceData);
-    averageCoherance = calculateAverage(coheranceData);
-    achievementScore = calculateAchievementScore(coheranceData);
 }
+
 
 /* slots */
 
 void Session::startSession() {
     numDataPoints = 0;
+    qInfo("-----------Timer starting");
     timer->start(1000); // milliseconds
 }
 
+//Stop timer, add summary to history
 void Session::endSession() {
     timer->stop();
-    /*
-     *
 
-    //display session summary
-    *
-    */
     //SessionSummary newSummary = new SessionSummary(1, QVector<float> coheranceData, numDataPoints);
     //History.addSession(newSummary);
+
+    //display session summary
 }
 
 void Session::buttonPressed(QString button) {
     if (button == "Return") {
         emit updateScreen("Menu");
     }
+    else if(button == "Circle"){
+        if(!timer->isActive()){
+            startSession();
+        }
+        else{
+            endSession();
+        }
+    }
 }
 
+//Updates screen and data every second.
 void Session::timerTrigger(){
+    qInfo("-----------Timer trigger");
     HRVData.append(readNewHRV());
     coheranceData.append(readNewCoherance());
     numDataPoints++;
 
+
+
+
     //batteryLevel--;
-    //update graph
-    //update scores
+    //customPlot.replot();
+    //score = calculateAchievementScore();
+    //time =
 }
 
 // this will update every time breath length is changed in settings screen
@@ -78,25 +81,7 @@ float Session::readNewCoherance(){
     return coheranceInputData[numDataPoints];
 }
 
-void Session::calculatePercentages(QVector<float> data) {
-    int high = 0;
-    int medium = 0;
-    int low = 0;
 
-    for(int i = 0; i < data.size(); i++){
-        if(data.at(i) < 0.6){
-            low++;
-        } else if (data.at(i) > 2.1){
-            high++;
-        } else {
-            medium++;
-        }
-    }
-
-    percentageTimeHigh = 100 * (high/data.size());
-    percentageTimeMedium = 100 * (medium/data.size());
-    percentageTimeLow = 100 * (low/data.size());
-}
 
 float Session::calculateAverage(QVector<float> data) {
 
@@ -109,11 +94,11 @@ float Session::calculateAverage(QVector<float> data) {
     return accumulator/data.size();
 }
 
-float Session::calculateAchievementScore(QVector<float> data) {
+float Session::calculateAchievementScore() {
     float accumulator = 0;
 
-    for(int i = 0; i < data.size(); i++){
-        accumulator += data.at(i);
+    for(int i = 0; i < coheranceData.size(); i++){
+        accumulator += coheranceData.at(i);
     }
 
     return accumulator;
@@ -130,17 +115,33 @@ float Session::calculateAchievementScore(QVector<float> data) {
 
 SessionSummary::SessionSummary(QObject *parent) : QObject(parent) { }
 
-SessionSummary::SessionSummary(QObject *parent, QString cl, int lct, int mct, int hct, int ac, int sl, int a) :
-    QObject(parent)
-  , challengeLevel(cl)
-  , lowCoherenceTime(lct)
-  , medCoherenceTime(mct)
-  , highCoherenceTime(hct)
-  , averageCoherence(ac)
+SessionSummary::SessionSummary(int ac, int sl, int a, QVector<float> data) :
+    averageCoherence(ac)
   , sessionLength(sl)
   , achievement(a)
 {
+    //date = date->currentDateTime();
+    calculatePercentages(data);
+}
 
+void SessionSummary::calculatePercentages(QVector<float> data) {
+    int high = 0;
+    int medium = 0;
+    int low = 0;
+
+    for(int i = 0; i < data.size(); i++){
+        if(data.at(i) < 0.6){
+            low++;
+        } else if (data.at(i) > 2.1){
+            high++;
+        } else {
+            medium++;
+        }
+    }
+
+    highCoherenceTime = 100 * (high/data.size());
+    medCoherenceTime = 100 * (medium/data.size());
+    lowCoherenceTime = 100 * (low/data.size());
 }
 
 /* getters */

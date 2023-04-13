@@ -9,7 +9,6 @@ class Session : public QObject
 public:
     explicit Session(QObject *parent = nullptr);
     Session(QObject*, QWidget*); // this is the one currently being used in mainwindow constructor
-    Session(int, QVector<float>, int);
 
 signals:
     void updateScreen(QString);
@@ -27,7 +26,6 @@ private:
     int breathLength = 10;
 
     QTimer *timer;
-    QRandomGenerator* generator;
     int numDataPoints;
     QVector<double> HRVData;
     QVector<double> coheranceData;
@@ -50,7 +48,7 @@ private:
     float readNewCoherance();
     float calculateAverage(QVector<float>);
     void calculatePercentages(QVector<float>);
-    float calculateAchievementScore(QVector<float>);
+    float calculateAchievementScore();
 };
 
 class SessionSummary : public QObject
@@ -58,7 +56,9 @@ class SessionSummary : public QObject
     Q_OBJECT
 public:
     explicit SessionSummary(QObject *parent = nullptr);
-    SessionSummary(QObject*, QString, int, int, int, int, int, int);
+    SessionSummary(int, int, int, QVector<float>);
+
+    void calculatePercentages(QVector<float>);
 
     // getters
     QString getChallengeLevel();
@@ -70,10 +70,11 @@ public:
     int getAchievement();
 
 private:
+    QDateTime* date;
     QString challengeLevel = "";
-    int lowCoherenceTime = 0;
-    int medCoherenceTime = 0;
-    int highCoherenceTime = 0;
+    float lowCoherenceTime = 0;
+    float medCoherenceTime = 0;
+    float highCoherenceTime = 0;
     int averageCoherence = 0;
     int sessionLength = 0;
     int achievement = 0;

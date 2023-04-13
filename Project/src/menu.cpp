@@ -94,14 +94,3 @@ void Menu::updateSelected(QFrame *s) {
 
     selected = s;
 }
-
-/*
-void Menu::getData(){
-    HRVData.append(50 + 50*generator->generateDouble());
-    coheranceData.append(4*generator->generateDouble());
-    numDataPoints++;
-
-    //every 5 seconds update coherance score
-    //update timer
-    //update achievement score
-}*/

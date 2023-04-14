@@ -28,8 +28,6 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
 
     // breath pacer slider
     breathPacer = ui_session->findChild<QSlider*>("breathPacer");
-    breathPacer->setMaximum(breathLength/2);
-    breathPacer->setMinimum(0);
 
 }
 
@@ -38,6 +36,8 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
 
 void Session::startSession() {
     numDataPoints = 0;
+    breathPacer->setMaximum(breathLength/2);
+    breathPacer->setMinimum(0);
     HRVData.clear();
     coherenceData.clear();
     graphXAxis.clear();

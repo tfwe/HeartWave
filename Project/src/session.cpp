@@ -20,7 +20,7 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     // should have a graph variable, instead of finding multiple times
     ui_session->findChild<QCustomPlot*>("graph")->addGraph();
     ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,1);
-    ui_session->findChild<QCustomPlot*>("graph")->yAxis->setRange(45,90);
+    ui_session->findChild<QCustomPlot*>("graph")->yAxis->setRange(55,115);
 
     // heart rate icon
     heartRateIcon = ui_session->findChild<QLabel*>("heart");
@@ -88,7 +88,7 @@ void Session::buttonPressed(QString button) {
 
 //Updates screen and data every second.
 void Session::timerTrigger(){
-    qInfo() << "Reading new HRV: " << readNewHRV();
+    //qInfo() << "Reading new HRV: " << readNewHRV();
 
     // should create a breathPacer variable and set the max/min in the constructor instead
     ui_session->findChild<QSlider*>("breathPacer")->setMaximum(breathLength/2);
@@ -100,11 +100,19 @@ void Session::timerTrigger(){
     breathCounter += breathDirection;
 
     HRVData.append(readNewHRV());
-    coherenceData.append(readNewCoherence()); //only every 5 seconds
+    if(numDataPoints % 5 == 0 && numDataPoints > 0) {
+        //Want to use your own coherence data?
+        //coherenceData.append(readNewCoherence());
+        //ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
+
+        //Calculating coherence data
+        coherenceData.append(calculateNewCoherence());
+        ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(coherenceData.last()));
+
+    } //Coherence is updated
+
     graphXAxis.append(numDataPoints);
 
-
-    ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
     //ui_session->findChild<QLabel*>("lengthValue")->setText(QString::number(calculateAchievementScore()));
     ui_session->findChild<QLabel*>("achievementValue")->setText(QString::number(calculateAchievementScore()));
 
@@ -137,6 +145,22 @@ double Session::readNewHRV(){
 
 double Session::readNewCoherence(){
     return coherenceInputData[numDataPoints];
+}
+
+double Session::calculateNewCoherence(){
+    double minHRV = 1000;
+    double maxHRV = 0;
+
+    for(int i = 0; i < 5; i++){
+        if(minHRV > HRVData.at(numDataPoints-i)){
+            minHRV = HRVData.at(numDataPoints-i);
+        }
+        if(maxHRV < HRVData.at(numDataPoints-i)){
+            maxHRV = HRVData.at(numDataPoints-i);
+        }
+    }
+
+    return maxHRV/(maxHRV-minHRV)-2;
 }
 
 double Session::calculateAverage() {
@@ -181,9 +205,9 @@ SessionSummary::SessionSummary(double ac, int sl, double a, QVector<double> data
 }
 
 void SessionSummary::calculatePercentages(QVector<double> data) {
-    int high = 0;
-    int medium = 0;
-    int low = 0;
+    double high = 0;
+    double medium = 0;
+    double low = 0;
 
     for(int i = 0; i < data.size(); i++){
         if(data.at(i) < 0.6){

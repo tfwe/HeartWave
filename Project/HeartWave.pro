@@ -16,6 +16,7 @@ SOURCES += \
     src/menu.cpp \
     src/qcustomplot.cpp \
     src/session.cpp \
+    src/sessionsummary.cpp \
     src/settings.cpp
 
 HEADERS += \
@@ -25,6 +26,7 @@ HEADERS += \
     include/menu.h \
     include/qcustomplot.h \
     include/session.h \
+    include/sessionsummary.h \
     include/settings.h
 
 FORMS += \

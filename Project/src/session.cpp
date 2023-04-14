@@ -17,7 +17,6 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     numDataPoints = 0;
 
     // setup for graph
-    // should have a graph variable, instead of finding multiple times
     graph = ui_session->findChild<QCustomPlot*>("graph");
     graph->addGraph();
     graph->xAxis->setRange(0,1);
@@ -94,8 +93,6 @@ void Session::buttonPressed(QString button) {
 //Updates screen and data every second.
 void Session::timerTrigger(){
     //qInfo() << "Reading new HRV: " << readNewHRV();
-
-    // should create a breathPacer variable and set the max/min in the constructor instead
 
     breathPacer->setSliderPosition(breathCounter);
     if (breathCounter == breathLength/2 || breathCounter == 0) {
@@ -187,59 +184,3 @@ double Session::calculateAchievementScore() {
 
     return accumulator;
 }
-
-
-
-/*
- * SessionSummary class
- *
- */
-
-/* constructors & destructors */
-
-SessionSummary::SessionSummary(QObject *parent) : QObject(parent) { }
-
-SessionSummary::SessionSummary(double ac, int sl, double a, QVector<double> data) :
-    averageCoherence(ac)
-  , sessionLength(sl)
-  , achievement(a)
-{
-    date = new QDateTime(QDateTime::currentDateTime());
-    calculatePercentages(data);
-}
-
-void SessionSummary::calculatePercentages(QVector<double> data) {
-    double high = 0;
-    double medium = 0;
-    double low = 0;
-
-    for(int i = 0; i < data.size(); i++){
-        if(data.at(i) < 0.6){
-            low++;
-        } else if (data.at(i) > 2.1){
-            high++;
-        } else {
-            medium++;
-        }
-    }
-
-    highCoherenceTime = 100 * (high/data.size());
-    medCoherenceTime = 100 * (medium/data.size());
-    lowCoherenceTime = 100 * (low/data.size());
-}
-
-/* getters */
-
-QString SessionSummary::getChallengeLevel() { return challengeLevel; }
-double SessionSummary::getLowCoherenceTime() { return lowCoherenceTime; }
-double SessionSummary::getMedCoherenceTime() { return medCoherenceTime; }
-double SessionSummary::getHighCoherenceTime() { return highCoherenceTime; }
-double SessionSummary::getAverageCoherence() { return averageCoherence; }
-int SessionSummary::getSessionLength() { return sessionLength; }
-double SessionSummary::getAchievement() { return achievement; }
-QDateTime* SessionSummary::getDate() { return date; }
-int SessionSummary::getSessionID() { return id;}
-
-
-
-void SessionSummary::setId(int i) { id = i; }

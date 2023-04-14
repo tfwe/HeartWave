@@ -43,10 +43,12 @@ private:
 
     Menu* menu;
     Session* session;
+    SessionSummary* sessionSummary;
     History* history;
     Settings* settings;
 
     bool on = false; // is the device on or off
+    // TODO: move battery level to session
     int batteryLevel = 100; // when it drops to 0 device powers off and can't be powered back on until plugged in to charge
 
     // private methods

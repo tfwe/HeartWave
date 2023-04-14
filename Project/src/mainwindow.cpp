@@ -9,6 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
     session = new Session(this, ui->session);
+    //sessionSummary = new SessionSummary(this, ui->sessionSummary);
     history = new History(this, ui->history);
     settings = new Settings(this, ui->settings);
 
@@ -73,6 +74,7 @@ MainWindow::MainWindow(QWidget *parent)
     qInfo() << "back-end to ui";
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
     connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
+    //connect(sessionSummary, &SessionSummary::updateScreen, this, &MainWindow::updateScreen);
     connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
     connect(settings, &Settings::updateScreen, this, &MainWindow::updateScreen);
     connect(session, &Session::updateCoherence, this, &MainWindow::updateCoherence);
@@ -155,7 +157,8 @@ void MainWindow::changePowerStatus() {
         updateScreen("Blank");
         updateCoherence("Off");
     }
-    else if (batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
+    // else if (session->batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
+    else if (batteryLevel > 0) {
         on = true;
         menu->initialize();
         updateScreen("Menu");

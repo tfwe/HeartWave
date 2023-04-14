@@ -79,13 +79,13 @@ void Session::buttonPressed(QString button) {
             heartRateDetected = false;
             heartRateIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/no-heart")));
 
-            // TODO: what happens when the sensor disconnects
+            timer->stop();
         }
         else { // no heartRateDetected
             heartRateDetected = true;
             heartRateIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
 
-            // TODO: what happens when the sensor reconnects
+            timer->start(1000);
         }
     }
 }

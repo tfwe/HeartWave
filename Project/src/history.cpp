@@ -71,6 +71,7 @@ void History::buttonPressed(QString button) {
     qDebug() << "ARROW PRESSED IN HISTORY" << button;
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     QFrame* frame;
+    int index;
 
     qDebug()<<allFrames.size();
 
@@ -89,6 +90,23 @@ void History::buttonPressed(QString button) {
         if(getIndex(frame) - 2 >= 0 && frame != nullptr){
             updateSelected(allFrames.at(getIndex(frame)-2));
             scrollHistory->ensureWidgetVisible(frame,50,50);
+        }
+    }
+    else if(button == "Circle"){
+        if(sessionHistory.size() > 0){
+            qDebug()<<"Test1";
+            frame = getSelected();
+            index = getIndex(frame);
+            qDebug()<<"INDEX: " << index;
+            qDebug()<<"SESSIONSUM DATA: DATE              = "<<sessionHistory.at((index/2))->getDate()->toString();
+            qDebug()<<"                 ChallengeLevel    = "<<sessionHistory.at((index/2))->getChallengeLevel();
+            qDebug()<<"                 LowCoherenceTime  = "<<sessionHistory.at((index/2))->getLowCoherenceTime();
+            qDebug()<<"                 MedCoherenceTime  = "<<sessionHistory.at((index/2))->getMedCoherenceTime();
+            qDebug()<<"                 HighCoherenceTime = "<<sessionHistory.at((index/2))->getHighCoherenceTime();
+            qDebug()<<"                 AverageCoherence  = "<<sessionHistory.at((index/2))->getAverageCoherence();
+            qDebug()<<"                 SessionLength     = "<<sessionHistory.at((index/2))->getSessionLength();
+            qDebug()<<"                 Achievement       = "<<sessionHistory.at((index/2))->getAchievement();
+            qDebug()<<"                 ID                = "<<sessionHistory.at((index/2))->getSessionID();
         }
     }
 }
@@ -128,12 +146,10 @@ int History::getIndex(QFrame* frame){
     }
 }
 
-
 void History::addSession(SessionSummary* sess){
     sess->setId(sessionHistory.size());
     sessionHistory.push_back(sess);
 }
-
 
 void History::deleteSession(SessionSummary* sess){
     for(int i=0; i < sessionHistory.size(); ++i){

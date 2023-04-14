@@ -34,6 +34,8 @@ public slots:
     void changePowerStatus();
     void updateScreen(QString);
 
+    void factoryReset();
+
 
 private:
     Ui::MainWindow *ui;

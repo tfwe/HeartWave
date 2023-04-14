@@ -2,6 +2,7 @@
 #define SETTINGS_H
 
 #include "defs.h"
+#include "history.h"
 
 class Settings : public QObject
 {
@@ -20,6 +21,8 @@ signals:
     void breathTime(int);
     void updateScreen(QString);
 
+    void settingFactoryReset();
+
 
 private:
     QWidget *ui_settings; // settings screen
@@ -32,7 +35,6 @@ private:
 
     // private methods
     void updateSelected(QFrame*);
-    void resetToFactoryDefault();
 };
 
 #endif // SETTINGS_H

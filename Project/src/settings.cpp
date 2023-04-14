@@ -66,7 +66,10 @@ void Settings::buttonPressed(QString button) {
             updateSelected(breathOption);
         }
         else if (button == "Circle") {
-            //
+            int value = 10;
+            breathTimeValue->setText(QString::number(value));
+            emit breathTime(value);
+            emit settingFactoryReset();
         }
         else if (button == "Return") {
             emit updateScreen("Menu");
@@ -89,6 +92,3 @@ void Settings::updateSelected(QFrame *s) {
     selected = s;
 }
 
-void Settings::resetToFactoryDefault() {
-    //
-}

@@ -86,6 +86,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(session, &Session::addSummaryToHistory, history, &History::addSession);
 
+    connect(settings, &Settings::settingFactoryReset, this, &MainWindow::factoryReset);
+
 }
 
 MainWindow::~MainWindow()
@@ -123,7 +125,6 @@ void MainWindow::buttonPressed(QString button) {
     }
 
     if (button == "Return") {
-        //history->clearAll();
         history->initHistory();
     }
     // else the screen is blank and the device is off --> ignore button press*/
@@ -149,6 +150,14 @@ void MainWindow::updateCoherence(QString level) {
 void MainWindow::updateBattery() {
     --batteryLevel;
 }
+
+
+void MainWindow::factoryReset(){
+    history->deleteHistory();
+    history->initHistory();
+}
+
+
 
 void MainWindow::changePowerStatus() {
     //qInfo() << "changePowerStatus";

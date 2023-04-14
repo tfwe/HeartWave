@@ -163,7 +163,6 @@ void History::deleteHistory(){
     sessionHistory.clear();
 }
 
-
 SessionSummary* History::getSession(int id){}
 
 

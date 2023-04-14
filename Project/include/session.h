@@ -27,6 +27,8 @@ public slots:
 private:
     QWidget *ui_session;
     QLabel *heartRateIcon;
+    QSlider* breathPacer;
+    QCustomPlot* graph;
     bool heartRateDetected = true;
 
     int breathLength = 10;
@@ -106,7 +108,6 @@ private:
     double achievement = 0;
     int id;
 
-    //QCustomPlot graph;  // optional?
 
 };
 

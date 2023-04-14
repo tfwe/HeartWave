@@ -18,13 +18,18 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
 
     // setup for graph
     // should have a graph variable, instead of finding multiple times
-    ui_session->findChild<QCustomPlot*>("graph")->addGraph();
-    ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,1);
-    ui_session->findChild<QCustomPlot*>("graph")->yAxis->setRange(55,115);
+    graph = ui_session->findChild<QCustomPlot*>("graph");
+    graph->addGraph();
+    graph->xAxis->setRange(0,1);
+    graph->yAxis->setRange(55,115);
 
     // heart rate icon
     heartRateIcon = ui_session->findChild<QLabel*>("heart");
 
+    // breath pacer slider
+    breathPacer = ui_session->findChild<QSlider*>("breathPacer");
+    breathPacer->setMaximum(breathLength/2);
+    breathPacer->setMinimum(0);
 
 }
 
@@ -91,9 +96,8 @@ void Session::timerTrigger(){
     //qInfo() << "Reading new HRV: " << readNewHRV();
 
     // should create a breathPacer variable and set the max/min in the constructor instead
-    ui_session->findChild<QSlider*>("breathPacer")->setMaximum(breathLength/2);
-    ui_session->findChild<QSlider*>("breathPacer")->setMinimum(0);
-    ui_session->findChild<QSlider*>("breathPacer")->setSliderPosition(breathCounter);
+
+    breathPacer->setSliderPosition(breathCounter);
     if (breathCounter == breathLength/2 || breathCounter == 0) {
         breathDirection *= -1;  // change direction
     }
@@ -117,9 +121,9 @@ void Session::timerTrigger(){
     ui_session->findChild<QLabel*>("achievementValue")->setText(QString::number(calculateAchievementScore()));
 
     // have graph variable
-    ui_session->findChild<QCustomPlot*>("graph")->graph(0)->setData(graphXAxis, HRVData);
-    ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,numDataPoints);
-    ui_session->findChild<QCustomPlot*>("graph")->replot();
+    graph->graph(0)->setData(graphXAxis, HRVData);
+    graph->xAxis->setRange(0,numDataPoints);
+    graph->replot();
 
 
     numDataPoints++;

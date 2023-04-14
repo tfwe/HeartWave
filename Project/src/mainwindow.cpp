@@ -14,15 +14,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     updateScreen("Blank");
 
-    qInfo() << "setup ui";
-    // make the three coloured rectangles
-    redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(255, 128, 128))); // (255, 0, 0)
-    blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 128, 255))); // (0, 0, 255)
-    greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 255, 128))); // (0, 255, 0)
-    ui->redRect->setScene(&redScene);
-    ui->blueRect->setScene(&blueScene);
-    ui->greenRect->setScene(&greenScene);
-
+    qInfo() << "setup ui icons";
     // setup buttons/icons off screen
     ui->returnArrow->setIcon(QIcon(":/icons/return"));
     ui->returnArrow->setIconSize(QSize(64, 64));
@@ -38,7 +30,12 @@ MainWindow::MainWindow(QWidget *parent)
     ui->circleButton->setIconSize(QSize(64, 64));
     ui->powerButton->setIcon(QIcon(":/icons/power"));
     ui->powerButton->setIconSize(QSize(64, 64));
+    ui->toggleHeart->setIcon(QIcon(":/icons/toggle-heart"));
+    ui->toggleHeart->setIconSize(QSize(64, 64));
     ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
+    ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-off")));
+    ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-off")));
+    ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-off")));
 
     // session screen icons
     ui->battery->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
@@ -69,6 +66,8 @@ MainWindow::MainWindow(QWidget *parent)
             [this] { this->buttonPressed("Return"); });
     connect(ui->menuButton, &QPushButton::clicked,
             [this] { this->buttonPressed("Menu"); });
+    connect(ui->toggleHeart, &QPushButton::clicked,
+            [this] {this->buttonPressed("Toggle Heart"); });
 
     // back-end sending updates to ui
     qInfo() << "back-end to ui";
@@ -191,14 +190,23 @@ void MainWindow::updateScreen(QString newScreen) {
 
 void MainWindow::coherenceLight(QString color) {
     if (color == "Red") {
-        redScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(255, 0, 0)));
-        blueScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 128, 255)));
-        greenScene.addRect(QRectF(0, 0, 60, 15), QPen(Qt::black), QBrush(QColor(128, 255, 128)));
+        ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-on")));
+        ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-off")));
+        ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-off")));
     }
     else if (color == "Blue") {
-        //
+        ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-off")));
+        ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-on")));
+        ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-off")));
     }
     else if (color == "Green") {
-        //
+        ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-off")));
+        ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-off")));
+        ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-on")));
+    }
+    else if (color == "Off") {
+        ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-off")));
+        ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-off")));
+        ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-off")));
     }
 }

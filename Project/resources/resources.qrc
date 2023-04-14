@@ -4,7 +4,6 @@
     </qresource>
     <qresource prefix="/icons">
         <file alias="power">img/001-power-button.png</file>
-        <file>img/002-heart-attack.png</file>
         <file alias="right">img/003-right-arrow.png</file>
         <file alias="return">img/004-return.png</file>
         <file alias="cable">img/005-phone.png</file>
@@ -17,5 +16,12 @@
         <file alias="up">img/up.png</file>
         <file alias="heart">img/heart.png</file>
         <file alias="no-heart">img/no-heart.png</file>
+        <file alias="blue-off">img/blue-off.png</file>
+        <file alias="blue-on">img/blue-on.png</file>
+        <file alias="green-off">img/green-off.png</file>
+        <file alias="green-on">img/green-on.png</file>
+        <file alias="red-off">img/red-off.png</file>
+        <file alias="red-on">img/red-on.png</file>
+        <file alias="toggle-heart">img/toggle-heart.png</file>
     </qresource>
 </RCC>

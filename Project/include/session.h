@@ -13,7 +13,7 @@ public:
 
 signals:
     void updateScreen(QString);
-    void updateCoherence(QString); // to change the lights on the device
+    void updateCoherence(QString); // to change the lights on the device (valid strings are "Low", "Med", "High", "Off")
     void addSummaryToHistory(SessionSummary*);
 
 public slots:
@@ -26,6 +26,9 @@ public slots:
 
 private:
     QWidget *ui_session;
+    QLabel *heartRateIcon;
+    bool heartRateDetected = true;
+
     int breathLength = 10;
     int breathCounter = 1;
     int breathDirection = 1; //either 1 or -1 to add every time to breathCounter value (slider)
@@ -60,6 +63,8 @@ private:
     void calculatePercentages(QVector<double>);
     double calculateAchievementScore();
 };
+
+/* SessionSummary */
 
 class SessionSummary : public QObject
 {

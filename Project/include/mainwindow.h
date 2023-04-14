@@ -8,7 +8,7 @@
 
 #include "menu.h"
 #include "session.h"
-#include "settings.h"
+#include "include/settings.h"
 #include "history.h"
 
 QT_BEGIN_NAMESPACE

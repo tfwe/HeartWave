@@ -10,15 +10,20 @@
 Session::Session(QObject *parent) : QObject(parent) {}
 
 Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui) {
-    //Setup for timer
 
+    // Setup for timer
     timer = new QTimer(this);
     connect (timer, SIGNAL(timeout()), this, SLOT(timerTrigger()));
     numDataPoints = 0;
 
+    // setup for graph
+    // should have a graph variable, instead of finding multiple times
     ui_session->findChild<QCustomPlot*>("graph")->addGraph();
     ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,1);
     ui_session->findChild<QCustomPlot*>("graph")->yAxis->setRange(45,90);
+
+    // heart rate icon
+    heartRateIcon = ui_session->findChild<QLabel*>("heart");
 
 
 }
@@ -33,11 +38,14 @@ void Session::startSession() {
     graphXAxis.clear();
     qInfo("-----------Timer starting");
     timer->start(1000); // milliseconds
+
+    emit updateCoherence("Low");
 }
 
 //Stop timer, add summary to history
 void Session::endSession() {
     timer->stop();
+    emit updateCoherence("Off");
 
     SessionSummary* newSummary = new SessionSummary(calculateAverage(), numDataPoints, calculateAchievementScore(), coherenceData);
 
@@ -61,11 +69,28 @@ void Session::buttonPressed(QString button) {
             endSession();
         }
     }
+    else if (button == "Toggle Heart") {
+        // heart rate sensor connected/disconnected
+        if (heartRateDetected) {
+            heartRateDetected = false;
+            heartRateIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/no-heart")));
+
+            // TODO: what happens when the sensor disconnects
+        }
+        else { // no heartRateDetected
+            heartRateDetected = true;
+            heartRateIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/heart")));
+
+            // TODO: what happens when the sensor reconnects
+        }
+    }
 }
 
 //Updates screen and data every second.
 void Session::timerTrigger(){
     qInfo() << "Reading new HRV: " << readNewHRV();
+
+    // should create a breathPacer variable and set the max/min in the constructor instead
     ui_session->findChild<QSlider*>("breathPacer")->setMaximum(breathLength/2);
     ui_session->findChild<QSlider*>("breathPacer")->setMinimum(0);
     ui_session->findChild<QSlider*>("breathPacer")->setSliderPosition(breathCounter);
@@ -83,6 +108,7 @@ void Session::timerTrigger(){
     //ui_session->findChild<QLabel*>("lengthValue")->setText(QString::number(calculateAchievementScore()));
     ui_session->findChild<QLabel*>("achievementValue")->setText(QString::number(calculateAchievementScore()));
 
+    // have graph variable
     ui_session->findChild<QCustomPlot*>("graph")->graph(0)->setData(graphXAxis, HRVData);
     ui_session->findChild<QCustomPlot*>("graph")->xAxis->setRange(0,numDataPoints);
     ui_session->findChild<QCustomPlot*>("graph")->replot();
@@ -95,9 +121,11 @@ void Session::timerTrigger(){
 
 }
 
-// this will update every time breath length is changed in settings screen
+// this will update when breath length is changed in settings screen
 void Session::updateBreathLength(int value) {
     breathLength = value;
+
+    // TODO: change slider accordingly
 }
 
 

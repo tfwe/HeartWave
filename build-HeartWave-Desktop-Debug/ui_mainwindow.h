@@ -12,7 +12,6 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QFrame>
-#include <QtWidgets/QGraphicsView>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QGroupBox>
 #include <QtWidgets/QHBoxLayout>
@@ -39,9 +38,9 @@ public:
     QVBoxLayout *verticalLayout_6;
     QHBoxLayout *horizontalLayout_3;
     QSpacerItem *horizontalSpacer_3;
-    QGraphicsView *redRect;
-    QGraphicsView *blueRect;
-    QGraphicsView *greenRect;
+    QLabel *redLight;
+    QLabel *blueLight;
+    QLabel *greenLight;
     QSpacerItem *horizontalSpacer_4;
     QStackedWidget *screen;
     QWidget *blank;
@@ -163,6 +162,7 @@ public:
     QSpacerItem *horizontalSpacer_14;
     QHBoxLayout *horizontalLayout_8;
     QLabel *cable;
+    QPushButton *toggleHeart;
     QSpacerItem *horizontalSpacer_12;
     QPushButton *powerButton;
 
@@ -193,35 +193,23 @@ public:
 
         horizontalLayout_3->addItem(horizontalSpacer_3);
 
-        redRect = new QGraphicsView(centralwidget);
-        redRect->setObjectName(QString::fromUtf8("redRect"));
-        QSizePolicy sizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
-        sizePolicy.setHorizontalStretch(0);
-        sizePolicy.setVerticalStretch(0);
-        sizePolicy.setHeightForWidth(redRect->sizePolicy().hasHeightForWidth());
-        redRect->setSizePolicy(sizePolicy);
-        redRect->setMinimumSize(QSize(80, 20));
-        redRect->setMaximumSize(QSize(80, 20));
+        redLight = new QLabel(centralwidget);
+        redLight->setObjectName(QString::fromUtf8("redLight"));
+        redLight->setAlignment(Qt::AlignCenter);
 
-        horizontalLayout_3->addWidget(redRect);
+        horizontalLayout_3->addWidget(redLight);
 
-        blueRect = new QGraphicsView(centralwidget);
-        blueRect->setObjectName(QString::fromUtf8("blueRect"));
-        sizePolicy.setHeightForWidth(blueRect->sizePolicy().hasHeightForWidth());
-        blueRect->setSizePolicy(sizePolicy);
-        blueRect->setMinimumSize(QSize(80, 20));
-        blueRect->setMaximumSize(QSize(80, 20));
+        blueLight = new QLabel(centralwidget);
+        blueLight->setObjectName(QString::fromUtf8("blueLight"));
+        blueLight->setAlignment(Qt::AlignCenter);
 
-        horizontalLayout_3->addWidget(blueRect);
+        horizontalLayout_3->addWidget(blueLight);
 
-        greenRect = new QGraphicsView(centralwidget);
-        greenRect->setObjectName(QString::fromUtf8("greenRect"));
-        sizePolicy.setHeightForWidth(greenRect->sizePolicy().hasHeightForWidth());
-        greenRect->setSizePolicy(sizePolicy);
-        greenRect->setMinimumSize(QSize(80, 20));
-        greenRect->setMaximumSize(QSize(80, 20));
+        greenLight = new QLabel(centralwidget);
+        greenLight->setObjectName(QString::fromUtf8("greenLight"));
+        greenLight->setAlignment(Qt::AlignCenter);
 
-        horizontalLayout_3->addWidget(greenRect);
+        horizontalLayout_3->addWidget(greenLight);
 
         horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
@@ -232,11 +220,11 @@ public:
 
         screen = new QStackedWidget(centralwidget);
         screen->setObjectName(QString::fromUtf8("screen"));
-        QSizePolicy sizePolicy1(QSizePolicy::Fixed, QSizePolicy::Fixed);
-        sizePolicy1.setHorizontalStretch(0);
-        sizePolicy1.setVerticalStretch(0);
-        sizePolicy1.setHeightForWidth(screen->sizePolicy().hasHeightForWidth());
-        screen->setSizePolicy(sizePolicy1);
+        QSizePolicy sizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        sizePolicy.setHorizontalStretch(0);
+        sizePolicy.setVerticalStretch(0);
+        sizePolicy.setHeightForWidth(screen->sizePolicy().hasHeightForWidth());
+        screen->setSizePolicy(sizePolicy);
         screen->setMinimumSize(QSize(450, 250));
         screen->setBaseSize(QSize(0, 0));
         QPalette palette;
@@ -382,11 +370,11 @@ public:
         horizontalthing->setObjectName(QString::fromUtf8("horizontalthing"));
         label_8 = new QLabel(breathOption);
         label_8->setObjectName(QString::fromUtf8("label_8"));
-        QSizePolicy sizePolicy2(QSizePolicy::Preferred, QSizePolicy::Preferred);
-        sizePolicy2.setHorizontalStretch(0);
-        sizePolicy2.setVerticalStretch(0);
-        sizePolicy2.setHeightForWidth(label_8->sizePolicy().hasHeightForWidth());
-        label_8->setSizePolicy(sizePolicy2);
+        QSizePolicy sizePolicy1(QSizePolicy::Preferred, QSizePolicy::Preferred);
+        sizePolicy1.setHorizontalStretch(0);
+        sizePolicy1.setVerticalStretch(0);
+        sizePolicy1.setHeightForWidth(label_8->sizePolicy().hasHeightForWidth());
+        label_8->setSizePolicy(sizePolicy1);
         label_8->setMinimumSize(QSize(150, 0));
         label_8->setAlignment(Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter);
 
@@ -462,11 +450,11 @@ public:
         horizontalLayout->setObjectName(QString::fromUtf8("horizontalLayout"));
         battery = new QLabel(session);
         battery->setObjectName(QString::fromUtf8("battery"));
-        QSizePolicy sizePolicy3(QSizePolicy::Minimum, QSizePolicy::Preferred);
-        sizePolicy3.setHorizontalStretch(0);
-        sizePolicy3.setVerticalStretch(0);
-        sizePolicy3.setHeightForWidth(battery->sizePolicy().hasHeightForWidth());
-        battery->setSizePolicy(sizePolicy3);
+        QSizePolicy sizePolicy2(QSizePolicy::Minimum, QSizePolicy::Preferred);
+        sizePolicy2.setHorizontalStretch(0);
+        sizePolicy2.setVerticalStretch(0);
+        sizePolicy2.setHeightForWidth(battery->sizePolicy().hasHeightForWidth());
+        battery->setSizePolicy(sizePolicy2);
 
         horizontalLayout->addWidget(battery);
 
@@ -544,11 +532,11 @@ public:
         verticalLayout_4->setObjectName(QString::fromUtf8("verticalLayout_4"));
         graph = new QCustomPlot(session);
         graph->setObjectName(QString::fromUtf8("graph"));
-        QSizePolicy sizePolicy4(QSizePolicy::Preferred, QSizePolicy::Expanding);
-        sizePolicy4.setHorizontalStretch(0);
-        sizePolicy4.setVerticalStretch(0);
-        sizePolicy4.setHeightForWidth(graph->sizePolicy().hasHeightForWidth());
-        graph->setSizePolicy(sizePolicy4);
+        QSizePolicy sizePolicy3(QSizePolicy::Preferred, QSizePolicy::Expanding);
+        sizePolicy3.setHorizontalStretch(0);
+        sizePolicy3.setVerticalStretch(0);
+        sizePolicy3.setHeightForWidth(graph->sizePolicy().hasHeightForWidth());
+        graph->setSizePolicy(sizePolicy3);
         graph->setMinimumSize(QSize(0, 140));
         graph->setMaximumSize(QSize(16777215, 16777215));
 
@@ -775,8 +763,11 @@ public:
 
         returnArrow = new QPushButton(centralwidget);
         returnArrow->setObjectName(QString::fromUtf8("returnArrow"));
-        sizePolicy.setHeightForWidth(returnArrow->sizePolicy().hasHeightForWidth());
-        returnArrow->setSizePolicy(sizePolicy);
+        QSizePolicy sizePolicy4(QSizePolicy::Minimum, QSizePolicy::Minimum);
+        sizePolicy4.setHorizontalStretch(0);
+        sizePolicy4.setVerticalStretch(0);
+        sizePolicy4.setHeightForWidth(returnArrow->sizePolicy().hasHeightForWidth());
+        returnArrow->setSizePolicy(sizePolicy4);
 
         horizontalLayout_4->addWidget(returnArrow);
 
@@ -786,8 +777,8 @@ public:
 
         menuButton = new QPushButton(centralwidget);
         menuButton->setObjectName(QString::fromUtf8("menuButton"));
-        sizePolicy.setHeightForWidth(menuButton->sizePolicy().hasHeightForWidth());
-        menuButton->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(menuButton->sizePolicy().hasHeightForWidth());
+        menuButton->setSizePolicy(sizePolicy4);
         QFont font;
         font.setPointSize(12);
         menuButton->setFont(font);
@@ -819,8 +810,8 @@ public:
         verticalLayout_7->setObjectName(QString::fromUtf8("verticalLayout_7"));
         upArrow = new QPushButton(centralwidget);
         upArrow->setObjectName(QString::fromUtf8("upArrow"));
-        sizePolicy.setHeightForWidth(upArrow->sizePolicy().hasHeightForWidth());
-        upArrow->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(upArrow->sizePolicy().hasHeightForWidth());
+        upArrow->setSizePolicy(sizePolicy4);
 
         verticalLayout_7->addWidget(upArrow);
 
@@ -838,22 +829,22 @@ public:
         horizontalLayout_5->setObjectName(QString::fromUtf8("horizontalLayout_5"));
         leftArrow = new QPushButton(centralwidget);
         leftArrow->setObjectName(QString::fromUtf8("leftArrow"));
-        sizePolicy.setHeightForWidth(leftArrow->sizePolicy().hasHeightForWidth());
-        leftArrow->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(leftArrow->sizePolicy().hasHeightForWidth());
+        leftArrow->setSizePolicy(sizePolicy4);
 
         horizontalLayout_5->addWidget(leftArrow);
 
         circleButton = new QPushButton(centralwidget);
         circleButton->setObjectName(QString::fromUtf8("circleButton"));
-        sizePolicy.setHeightForWidth(circleButton->sizePolicy().hasHeightForWidth());
-        circleButton->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(circleButton->sizePolicy().hasHeightForWidth());
+        circleButton->setSizePolicy(sizePolicy4);
 
         horizontalLayout_5->addWidget(circleButton);
 
         rightArrow = new QPushButton(centralwidget);
         rightArrow->setObjectName(QString::fromUtf8("rightArrow"));
-        sizePolicy.setHeightForWidth(rightArrow->sizePolicy().hasHeightForWidth());
-        rightArrow->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(rightArrow->sizePolicy().hasHeightForWidth());
+        rightArrow->setSizePolicy(sizePolicy4);
 
         horizontalLayout_5->addWidget(rightArrow);
 
@@ -870,8 +861,8 @@ public:
         verticalLayout_8->setObjectName(QString::fromUtf8("verticalLayout_8"));
         downArrow = new QPushButton(centralwidget);
         downArrow->setObjectName(QString::fromUtf8("downArrow"));
-        sizePolicy.setHeightForWidth(downArrow->sizePolicy().hasHeightForWidth());
-        downArrow->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(downArrow->sizePolicy().hasHeightForWidth());
+        downArrow->setSizePolicy(sizePolicy4);
 
         verticalLayout_8->addWidget(downArrow);
 
@@ -903,14 +894,21 @@ public:
 
         horizontalLayout_8->addWidget(cable);
 
+        toggleHeart = new QPushButton(centralwidget);
+        toggleHeart->setObjectName(QString::fromUtf8("toggleHeart"));
+        sizePolicy4.setHeightForWidth(toggleHeart->sizePolicy().hasHeightForWidth());
+        toggleHeart->setSizePolicy(sizePolicy4);
+
+        horizontalLayout_8->addWidget(toggleHeart);
+
         horizontalSpacer_12 = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
 
         horizontalLayout_8->addItem(horizontalSpacer_12);
 
         powerButton = new QPushButton(centralwidget);
         powerButton->setObjectName(QString::fromUtf8("powerButton"));
-        sizePolicy.setHeightForWidth(powerButton->sizePolicy().hasHeightForWidth());
-        powerButton->setSizePolicy(sizePolicy);
+        sizePolicy4.setHeightForWidth(powerButton->sizePolicy().hasHeightForWidth());
+        powerButton->setSizePolicy(sizePolicy4);
         powerButton->setMinimumSize(QSize(0, 0));
 
         horizontalLayout_8->addWidget(powerButton);
@@ -925,7 +923,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        screen->setCurrentIndex(2);
+        screen->setCurrentIndex(4);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -934,6 +932,9 @@ public:
     void retranslateUi(QMainWindow *MainWindow)
     {
         MainWindow->setWindowTitle(QApplication::translate("MainWindow", "MainWindow", nullptr));
+        redLight->setText(QString());
+        blueLight->setText(QString());
+        greenLight->setText(QString());
         newSessionLabel->setText(QApplication::translate("MainWindow", "Start a new session", nullptr));
         historyLabel->setText(QApplication::translate("MainWindow", "History", nullptr));
         settingsLabel->setText(QApplication::translate("MainWindow", "Settings", nullptr));
@@ -975,6 +976,7 @@ public:
         rightArrow->setText(QString());
         downArrow->setText(QString());
         cable->setText(QString());
+        toggleHeart->setText(QString());
         powerButton->setText(QString());
     } // retranslateUi
 

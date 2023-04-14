@@ -1,4 +1,4 @@
-#include "settings.h"
+#include "../Project/include/settings.h"
 
 /*
  * constructor

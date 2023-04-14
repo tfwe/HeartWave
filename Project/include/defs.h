@@ -13,6 +13,7 @@
 #include <QDebug>
 #include <QLabel>
 #include <QDateTime>
+#include <QTime>
 
 class SessionSummary;
 

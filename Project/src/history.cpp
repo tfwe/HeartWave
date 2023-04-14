@@ -104,7 +104,7 @@ void History::buttonPressed(QString button) {
             qDebug()<<"                 MedCoherenceTime  = "<<sessionHistory.at((index/2))->getMedCoherenceTime();
             qDebug()<<"                 HighCoherenceTime = "<<sessionHistory.at((index/2))->getHighCoherenceTime();
             qDebug()<<"                 AverageCoherence  = "<<sessionHistory.at((index/2))->getAverageCoherence();
-            qDebug()<<"                 SessionLength     = "<<sessionHistory.at((index/2))->getSessionLength();
+            qDebug()<<"                 SessionLength     = "<<sessionHistory.at((index/2))->getSessionLength()->toString("mm:ss");
             qDebug()<<"                 Achievement       = "<<sessionHistory.at((index/2))->getAchievement();
             qDebug()<<"                 ID                = "<<sessionHistory.at((index/2))->getSessionID();
         }

@@ -38,6 +38,7 @@ private:
 
     QTimer *timer;
     int numDataPoints;
+    QTime* runTime;
     QVector<double> HRVData;
     QVector<double> coherenceData;
 

@@ -101,20 +101,20 @@ public:
     QWidget *sessionSummary;
     QVBoxLayout *verticalLayout_15;
     QHBoxLayout *horizontalLayout_14;
-    QLabel *challengeLevelSummary;
+    QLabel *date;
+    QLabel *dateValue;
     QSpacerItem *horizontalSpacer_17;
-    QLabel *challengeLevelSummaryValue;
     QGroupBox *coherenceSummary;
     QHBoxLayout *horizontalLayout_13;
     QVBoxLayout *verticalLayout_12;
     QLabel *label;
-    QLabel *label_10;
+    QLabel *lowPercent;
     QVBoxLayout *verticalLayout_13;
     QLabel *label_3;
-    QLabel *label_11;
+    QLabel *medPercent;
     QVBoxLayout *verticalLayout_14;
     QLabel *label_5;
-    QLabel *label_12;
+    QLabel *highPercent;
     QHBoxLayout *horizontalLayout_15;
     QLabel *averageCoherenceSummary;
     QSpacerItem *horizontalSpacer_19;
@@ -130,10 +130,11 @@ public:
     QHBoxLayout *horizontalLayout_18;
     QPushButton *returnToHistory;
     QSpacerItem *horizontalSpacer_18;
-    QPushButton *displayGraphSummary;
+    QPushButton *deleteSessionSummary;
     QWidget *graphSummaryScreen;
     QGridLayout *gridLayout_2;
     QCustomPlot *graphSummary;
+    QWidget *page;
     QSpacerItem *horizontalSpacer_16;
     QVBoxLayout *bottomHalf;
     QHBoxLayout *horizontalLayout_4;
@@ -576,20 +577,20 @@ public:
         verticalLayout_15->setObjectName(QString::fromUtf8("verticalLayout_15"));
         horizontalLayout_14 = new QHBoxLayout();
         horizontalLayout_14->setObjectName(QString::fromUtf8("horizontalLayout_14"));
-        challengeLevelSummary = new QLabel(sessionSummary);
-        challengeLevelSummary->setObjectName(QString::fromUtf8("challengeLevelSummary"));
+        date = new QLabel(sessionSummary);
+        date->setObjectName(QString::fromUtf8("date"));
 
-        horizontalLayout_14->addWidget(challengeLevelSummary);
+        horizontalLayout_14->addWidget(date);
+
+        dateValue = new QLabel(sessionSummary);
+        dateValue->setObjectName(QString::fromUtf8("dateValue"));
+        dateValue->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
+
+        horizontalLayout_14->addWidget(dateValue);
 
         horizontalSpacer_17 = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
 
         horizontalLayout_14->addItem(horizontalSpacer_17);
-
-        challengeLevelSummaryValue = new QLabel(sessionSummary);
-        challengeLevelSummaryValue->setObjectName(QString::fromUtf8("challengeLevelSummaryValue"));
-        challengeLevelSummaryValue->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
-
-        horizontalLayout_14->addWidget(challengeLevelSummaryValue);
 
 
         verticalLayout_15->addLayout(horizontalLayout_14);
@@ -606,11 +607,11 @@ public:
 
         verticalLayout_12->addWidget(label);
 
-        label_10 = new QLabel(coherenceSummary);
-        label_10->setObjectName(QString::fromUtf8("label_10"));
-        label_10->setAlignment(Qt::AlignCenter);
+        lowPercent = new QLabel(coherenceSummary);
+        lowPercent->setObjectName(QString::fromUtf8("lowPercent"));
+        lowPercent->setAlignment(Qt::AlignCenter);
 
-        verticalLayout_12->addWidget(label_10);
+        verticalLayout_12->addWidget(lowPercent);
 
 
         horizontalLayout_13->addLayout(verticalLayout_12);
@@ -623,11 +624,11 @@ public:
 
         verticalLayout_13->addWidget(label_3);
 
-        label_11 = new QLabel(coherenceSummary);
-        label_11->setObjectName(QString::fromUtf8("label_11"));
-        label_11->setAlignment(Qt::AlignCenter);
+        medPercent = new QLabel(coherenceSummary);
+        medPercent->setObjectName(QString::fromUtf8("medPercent"));
+        medPercent->setAlignment(Qt::AlignCenter);
 
-        verticalLayout_13->addWidget(label_11);
+        verticalLayout_13->addWidget(medPercent);
 
 
         horizontalLayout_13->addLayout(verticalLayout_13);
@@ -640,11 +641,11 @@ public:
 
         verticalLayout_14->addWidget(label_5);
 
-        label_12 = new QLabel(coherenceSummary);
-        label_12->setObjectName(QString::fromUtf8("label_12"));
-        label_12->setAlignment(Qt::AlignCenter);
+        highPercent = new QLabel(coherenceSummary);
+        highPercent->setObjectName(QString::fromUtf8("highPercent"));
+        highPercent->setAlignment(Qt::AlignCenter);
 
-        verticalLayout_14->addWidget(label_12);
+        verticalLayout_14->addWidget(highPercent);
 
 
         horizontalLayout_13->addLayout(verticalLayout_14);
@@ -721,10 +722,10 @@ public:
 
         horizontalLayout_18->addItem(horizontalSpacer_18);
 
-        displayGraphSummary = new QPushButton(sessionSummary);
-        displayGraphSummary->setObjectName(QString::fromUtf8("displayGraphSummary"));
+        deleteSessionSummary = new QPushButton(sessionSummary);
+        deleteSessionSummary->setObjectName(QString::fromUtf8("deleteSessionSummary"));
 
-        horizontalLayout_18->addWidget(displayGraphSummary);
+        horizontalLayout_18->addWidget(deleteSessionSummary);
 
 
         verticalLayout_15->addLayout(horizontalLayout_18);
@@ -740,6 +741,9 @@ public:
         gridLayout_2->addWidget(graphSummary, 0, 0, 1, 1);
 
         screen->addWidget(graphSummaryScreen);
+        page = new QWidget();
+        page->setObjectName(QString::fromUtf8("page"));
+        screen->addWidget(page);
 
         verticalLayout_6->addWidget(screen);
 
@@ -923,7 +927,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        screen->setCurrentIndex(4);
+        screen->setCurrentIndex(5);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -951,15 +955,15 @@ public:
         label_6->setText(QApplication::translate("MainWindow", "Achievement", nullptr));
         achievementValue->setText(QApplication::translate("MainWindow", "0.0", nullptr));
         heart->setText(QString());
-        challengeLevelSummary->setText(QApplication::translate("MainWindow", "Challenge level:", nullptr));
-        challengeLevelSummaryValue->setText(QString());
+        date->setText(QApplication::translate("MainWindow", "Date: ", nullptr));
+        dateValue->setText(QString());
         coherenceSummary->setTitle(QApplication::translate("MainWindow", "Coherence", nullptr));
         label->setText(QApplication::translate("MainWindow", "Low", nullptr));
-        label_10->setText(QString());
+        lowPercent->setText(QString());
         label_3->setText(QApplication::translate("MainWindow", "Medium", nullptr));
-        label_11->setText(QString());
+        medPercent->setText(QString());
         label_5->setText(QApplication::translate("MainWindow", "High", nullptr));
-        label_12->setText(QString());
+        highPercent->setText(QString());
         averageCoherenceSummary->setText(QApplication::translate("MainWindow", "Avereage coherence:", nullptr));
         averageCoherenceSummaryValue->setText(QString());
         sessionLengthSummary->setText(QApplication::translate("MainWindow", "Session length:", nullptr));
@@ -967,7 +971,7 @@ public:
         achievementScoreSummary->setText(QApplication::translate("MainWindow", "Achievement score:", nullptr));
         achievementScoreSummaryValue->setText(QString());
         returnToHistory->setText(QApplication::translate("MainWindow", "Return to history", nullptr));
-        displayGraphSummary->setText(QApplication::translate("MainWindow", "Display graph", nullptr));
+        deleteSessionSummary->setText(QApplication::translate("MainWindow", "Delete session", nullptr));
         returnArrow->setText(QString());
         menuButton->setText(QApplication::translate("MainWindow", "Menu", nullptr));
         upArrow->setText(QString());

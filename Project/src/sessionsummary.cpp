@@ -4,7 +4,7 @@
 
 SessionSummary::SessionSummary(QObject *parent) : QObject(parent) { }
 
-SessionSummary::SessionSummary(double ac, int sl, double a, QVector<double> data) :
+SessionSummary::SessionSummary(double ac, QTime* sl, double a, QVector<double> data) :
     averageCoherence(ac)
   , sessionLength(sl)
   , achievement(a)
@@ -40,7 +40,7 @@ double SessionSummary::getLowCoherenceTime() { return lowCoherenceTime; }
 double SessionSummary::getMedCoherenceTime() { return medCoherenceTime; }
 double SessionSummary::getHighCoherenceTime() { return highCoherenceTime; }
 double SessionSummary::getAverageCoherence() { return averageCoherence; }
-int SessionSummary::getSessionLength() { return sessionLength; }
+QTime* SessionSummary::getSessionLength() { return sessionLength; }
 double SessionSummary::getAchievement() { return achievement; }
 QDateTime* SessionSummary::getDate() { return date; }
 int SessionSummary::getSessionID() { return id;}

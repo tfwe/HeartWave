@@ -9,7 +9,7 @@ class SessionSummary : public QObject
     Q_OBJECT
 public:
     explicit SessionSummary(QObject *parent = nullptr);
-    SessionSummary(double, int, double, QVector<double>);
+    SessionSummary(double, QTime*, double, QVector<double>);
 
     void calculatePercentages(QVector<double>);
 
@@ -19,7 +19,7 @@ public:
     double getMedCoherenceTime();
     double getHighCoherenceTime();
     double getAverageCoherence();
-    int getSessionLength();
+    QTime* getSessionLength();
     double getAchievement();
     QDateTime* getDate();
     int getSessionID();
@@ -38,7 +38,7 @@ private:
     double medCoherenceTime = 0;
     double highCoherenceTime = 0;
     double averageCoherence = 0;
-    int sessionLength = 0;
+    QTime* sessionLength = 0;
     double achievement = 0;
     int id;
 

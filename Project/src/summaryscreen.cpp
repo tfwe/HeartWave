@@ -1,5 +1,7 @@
 #include "../include/summaryscreen.h"
 
+/* constructor */
+
 SummaryScreen::SummaryScreen(QWidget *parent) : QWidget(parent) {
     // get ui elements
     summaryScreen = parent;
@@ -13,6 +15,8 @@ SummaryScreen::SummaryScreen(QWidget *parent) : QWidget(parent) {
 
     returnToHistoryOption = summaryScreen->findChild<QFrame*>("returnToHistory");
     deleteSessionOption = summaryScreen->findChild<QFrame*>("deleteSessionSummary");
+
+    selected = returnToHistoryOption;
 
     initialize("Today", "0", "0", "0", "0", "0", "0");
 }
@@ -29,14 +33,12 @@ void SummaryScreen::initialize(QString d, QString lc, QString mc, QString hc, QS
     sessionLength->setText(sl);
     achievementScore->setText(a);
 
-    selected = deleteSessionOption;
     updateSelected(returnToHistoryOption);
 }
 
 /* slots */
 
 void SummaryScreen::buttonPressed(QString button) {
-    // TODO: selected buttons
     if (button == "Circle") {
         if (selected == returnToHistoryOption) {
             emit updateScreen("History");

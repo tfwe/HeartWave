@@ -185,6 +185,7 @@ void MainWindow::updateScreen(QString newScreen) {
         ui->screen->setCurrentWidget(ui->session);
     }
     else if (newScreen == "History") {
+        history->initHistory();
         ui->screen->setCurrentWidget(ui->history);
     }
     else if (newScreen == "SessionSummary") {

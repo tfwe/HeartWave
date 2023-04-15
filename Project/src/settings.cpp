@@ -1,9 +1,6 @@
 #include "../Project/include/settings.h"
 
-/*
- * constructor
- *
- */
+/* constructor */
 
 Settings::Settings(QObject *parent) : QObject(parent) { }
 Settings::Settings(QObject *parent, QWidget *ui_settings) :
@@ -12,19 +9,13 @@ Settings::Settings(QObject *parent, QWidget *ui_settings) :
 {
     breathOption = ui_settings->findChild<QFrame*>("breathOption");
     breathValueOption = ui_settings->findChild<QFrame*>("breathValueOption");
-    //QList<QLabel*> children = breathValueOption->findChildren<QLabel*>();
-    //qInfo() << children;
     breathTimeValue = breathValueOption->findChild<QLabel*>("breathTimeValue");
-    //qInfo() << breathTimeValue->text();
     factoryDefaultOption = ui_settings->findChild<QFrame*>("factoryDefaultOption");
 
     selected = breathOption;
 }
 
-/*
- * public methods
- *
- */
+/* public methods */
 
 void Settings::initialize() {
     updateSelected(breathOption);
@@ -69,6 +60,7 @@ void Settings::buttonPressed(QString button) {
             int value = 10;
             breathTimeValue->setText(QString::number(value));
             emit breathTime(value);
+            // What's the difference between these two signals?
             emit settingFactoryReset();
             emit factoryResetSession(false);
         }
@@ -77,6 +69,8 @@ void Settings::buttonPressed(QString button) {
         }
     }
 }
+
+/* private methods */
 
 void Settings::updateSelected(QFrame *s) {
     if (selected == s) { // nothing has changed

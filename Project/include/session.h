@@ -5,6 +5,52 @@
 #include "qcustomplot.h"
 #include "sessionsummary.h"
 
+/* Class purpose: displays current active session and manages session logic/data
+ *
+ * Data members:
+ *  ui_session: the ui session screen object
+ *  heartRateIcon:
+ *  batteryIcon:
+ *  breathPacer:
+ *  graph:
+ *  sessionLength:
+ *  sessionAchievement:
+ *  currentCoherence:
+ *  heartRateDetected: to keep track of whether the sensor is working (toggled by heart button on the device)
+ *  batteryLevel: the amount of battery power left
+ *  breathLength:
+ *  breathCounter:
+ *  breathDirection:
+ *  timer:
+ *  numDataPoints:
+ *  runTime:
+ *  HRVData:
+ *  coherenceData:
+ *  averageCoherence:
+ *  achievementScore:
+ *  HRVInputData:
+ *  coherenceInputData:
+ *  graphXAxis:
+ *
+ * Slots:
+ *  startSession: connected to UNKNOWN, triggered when UNKNOWN
+ *  endSession:
+ *  resetSession:
+ *  timerTrigger:
+ *  updateBreathLength:
+ *
+ * Methods:
+ *  getter for battery level
+ *  buttonPressed: button logic
+ *  updateCurrentCoherence:
+ *  readNewHRV:
+ *  readNewCoherence:
+ *  calculateNewCoherence:
+ *  calculateAverage:
+ *  calculateAchievementScore:
+ *
+ */
+
 class Session : public QObject
 {
     Q_OBJECT
@@ -24,7 +70,6 @@ public slots:
     void startSession();
     void endSession();
     void resetSession(bool);
-    void buttonPressed(QString);
     void timerTrigger();
     void updateBreathLength(int);
 
@@ -69,6 +114,7 @@ private:
     QVector<double> graphXAxis;
 
     // private methods
+    void buttonPressed(QString);
     void updateCurrentCoherence();
     double readNewHRV();
     double readNewCoherence();

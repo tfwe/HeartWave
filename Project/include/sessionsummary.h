@@ -3,6 +3,21 @@
 
 #include "defs.h"
 
+/* Class purpose: data object, stores session summary data
+ *
+ * Data members:
+ *  date: the date and time the session occured
+ *  lowCoherenceTime: the amount of time spent in low coherence during the session
+ *  medCoherenceTime: the amount of time spent in medium coherence during the session
+ *  highCoherenceTime: the amount of time spent in high coherence during the session
+ *  averageCoherence: the average coherence of the session
+ *  sessionLength: the length of the session
+ *  achievement: the achievement score of the session
+ *
+ * Methods:
+ *  getters for all the data members
+ *
+ */
 
 class SessionSummary : public QObject
 {
@@ -11,7 +26,7 @@ public:
     explicit SessionSummary(QObject *parent = nullptr);
     SessionSummary(double, QTime*, double, QVector<double>);
 
-    void init();
+    // public methods
     void calculatePercentages(QVector<double>);
 
     // getters
@@ -40,9 +55,6 @@ private:
     double achievement;
     //TODO: get rid of id?
     int id;
-
-    // private methods
-    void updateSelected(QFrame*);
 
 };
 

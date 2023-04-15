@@ -7,6 +7,24 @@
 #include <iostream>
 #include "session.h"
 
+/* Class purpose: displays session history. user can choose a session to display its details
+ *
+ * Data members:
+ *  uiHistory:
+ *  scrollHistory:
+ *  layoutHistory:
+ *  sessionHistory:
+ *  selectedOption: the frame that is currently selected (needed for button logic)
+ *  time:
+ *  ui_sessionSummary:
+ *
+ * Methods:
+ *  void initialize: make sure the "start session" option is selected when displaying the screen
+ *  buttonPressed: button logic
+ *  updateSelected: draw a box around the option currently being selected
+ *
+ */
+
 class History : public QObject
 {
     Q_OBJECT
@@ -14,14 +32,14 @@ public:
     explicit History(QObject *parent = nullptr);
     History(QObject*, QWidget*, QWidget*);
     History();
-    //QVector<int> intsHistory;
+
+    void buttonPressed(QString);
+
 
 signals:
     void updateScreen(QString);
 
 public slots:
-    void buttonPressed(QString);
-    void updateSelected(QFrame*);
     QFrame* getSelected();
     int getIndex(QFrame* frame);
     void initHistory();
@@ -36,15 +54,17 @@ public slots:
 
 
 private:
-    QWidget *uiHistory; // what is uiHistory?
+    QWidget* uiHistory;
     QScrollArea* scrollHistory;
-    QVBoxLayout *layoutHistory;
+    QVBoxLayout* layoutHistory;
     QVector<SessionSummary*> sessionHistory;
-    QFrame *selectedOption;
+    QFrame* selectedOption;
     QTimer* time;
 
     QWidget* ui_sessionSummary; // needed to display data
 
+    // private methods
+    void updateSelected(QFrame*);
 };
 
 #endif // HISTORY_H

@@ -17,8 +17,6 @@ History::History(QObject *parent, QWidget *ui_history, QWidget *ui_sessionSummar
     uiHistory->setLayout(layoutHistory);
     //uiHistory->setStyleSheet("background-color: #F4EEE0");
     initHistory();
-
-    // getting sessionSummary form fields
 }
 
 History::History() {}

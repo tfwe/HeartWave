@@ -3,6 +3,25 @@
 
 #include "defs.h"
 
+/* Class purpose: displays session summary information to the screen
+ *
+ * Data members:
+ *  summaryScreen: the ui summary screen object
+ *  date: the session date
+ *  lowPercent: the label that will display the percentage of time spent in low coherence during the session
+ *  medPercent: the label that will display the percentage of time spent in medium coherence during the session
+ *  highPercent: the label that will display the percentage of time spent in high coherence during the session
+ *  averageCoherence: the label that will display the average coherence of the session
+ *  sessionLength: the label that will display the length of the session
+ *  achievementScore: the label that will display the achievement score for the session
+ *  returnToHistoryOption: the selectable frame that corresponds to returning to the history screen
+ *  deleteSessionOption: the selectable frame that corresponds to deleting the session summary currently being displayed
+ *  selected: the frame that is currently selected (needed for button logic)
+ *
+ * Methods:
+ *  STILL WORKING ON IT
+ */
+
 class SummaryScreen : public QWidget
 {
     Q_OBJECT

@@ -61,6 +61,9 @@ public:
     //getters
     int getBatteryLevel();
 
+    // public methods
+    void buttonPressed(QString);
+
 signals:
     void updateScreen(QString);
     void updateCoherence(QString); // to change the lights on the device (valid strings are "Low", "Med", "High", "Off")
@@ -78,7 +81,6 @@ private:
     QLabel *heartRateIcon;
     QLabel *batteryIcon;
     QSlider* breathPacer;
-    QProgressBar* breathPacer2;
     QCustomPlot* graph;
     QLabel* sessionLength;
     QLabel* sessionAchievement;
@@ -114,7 +116,6 @@ private:
     QVector<double> graphXAxis;
 
     // private methods
-    void buttonPressed(QString);
     void updateCurrentCoherence();
     double readNewHRV();
     double readNewCoherence();

@@ -13,7 +13,6 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QFrame>
 #include <QtWidgets/QGridLayout>
-#include <QtWidgets/QGroupBox>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
@@ -98,14 +97,14 @@ public:
     QSpacerItem *verticalSpacer_2;
     QSlider *breathPacer;
     QSpacerItem *horizontalSpacer_2;
-    QWidget *sessionSummary;
+    QWidget *summaryScreen;
     QVBoxLayout *verticalLayout_15;
     QHBoxLayout *horizontalLayout_14;
     QLabel *date;
     QLabel *dateValue;
     QSpacerItem *horizontalSpacer_17;
-    QGroupBox *coherenceSummary;
-    QHBoxLayout *horizontalLayout_13;
+    QHBoxLayout *horizontalLayout_11;
+    QLabel *label_11;
     QVBoxLayout *verticalLayout_12;
     QLabel *label;
     QLabel *lowPercent;
@@ -118,19 +117,23 @@ public:
     QHBoxLayout *horizontalLayout_15;
     QLabel *averageCoherenceSummary;
     QSpacerItem *horizontalSpacer_19;
-    QLabel *averageCoherenceSummaryValue;
+    QLabel *averageCoherenceValue;
     QHBoxLayout *horizontalLayout_16;
     QLabel *sessionLengthSummary;
     QSpacerItem *horizontalSpacer_20;
-    QLabel *sessionLengthSummaryValue;
+    QLabel *sessionLengthValue;
     QHBoxLayout *horizontalLayout_17;
     QLabel *achievementScoreSummary;
     QSpacerItem *horizontalSpacer_21;
-    QLabel *achievementScoreSummaryValue;
+    QLabel *achievementScoreValue;
     QHBoxLayout *horizontalLayout_18;
-    QPushButton *returnToHistory;
+    QFrame *returnToHistory;
+    QGridLayout *gridLayout_4;
+    QLabel *label_12;
     QSpacerItem *horizontalSpacer_18;
-    QPushButton *deleteSessionSummary;
+    QFrame *deleteSessionSummary;
+    QGridLayout *gridLayout_9;
+    QLabel *label_13;
     QWidget *graphSummaryScreen;
     QGridLayout *gridLayout_2;
     QCustomPlot *graphSummary;
@@ -162,7 +165,7 @@ public:
     QSpacerItem *horizontalSpacer_11;
     QSpacerItem *horizontalSpacer_14;
     QHBoxLayout *horizontalLayout_8;
-    QLabel *cable;
+    QPushButton *cable;
     QPushButton *toggleHeart;
     QSpacerItem *horizontalSpacer_12;
     QPushButton *powerButton;
@@ -571,18 +574,18 @@ public:
         gridLayout->addLayout(layout, 0, 0, 1, 1);
 
         screen->addWidget(session);
-        sessionSummary = new QWidget();
-        sessionSummary->setObjectName(QString::fromUtf8("sessionSummary"));
-        verticalLayout_15 = new QVBoxLayout(sessionSummary);
+        summaryScreen = new QWidget();
+        summaryScreen->setObjectName(QString::fromUtf8("summaryScreen"));
+        verticalLayout_15 = new QVBoxLayout(summaryScreen);
         verticalLayout_15->setObjectName(QString::fromUtf8("verticalLayout_15"));
         horizontalLayout_14 = new QHBoxLayout();
         horizontalLayout_14->setObjectName(QString::fromUtf8("horizontalLayout_14"));
-        date = new QLabel(sessionSummary);
+        date = new QLabel(summaryScreen);
         date->setObjectName(QString::fromUtf8("date"));
 
         horizontalLayout_14->addWidget(date);
 
-        dateValue = new QLabel(sessionSummary);
+        dateValue = new QLabel(summaryScreen);
         dateValue->setObjectName(QString::fromUtf8("dateValue"));
         dateValue->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
 
@@ -595,67 +598,70 @@ public:
 
         verticalLayout_15->addLayout(horizontalLayout_14);
 
-        coherenceSummary = new QGroupBox(sessionSummary);
-        coherenceSummary->setObjectName(QString::fromUtf8("coherenceSummary"));
-        horizontalLayout_13 = new QHBoxLayout(coherenceSummary);
-        horizontalLayout_13->setObjectName(QString::fromUtf8("horizontalLayout_13"));
+        horizontalLayout_11 = new QHBoxLayout();
+        horizontalLayout_11->setObjectName(QString::fromUtf8("horizontalLayout_11"));
+        label_11 = new QLabel(summaryScreen);
+        label_11->setObjectName(QString::fromUtf8("label_11"));
+
+        horizontalLayout_11->addWidget(label_11);
+
         verticalLayout_12 = new QVBoxLayout();
         verticalLayout_12->setObjectName(QString::fromUtf8("verticalLayout_12"));
-        label = new QLabel(coherenceSummary);
+        label = new QLabel(summaryScreen);
         label->setObjectName(QString::fromUtf8("label"));
         label->setAlignment(Qt::AlignCenter);
 
         verticalLayout_12->addWidget(label);
 
-        lowPercent = new QLabel(coherenceSummary);
+        lowPercent = new QLabel(summaryScreen);
         lowPercent->setObjectName(QString::fromUtf8("lowPercent"));
         lowPercent->setAlignment(Qt::AlignCenter);
 
         verticalLayout_12->addWidget(lowPercent);
 
 
-        horizontalLayout_13->addLayout(verticalLayout_12);
+        horizontalLayout_11->addLayout(verticalLayout_12);
 
         verticalLayout_13 = new QVBoxLayout();
         verticalLayout_13->setObjectName(QString::fromUtf8("verticalLayout_13"));
-        label_3 = new QLabel(coherenceSummary);
+        label_3 = new QLabel(summaryScreen);
         label_3->setObjectName(QString::fromUtf8("label_3"));
         label_3->setAlignment(Qt::AlignCenter);
 
         verticalLayout_13->addWidget(label_3);
 
-        medPercent = new QLabel(coherenceSummary);
+        medPercent = new QLabel(summaryScreen);
         medPercent->setObjectName(QString::fromUtf8("medPercent"));
         medPercent->setAlignment(Qt::AlignCenter);
 
         verticalLayout_13->addWidget(medPercent);
 
 
-        horizontalLayout_13->addLayout(verticalLayout_13);
+        horizontalLayout_11->addLayout(verticalLayout_13);
 
         verticalLayout_14 = new QVBoxLayout();
         verticalLayout_14->setObjectName(QString::fromUtf8("verticalLayout_14"));
-        label_5 = new QLabel(coherenceSummary);
+        label_5 = new QLabel(summaryScreen);
         label_5->setObjectName(QString::fromUtf8("label_5"));
         label_5->setAlignment(Qt::AlignCenter);
 
         verticalLayout_14->addWidget(label_5);
 
-        highPercent = new QLabel(coherenceSummary);
+        highPercent = new QLabel(summaryScreen);
         highPercent->setObjectName(QString::fromUtf8("highPercent"));
         highPercent->setAlignment(Qt::AlignCenter);
 
         verticalLayout_14->addWidget(highPercent);
 
 
-        horizontalLayout_13->addLayout(verticalLayout_14);
+        horizontalLayout_11->addLayout(verticalLayout_14);
 
 
-        verticalLayout_15->addWidget(coherenceSummary);
+        verticalLayout_15->addLayout(horizontalLayout_11);
 
         horizontalLayout_15 = new QHBoxLayout();
         horizontalLayout_15->setObjectName(QString::fromUtf8("horizontalLayout_15"));
-        averageCoherenceSummary = new QLabel(sessionSummary);
+        averageCoherenceSummary = new QLabel(summaryScreen);
         averageCoherenceSummary->setObjectName(QString::fromUtf8("averageCoherenceSummary"));
 
         horizontalLayout_15->addWidget(averageCoherenceSummary);
@@ -664,18 +670,18 @@ public:
 
         horizontalLayout_15->addItem(horizontalSpacer_19);
 
-        averageCoherenceSummaryValue = new QLabel(sessionSummary);
-        averageCoherenceSummaryValue->setObjectName(QString::fromUtf8("averageCoherenceSummaryValue"));
-        averageCoherenceSummaryValue->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
+        averageCoherenceValue = new QLabel(summaryScreen);
+        averageCoherenceValue->setObjectName(QString::fromUtf8("averageCoherenceValue"));
+        averageCoherenceValue->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
 
-        horizontalLayout_15->addWidget(averageCoherenceSummaryValue);
+        horizontalLayout_15->addWidget(averageCoherenceValue);
 
 
         verticalLayout_15->addLayout(horizontalLayout_15);
 
         horizontalLayout_16 = new QHBoxLayout();
         horizontalLayout_16->setObjectName(QString::fromUtf8("horizontalLayout_16"));
-        sessionLengthSummary = new QLabel(sessionSummary);
+        sessionLengthSummary = new QLabel(summaryScreen);
         sessionLengthSummary->setObjectName(QString::fromUtf8("sessionLengthSummary"));
 
         horizontalLayout_16->addWidget(sessionLengthSummary);
@@ -684,17 +690,17 @@ public:
 
         horizontalLayout_16->addItem(horizontalSpacer_20);
 
-        sessionLengthSummaryValue = new QLabel(sessionSummary);
-        sessionLengthSummaryValue->setObjectName(QString::fromUtf8("sessionLengthSummaryValue"));
+        sessionLengthValue = new QLabel(summaryScreen);
+        sessionLengthValue->setObjectName(QString::fromUtf8("sessionLengthValue"));
 
-        horizontalLayout_16->addWidget(sessionLengthSummaryValue);
+        horizontalLayout_16->addWidget(sessionLengthValue);
 
 
         verticalLayout_15->addLayout(horizontalLayout_16);
 
         horizontalLayout_17 = new QHBoxLayout();
         horizontalLayout_17->setObjectName(QString::fromUtf8("horizontalLayout_17"));
-        achievementScoreSummary = new QLabel(sessionSummary);
+        achievementScoreSummary = new QLabel(summaryScreen);
         achievementScoreSummary->setObjectName(QString::fromUtf8("achievementScoreSummary"));
 
         horizontalLayout_17->addWidget(achievementScoreSummary);
@@ -703,18 +709,28 @@ public:
 
         horizontalLayout_17->addItem(horizontalSpacer_21);
 
-        achievementScoreSummaryValue = new QLabel(sessionSummary);
-        achievementScoreSummaryValue->setObjectName(QString::fromUtf8("achievementScoreSummaryValue"));
+        achievementScoreValue = new QLabel(summaryScreen);
+        achievementScoreValue->setObjectName(QString::fromUtf8("achievementScoreValue"));
 
-        horizontalLayout_17->addWidget(achievementScoreSummaryValue);
+        horizontalLayout_17->addWidget(achievementScoreValue);
 
 
         verticalLayout_15->addLayout(horizontalLayout_17);
 
         horizontalLayout_18 = new QHBoxLayout();
         horizontalLayout_18->setObjectName(QString::fromUtf8("horizontalLayout_18"));
-        returnToHistory = new QPushButton(sessionSummary);
+        returnToHistory = new QFrame(summaryScreen);
         returnToHistory->setObjectName(QString::fromUtf8("returnToHistory"));
+        returnToHistory->setMinimumSize(QSize(20, 0));
+        returnToHistory->setFrameShape(QFrame::StyledPanel);
+        returnToHistory->setFrameShadow(QFrame::Raised);
+        gridLayout_4 = new QGridLayout(returnToHistory);
+        gridLayout_4->setObjectName(QString::fromUtf8("gridLayout_4"));
+        label_12 = new QLabel(returnToHistory);
+        label_12->setObjectName(QString::fromUtf8("label_12"));
+
+        gridLayout_4->addWidget(label_12, 0, 0, 1, 1);
+
 
         horizontalLayout_18->addWidget(returnToHistory);
 
@@ -722,15 +738,25 @@ public:
 
         horizontalLayout_18->addItem(horizontalSpacer_18);
 
-        deleteSessionSummary = new QPushButton(sessionSummary);
+        deleteSessionSummary = new QFrame(summaryScreen);
         deleteSessionSummary->setObjectName(QString::fromUtf8("deleteSessionSummary"));
+        deleteSessionSummary->setMinimumSize(QSize(20, 0));
+        deleteSessionSummary->setFrameShape(QFrame::StyledPanel);
+        deleteSessionSummary->setFrameShadow(QFrame::Raised);
+        gridLayout_9 = new QGridLayout(deleteSessionSummary);
+        gridLayout_9->setObjectName(QString::fromUtf8("gridLayout_9"));
+        label_13 = new QLabel(deleteSessionSummary);
+        label_13->setObjectName(QString::fromUtf8("label_13"));
+
+        gridLayout_9->addWidget(label_13, 0, 0, 1, 1);
+
 
         horizontalLayout_18->addWidget(deleteSessionSummary);
 
 
         verticalLayout_15->addLayout(horizontalLayout_18);
 
-        screen->addWidget(sessionSummary);
+        screen->addWidget(summaryScreen);
         graphSummaryScreen = new QWidget();
         graphSummaryScreen->setObjectName(QString::fromUtf8("graphSummaryScreen"));
         gridLayout_2 = new QGridLayout(graphSummaryScreen);
@@ -892,9 +918,10 @@ public:
 
         horizontalLayout_8 = new QHBoxLayout();
         horizontalLayout_8->setObjectName(QString::fromUtf8("horizontalLayout_8"));
-        cable = new QLabel(centralwidget);
+        cable = new QPushButton(centralwidget);
         cable->setObjectName(QString::fromUtf8("cable"));
-        cable->setMinimumSize(QSize(32, 0));
+        sizePolicy4.setHeightForWidth(cable->sizePolicy().hasHeightForWidth());
+        cable->setSizePolicy(sizePolicy4);
 
         horizontalLayout_8->addWidget(cable);
 
@@ -927,7 +954,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        screen->setCurrentIndex(4);
+        screen->setCurrentIndex(5);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -957,7 +984,7 @@ public:
         heart->setText(QString());
         date->setText(QApplication::translate("MainWindow", "Date: ", nullptr));
         dateValue->setText(QString());
-        coherenceSummary->setTitle(QApplication::translate("MainWindow", "Coherence", nullptr));
+        label_11->setText(QApplication::translate("MainWindow", "Coherence:", nullptr));
         label->setText(QApplication::translate("MainWindow", "Low", nullptr));
         lowPercent->setText(QString());
         label_3->setText(QApplication::translate("MainWindow", "Medium", nullptr));
@@ -965,13 +992,13 @@ public:
         label_5->setText(QApplication::translate("MainWindow", "High", nullptr));
         highPercent->setText(QString());
         averageCoherenceSummary->setText(QApplication::translate("MainWindow", "Avereage coherence:", nullptr));
-        averageCoherenceSummaryValue->setText(QString());
+        averageCoherenceValue->setText(QString());
         sessionLengthSummary->setText(QApplication::translate("MainWindow", "Session length:", nullptr));
-        sessionLengthSummaryValue->setText(QString());
+        sessionLengthValue->setText(QString());
         achievementScoreSummary->setText(QApplication::translate("MainWindow", "Achievement score:", nullptr));
-        achievementScoreSummaryValue->setText(QString());
-        returnToHistory->setText(QApplication::translate("MainWindow", "Return to history", nullptr));
-        deleteSessionSummary->setText(QApplication::translate("MainWindow", "Delete session", nullptr));
+        achievementScoreValue->setText(QString());
+        label_12->setText(QApplication::translate("MainWindow", "Return to history", nullptr));
+        label_13->setText(QApplication::translate("MainWindow", "Delete Session", nullptr));
         returnArrow->setText(QString());
         menuButton->setText(QApplication::translate("MainWindow", "Menu", nullptr));
         upArrow->setText(QString());

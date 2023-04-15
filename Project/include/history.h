@@ -6,6 +6,7 @@
 #include <string>
 #include <iostream>
 #include "session.h"
+#include "summaryscreen.h"
 
 /* Class purpose: displays session history. user can choose a session to display its details
  *
@@ -19,7 +20,6 @@
  *  ui_sessionSummary:
  *
  * Methods:
- *  void initialize: make sure the "start session" option is selected when displaying the screen
  *  buttonPressed: button logic
  *  updateSelected: draw a box around the option currently being selected
  *
@@ -33,11 +33,13 @@ public:
     History(QObject*, QWidget*, QWidget*);
     History();
 
+    // public methods
     void buttonPressed(QString);
 
 
 signals:
     void updateScreen(QString);
+    void sendToSumScreen(SessionSummary*);
 
 public slots:
     QFrame* getSelected();

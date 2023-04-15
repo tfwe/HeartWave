@@ -97,22 +97,10 @@ void History::buttonPressed(QString button) {
     else if(button == "Circle"){
         if(sessionHistory.size() > 0) {
             // TODO: use summaryScreen initialize() method to set up session summary screen
-
             emit updateScreen("SessionSummary");
-
-            /*
-            qDebug()<<"Test1";
-            qDebug()<<"INDEX: " << index;
-            qDebug()<<"SESSIONSUM DATA: DATE              = "<<sessionHistory.at((index/2))->getDate()->toString();
-            qDebug()<<"                 ChallengeLevel    = "<<sessionHistory.at((index/2))->getChallengeLevel();
-            qDebug()<<"                 LowCoherenceTime  = "<<sessionHistory.at((index/2))->getLowCoherenceTime();
-            qDebug()<<"                 MedCoherenceTime  = "<<sessionHistory.at((index/2))->getMedCoherenceTime();
-            qDebug()<<"                 HighCoherenceTime = "<<sessionHistory.at((index/2))->getHighCoherenceTime();
-            qDebug()<<"                 AverageCoherence  = "<<sessionHistory.at((index/2))->getAverageCoherence();
-            qDebug()<<"                 SessionLength     = "<<sessionHistory.at((index/2))->getSessionLength()->toString("mm:ss");
-            qDebug()<<"                 Achievement       = "<<sessionHistory.at((index/2))->getAchievement();
-            qDebug()<<"                 ID                = "<<sessionHistory.at((index/2))->getSessionID();
-            */
+            frame = getSelected();
+            index = getIndex(frame);
+            emit sendToSumScreen(sessionHistory.at(index/2));
         }
     }
 }
@@ -165,6 +153,7 @@ void History::deleteSession(SessionSummary* sess){
             sessionHistory.removeAt(i);
         }
     }
+    initHistory();
 }
 
 void History::deleteHistory(){

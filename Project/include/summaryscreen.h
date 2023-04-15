@@ -2,6 +2,7 @@
 #define SUMMARYSCREEN_H
 
 #include "defs.h"
+#include "sessionsummary.h"
 
 /* Class purpose: displays session summary information to the screen
  *
@@ -29,14 +30,15 @@ public:
     explicit SummaryScreen(QWidget *parent = nullptr);
 
     // public methods
-    void initialize(QString, QString, QString, QString, QString, QString, QString);
+    //void initialize(QString, QString, QString, QString, QString, QString, QString);
     void buttonPressed(QString);
 
 signals:
     void updateScreen(QString);
-    //void deleteSession();
+    void deleteSessionSum(SessionSummary*);
 
 public slots:
+    void initialize(SessionSummary*);
 
 private:
     // attributes
@@ -52,6 +54,8 @@ private:
     QFrame* returnToHistoryOption;
     QFrame* deleteSessionOption;
     QFrame* selected;
+
+    SessionSummary* currentSum;
 
 
     // private methods

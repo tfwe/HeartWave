@@ -9,7 +9,7 @@ class SessionSummary : public QObject
     Q_OBJECT
 public:
     explicit SessionSummary(QObject *parent = nullptr);
-    SessionSummary(double, QTime*, double, QVector<double>, QObject*);
+    SessionSummary(double, QTime*, double, QVector<double>);
 
     void init();
     void calculatePercentages(QVector<double>);
@@ -22,14 +22,12 @@ public:
     QTime* getSessionLength();
     double getAchievement();
     QDateTime* getDate();
-    int getSessionID();
-    void setId(int);
+    int getSessionID(); // delete?
+    void setId(int); // delete?
 
 signals:
-    void updateScreen(QString);
 
 public slots:
-    void buttonPressed(QString);
 
 private:
     // attributes
@@ -43,20 +41,8 @@ private:
     //TODO: get rid of id?
     int id;
 
-    // ui form elements
-    QWidget* ui_sessionSummary;
-    QLabel* ui_date;
-    QLabel* ui_lowPercent;
-    QLabel* ui_medPercent;
-    QLabel* ui_highPercent;
-    QLabel* ui_averageCoherence;
-    QLabel* ui_sessionLength;
-    QLabel* ui_achievementScore;
-
-
     // private methods
-
-
+    void updateSelected(QFrame*);
 
 };
 

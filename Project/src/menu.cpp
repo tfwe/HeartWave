@@ -60,23 +60,6 @@ void Menu::buttonPressed(QString button) {
     // else --> ignore left/right arrow, menu, return when in menu
 }
 
-/*
-void Menu::circlePressed() {
-    QString newScreen;
-    if (selected == session) {
-        newScreen = "Session";
-    }
-    else if (selected == history) {
-        newScreen = "History";
-    }
-    else if (selected == settings) {
-        newScreen = "Settings";
-    }
-
-    emit updateScreen(newScreen);
-} */
-
-
 
 /** private methods **/
 

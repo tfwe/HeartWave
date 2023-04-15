@@ -17,7 +17,8 @@ SOURCES += \
     src/qcustomplot.cpp \
     src/session.cpp \
     src/sessionsummary.cpp \
-    src/settings.cpp
+    src/settings.cpp \
+    src/summaryscreen.cpp
 
 HEADERS += \
     include/defs.h \
@@ -27,7 +28,8 @@ HEADERS += \
     include/qcustomplot.h \
     include/session.h \
     include/sessionsummary.h \
-    include/settings.h
+    include/settings.h \
+    include/summaryscreen.h
 
 FORMS += \
     forms/mainwindow.ui

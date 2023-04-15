@@ -6,11 +6,12 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     // create ui objects
+    qInfo() << "create ui objects";
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
     session = new Session(this, ui->session);
-    //sessionSummary = new SessionSummary(this, ui->sessionSummary);
-    history = new History(this, ui->history, ui->sessionSummary);
+    summaryScreen = new SummaryScreen(ui->summaryScreen);
+    history = new History(this, ui->history, ui->summaryScreen);
     settings = new Settings(this, ui->settings);
 
     updateScreen("Blank");
@@ -33,7 +34,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->powerButton->setIconSize(QSize(64, 64));
     ui->toggleHeart->setIcon(QIcon(":/icons/toggle-heart"));
     ui->toggleHeart->setIconSize(QSize(64, 64));
-    ui->cable->setPixmap(QPixmap::fromImage(QImage(":/icons/cable")));
+    ui->cable->setIcon(QIcon(":/icons/cable"));
+    ui->cable->setIconSize(QSize(64, 64));
     ui->redLight->setPixmap(QPixmap::fromImage(QImage(":/icons/red-off")));
     ui->blueLight->setPixmap(QPixmap::fromImage(QImage(":/icons/blue-off")));
     ui->greenLight->setPixmap(QPixmap::fromImage(QImage(":/icons/green-off")));
@@ -67,6 +69,8 @@ MainWindow::MainWindow(QWidget *parent)
             [this] { this->buttonPressed("Return"); });
     connect(ui->menuButton, &QPushButton::clicked,
             [this] { this->buttonPressed("Menu"); });
+    connect(ui->cable, &QPushButton::clicked,
+            [this] { this->buttonPressed("Battery"); });
     connect(ui->toggleHeart, &QPushButton::clicked,
             [this] {this->buttonPressed("Toggle Heart"); });
 
@@ -74,11 +78,10 @@ MainWindow::MainWindow(QWidget *parent)
     qInfo() << "back-end to ui";
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
     connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
-    //connect(sessionSummary, &SessionSummary::updateScreen, this, &MainWindow::updateScreen);
+    connect(summaryScreen, &SummaryScreen::updateScreen, this, &MainWindow::updateScreen);
     connect(history, &History::updateScreen, this, &MainWindow::updateScreen);
     connect(settings, &Settings::updateScreen, this, &MainWindow::updateScreen);
     connect(session, &Session::updateCoherence, this, &MainWindow::updateCoherence);
-    // TODO: connect updateBattery
 
     // back-end to back-end
     qInfo() << "back-end to back-end";
@@ -103,7 +106,6 @@ MainWindow::~MainWindow()
 
 /* slots */
 
-
 void MainWindow::buttonPressed(QString button) {
     qInfo() << button << "pressed";
 
@@ -114,17 +116,19 @@ void MainWindow::buttonPressed(QString button) {
     }
     else if (currentScreen == ui->session) {
         session->buttonPressed(button);
-        //history->intsHistory.push_back(1); //for testing history UI - remove later
     }
     else if (currentScreen == ui->settings) {
         settings->buttonPressed(button);
     }
     else if (currentScreen == ui->history) {
-        // history is the active screen
-        //qDebug() << "THIS HIS1";
         history->buttonPressed(button);
     }
+    else if (currentScreen == ui->summaryScreen) {
+        summaryScreen->buttonPressed(button);
+    }
 
+    // TODO: is there a way that this can be implemented in the history class?
+    // e.g. when leaving the history screen to go back to the main menu?
     if (button == "Return") {
         history->initHistory();
     }
@@ -183,10 +187,9 @@ void MainWindow::updateScreen(QString newScreen) {
     else if (newScreen == "History") {
         ui->screen->setCurrentWidget(ui->history);
     }
-// also need session info to display -> how to implement that?
-//    else if (newScreen == "SessionSummary") {
-//        ui->screen->setCurrentWidget(ui->sessionSummary);
-//    }
+    else if (newScreen == "SessionSummary") {
+        ui->screen->setCurrentWidget(ui->summaryScreen);
+    }
     else if (newScreen == "Settings") {
         ui->screen->setCurrentWidget(ui->settings);
     }

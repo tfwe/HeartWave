@@ -2,7 +2,7 @@ QMainWindow {
     background-color: white;
 }
 
-QPushButton, QGroupBox, QGraphicsView {
+QPushButton, QGraphicsView {
     color: black;
     background-color: white;
     border: 0px solid black;

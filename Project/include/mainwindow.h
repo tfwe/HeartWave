@@ -2,14 +2,13 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QGraphicsScene>
-#include <QGraphicsView>
-#include <QGroupBox>
 
+#include "defs.h"
 #include "menu.h"
 #include "session.h"
 #include "include/settings.h"
 #include "history.h"
+#include "summaryscreen.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -46,7 +45,7 @@ private:
 
     Menu* menu;
     Session* session;
-    SessionSummary* sessionSummary;
+    SummaryScreen* summaryScreen;
     History* history;
     Settings* settings;
 

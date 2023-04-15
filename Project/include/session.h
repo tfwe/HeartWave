@@ -33,7 +33,6 @@ private:
     QLabel *heartRateIcon;
     QLabel *batteryIcon;
     QSlider* breathPacer;
-    QProgressBar* breathPacer2;
     QCustomPlot* graph;
     QLabel* sessionLength;
     QLabel* sessionAchievement;

@@ -2,7 +2,7 @@
 #define SETTINGS_H
 
 #include "defs.h"
-#include "history.h"
+#include "../include/history.h"
 
 class Settings : public QObject
 {

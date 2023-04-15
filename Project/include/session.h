@@ -29,6 +29,7 @@ private:
     QWidget *ui_session;
     QLabel *heartRateIcon;
     QSlider* breathPacer;
+    QProgressBar* breathPacer2;
     QCustomPlot* graph;
     bool heartRateDetected = true;
 

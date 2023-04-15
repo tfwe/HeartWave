@@ -29,6 +29,7 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
 
     // breath pacer slider
     breathPacer = ui_session->findChild<QSlider*>("breathPacer");
+    breathPacer->setEnabled(false);
 }
 
 
@@ -66,6 +67,8 @@ void Session::endSession() {
     graph->graph(0)->setData(graphXAxis, HRVData);
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
+    breathPacer->setSliderPosition(0);
+
 }
 
 void Session::buttonPressed(QString button) {

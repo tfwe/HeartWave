@@ -30,12 +30,18 @@ psw: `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`
 - Carlo Flores
   - Use Cases
   - Sequence Diagrams
+  - Session
 - Émile Greer
   - UI
+  - History
+  - Settings
 - Kyle Welsh
+  - Session
   - Tracability matrix
   - README
 - Vikrant Kumar
+  - History
+  - SessionHistory
   - Use Cases
   - Sequence Diagrams
 
@@ -43,7 +49,6 @@ psw: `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`
 ## File Organization
 - Documentation
   - Sequence Diagrams
-    -
   - COMP 3004 - HeartWave UML.svg
 - Project
   - forms

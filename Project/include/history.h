@@ -6,6 +6,7 @@
 #include <string>
 #include <iostream>
 #include "session.h"
+#include "summaryscreen.h"
 
 class History : public QObject
 {
@@ -18,6 +19,7 @@ public:
 
 signals:
     void updateScreen(QString);
+    void sendToSumScreen(SessionSummary*);
 
 public slots:
     void buttonPressed(QString);

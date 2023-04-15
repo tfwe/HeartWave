@@ -92,6 +92,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(this, &MainWindow::loseSession, session, &Session::resetSession);
     connect(session, &Session::addSummaryToHistory, history, &History::addSession);
     connect(menu, &Menu::sessionStart, session, &Session::startSession);
+
+    connect(history, &History::sendToSumScreen, summaryScreen, &SummaryScreen::initialize);
+    connect(summaryScreen, &SummaryScreen::deleteSessionSum, history, &History::deleteSession);
 }
 
 MainWindow::~MainWindow()

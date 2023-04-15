@@ -724,6 +724,7 @@ public:
         returnToHistory->setMinimumSize(QSize(20, 0));
         returnToHistory->setFrameShape(QFrame::StyledPanel);
         returnToHistory->setFrameShadow(QFrame::Raised);
+        returnToHistory->setProperty("selected", QVariant(true));
         gridLayout_4 = new QGridLayout(returnToHistory);
         gridLayout_4->setObjectName(QString::fromUtf8("gridLayout_4"));
         label_12 = new QLabel(returnToHistory);

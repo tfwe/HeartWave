@@ -1,7 +1,7 @@
 #include "../include/history.h"
 
+//Constructor
 History::History(QObject *parent) : QObject(parent) {}
-
 History::History(QObject *parent, QWidget *ui_history, QWidget *ui_sessionSummary) :
     QObject(parent), ui_sessionSummary(ui_sessionSummary)
 {
@@ -21,6 +21,7 @@ History::History(QObject *parent, QWidget *ui_history, QWidget *ui_sessionSummar
 
 History::History() {}
 
+//Initialize history page and display content
 void History::initHistory(){
     clearAll();
     qDebug()<<sessionHistory.size();
@@ -35,7 +36,6 @@ void History::initHistory(){
         for(int i=0; i < sessionHistory.size(); i++){
             QFrame *add = new QFrame();
             QString date = " "+sessionHistory.at(i)->getDate()->toString();
-            //QLabel *t1 = new QLabel(" S"+QString::number(i), add);
             QLabel *t1 = new QLabel(date, add);
             //t1->setAlignment(Qt::AlignHCenter);
             add->setFixedHeight(45);
@@ -50,12 +50,12 @@ void History::initHistory(){
                 scrollHistory->ensureWidgetVisible(add,50,50);
             }
         }
-
         scrollHistory->show();
         layoutHistory->setAlignment(Qt::AlignTop);
     }
 }
 
+//Clears all data on history page
 void History::clearAll(){
     qDebug()<<"CLEAR ALL";
     QList<QLabel*> allLabels = scrollHistory->findChildren<QLabel*>();
@@ -69,6 +69,7 @@ void History::clearAll(){
     }
 }
 
+//Handles button presses on history page
 void History::buttonPressed(QString button) {
     qDebug() << "ARROW PRESSED IN HISTORY" << button;
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
@@ -105,6 +106,7 @@ void History::buttonPressed(QString button) {
     }
 }
 
+//Updates current data selected
 void History::updateSelected(QFrame *s) {
     if (selectedOption == s) { // nothing has changed
         return;
@@ -120,7 +122,7 @@ void History::updateSelected(QFrame *s) {
     selectedOption = s;
 }
 
-
+//Gets current data selected
 QFrame* History::getSelected(){
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     foreach (QFrame *f, allFrames) {
@@ -131,6 +133,7 @@ QFrame* History::getSelected(){
     return nullptr;
 }
 
+//Gets index of element in array
 int History::getIndex(QFrame* frame){
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     for(int i=0; i < allFrames.size(); ++i){
@@ -142,11 +145,13 @@ int History::getIndex(QFrame* frame){
     return -1; // to get rid of warning
 }
 
+//Adds session summary to array
 void History::addSession(SessionSummary* sess){
     sess->setId(sessionHistory.size());
     sessionHistory.push_back(sess);
 }
 
+//Deletes session summary in array
 void History::deleteSession(SessionSummary* sess){
     for(int i=0; i < sessionHistory.size(); ++i){
         if(sessionHistory.at(i)->getSessionID() == sess->getSessionID()){
@@ -156,10 +161,10 @@ void History::deleteSession(SessionSummary* sess){
     initHistory();
 }
 
+//Clears all elements in history array
 void History::deleteHistory(){
     sessionHistory.clear();
 }
 
-SessionSummary* History::getSession(int id){}
 
 

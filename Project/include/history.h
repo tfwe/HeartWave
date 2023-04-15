@@ -16,7 +16,6 @@
  *  layoutHistory:
  *  sessionHistory:
  *  selectedOption: the frame that is currently selected (needed for button logic)
- *  time:
  *  ui_sessionSummary:
  *
  * Methods:
@@ -46,14 +45,9 @@ public slots:
     int getIndex(QFrame* frame);
     void initHistory();
     void clearAll();
-
     void addSession(SessionSummary* sess);
     void deleteSession(SessionSummary* sess);
-
     void deleteHistory();
-
-    SessionSummary* getSession(int);
-
 
 private:
     QWidget* uiHistory;
@@ -61,8 +55,6 @@ private:
     QVBoxLayout* layoutHistory;
     QVector<SessionSummary*> sessionHistory;
     QFrame* selectedOption;
-    QTimer* time;
-
     QWidget* ui_sessionSummary; // needed to display data
 
     // private methods

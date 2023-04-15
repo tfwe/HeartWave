@@ -20,6 +20,7 @@ public:
 
 signals:
     void updateScreen(QString);
+    void sessionStart();
 
 private:
     QWidget *ui_menu;

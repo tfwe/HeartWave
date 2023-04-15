@@ -70,6 +70,7 @@ void Settings::buttonPressed(QString button) {
             breathTimeValue->setText(QString::number(value));
             emit breathTime(value);
             emit settingFactoryReset();
+            emit factoryResetSession(false);
         }
         else if (button == "Return") {
             emit updateScreen("Menu");

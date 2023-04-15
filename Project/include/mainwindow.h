@@ -30,12 +30,13 @@ public slots:
 
     // received from back-end
     void updateCoherence(QString);
-    void updateBattery();
     void changePowerStatus();
     void updateScreen(QString);
 
     void factoryReset();
 
+signals:
+    void loseSession(bool);
 
 private:
     Ui::MainWindow *ui;
@@ -50,8 +51,6 @@ private:
     Settings* settings;
 
     bool on = false; // is the device on or off
-    // TODO: move battery level to session
-    int batteryLevel = 100; // when it drops to 0 device powers off and can't be powered back on until plugged in to charge
 
     // private methods
     void coherenceLight(QString);

@@ -22,7 +22,7 @@ signals:
     void updateScreen(QString);
 
     void settingFactoryReset();
-
+    void factoryResetSession(bool);
 
 private:
     QWidget *ui_settings; // settings screen

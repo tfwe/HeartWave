@@ -12,6 +12,9 @@ public:
     explicit Session(QObject *parent = nullptr);
     Session(QObject*, QWidget*); // this is the one currently being used in mainwindow constructor
 
+    //getters
+    int getBatteryLevel();
+
 signals:
     void updateScreen(QString);
     void updateCoherence(QString); // to change the lights on the device (valid strings are "Low", "Med", "High", "Off")
@@ -20,7 +23,7 @@ signals:
 public slots:
     void startSession();
     void endSession();
-    int getSessionID() { return id; }
+    void resetSession(bool);
     void buttonPressed(QString);
     void timerTrigger();
     void updateBreathLength(int);
@@ -28,20 +31,27 @@ public slots:
 private:
     QWidget *ui_session;
     QLabel *heartRateIcon;
+    QLabel *batteryIcon;
     QSlider* breathPacer;
     QProgressBar* breathPacer2;
     QCustomPlot* graph;
+    QLabel* sessionLength;
+    QLabel* sessionAchievement;
+    QLabel* currentCoherence;
     bool heartRateDetected = true;
+    int batteryLevel = 120;
 
     int breathLength = 10;
     int breathCounter = 1;
     int breathDirection = 1; //either 1 or -1 to add every time to breathCounter value (slider)
 
-    QTimer *timer;
+    QTimer* timer;
     int numDataPoints;
     QTime* runTime;
     QVector<double> HRVData;
     QVector<double> coherenceData;
+    double averageCoherence;
+    int achievementScore;
 
     double HRVInputData [200] =
     {84.1218683, 71.47864202, 63.87429302, 74.33053116, 82.09204908, 72.56269707, 72.81695977, 83.95128512, 60.53757046, 81.12549021, 80.94982937, 74.75022073, 76.87240178, 69.21939489, 67.73252151, 66.9228123, 78.13140762, 75.67454719, 68.41503922, 59.6217498, 68.6203091, 76.29407138, 72.75568068, 78.33822181, 92.9963927, 72.13301318, 98.82207981, 110.8415245, 76.60761647, 80.84972142, 76.62997257, 66.96686712, 84.54271685, 90.06937102, 77.23717339, 71.91811856, 69.21907997, 77.128743, 72.6801499, 84.55637466,
@@ -58,22 +68,12 @@ private:
      1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
     QVector<double> graphXAxis;
 
-    //% time in different coherance levels. average coherence, length of session, achievement score.
-    int id; // what's id for?
-    double percentageTimeHigh;
-    double percentageTimeMedium;
-    double percentageTimeLow;
-
-    double averageCoherence;
-    int sessionLengthSeconds;
-    int achievementScore;
-
     // private methods
+    void updateCurrentCoherence();
     double readNewHRV();
     double readNewCoherence();
     double calculateNewCoherence();
     double calculateAverage();
-    void calculatePercentages(QVector<double>);
     double calculateAchievementScore();
 };
 

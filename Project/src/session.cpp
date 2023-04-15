@@ -15,7 +15,7 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     timer = new QTimer(this);
     connect (timer, SIGNAL(timeout()), this, SLOT(timerTrigger()));
     numDataPoints = 0;
-    runTime = new QTime(0,0);
+    runTime = new QTime(0,0,1);
 
     // setup for graph
     // should have a graph variable, instead of finding multiple times
@@ -24,24 +24,32 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     graph->xAxis->setRange(0,1);
     graph->yAxis->setRange(55,115);
 
-    // heart rate icon
+    // heart rate and battery icons
     heartRateIcon = ui_session->findChild<QLabel*>("heart");
+    batteryIcon = ui_session->findChild<QLabel*>("battery");
 
     // breath pacer slider
     breathPacer = ui_session->findChild<QSlider*>("breathPacer");
     breathPacer->setEnabled(false);
+
+    //session stats
+    sessionLength = ui_session->findChild<QLabel*>("lengthValue");
+    sessionAchievement = ui_session->findChild<QLabel*>("achievementValue");
+    currentCoherence = ui_session->findChild<QLabel*>("coherenceValue");
 }
 
 
 /* slots */
 
 void Session::startSession() {
-    breathPacer->setMaximum(breathLength/2);
-    breathPacer->setMinimum(0);
-    qInfo("-----------Timer starting");
-    timer->start(1000); // milliseconds
+    if(heartRateDetected){
+        breathPacer->setMaximum(breathLength/2);
+        breathPacer->setMinimum(0);
+        timer->start(1000); // milliseconds
 
-    emit updateCoherence("Low");
+        emit updateCoherence("Low");
+    }
+
 }
 
 //Stop timer, add summary to history
@@ -56,8 +64,17 @@ void Session::endSession() {
 
     //display session summary here
 
+    resetSession(false);
+}
+
+//reset session page for next session run
+void Session::resetSession(bool isOff){
+    if(isOff){
+        timer->stop();
+    }
+
     numDataPoints = 0;
-    runTime = new QTime(0,0);
+    runTime = new QTime(0,0,1);
     HRVData.clear();
     coherenceData.clear();
     graphXAxis.clear();
@@ -68,7 +85,6 @@ void Session::endSession() {
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
     breathPacer->setSliderPosition(0);
-
 }
 
 void Session::buttonPressed(QString button) {
@@ -78,10 +94,7 @@ void Session::buttonPressed(QString button) {
         timer->stop();
     }
     else if(button == "Circle"){
-        if(!timer->isActive()){
-            startSession();
-        }
-        else{
+        if(timer->isActive()){
             endSession();
         }
     }
@@ -113,42 +126,33 @@ void Session::timerTrigger(){
     }
     breathCounter += breathDirection;
 
+    //HRV and coherence data are collected/calcualted
     HRVData.append(readNewHRV());
-    if(numDataPoints % 5 == 0 && numDataPoints > 0) {
-        //Want to use your own coherence data?
-        //coherenceData.append(readNewCoherence());
-        //ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
+    if(numDataPoints % 5 == 0 && numDataPoints > 0) { updateCurrentCoherence(); } //Coherence is updated
 
-        //Calculating coherence data
-        coherenceData.append(calculateNewCoherence());
-        ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(coherenceData.last()));
+    //UI is updated with session stats
+    sessionLength->setText(runTime->toString("mm:ss"));
+    sessionAchievement->setText(QString{ "%1" }.arg(calculateAchievementScore(), 4, '0', 2));
 
-        if(coherenceData.last() < 0.6){
-            emit updateCoherence("Low");
-        } else if(coherenceData.last() > 2.1){
-            emit updateCoherence("High");
-        } else{
-            emit updateCoherence("Med");
-        }
-
-
-    } //Coherence is updated
-
+    //Update graph
     graphXAxis.append(numDataPoints);
-
-    ui_session->findChild<QLabel*>("lengthValue")->setText(runTime->toString("mm:ss"));
-    ui_session->findChild<QLabel*>("achievementValue")->setText(QString::number(calculateAchievementScore()));
-
-    // have graph variable
     graph->graph(0)->setData(graphXAxis, HRVData);
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
 
+
     numDataPoints++;
     *runTime = runTime->addSecs(1);
 
-    //batteryLevel--;
-
+    //battery is drained
+    batteryLevel--;
+    if(batteryLevel == 60){
+        batteryIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-half")));
+    } else if(batteryLevel == 24){
+        batteryIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-empty")));
+    } else if(batteryLevel == 0){
+        //Power off?
+    }
 }
 
 // this will update when breath length is changed in settings screen
@@ -158,8 +162,27 @@ void Session::updateBreathLength(int value) {
     // TODO: change slider accordingly
 }
 
+int Session::getBatteryLevel() { return batteryLevel; }
+
 
 /* private methods */
+void Session::updateCurrentCoherence(){
+    //Want to use your own coherence data?
+    //coherenceData.append(readNewCoherence());
+    //ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
+
+    //Calculating coherence data
+    coherenceData.append(calculateNewCoherence());
+    currentCoherence->setText(QString{ "%1" }.arg(coherenceData.last(), 4, '0', 2));
+
+    if(coherenceData.last() < 0.6){
+        emit updateCoherence("Low");
+    } else if(coherenceData.last() > 2.1){
+        emit updateCoherence("High");
+    } else{
+        emit updateCoherence("Med");
+    }
+}
 
 double Session::readNewHRV(){
     return HRVInputData[numDataPoints];

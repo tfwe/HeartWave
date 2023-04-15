@@ -83,11 +83,12 @@ MainWindow::MainWindow(QWidget *parent)
     // back-end to back-end
     qInfo() << "back-end to back-end";
     connect(settings, &Settings::breathTime, session, &Session::updateBreathLength);
-
-    connect(session, &Session::addSummaryToHistory, history, &History::addSession);
-
     connect(settings, &Settings::settingFactoryReset, this, &MainWindow::factoryReset);
+    connect(settings, &Settings::factoryResetSession, session, &Session::resetSession);
 
+    connect(this, &MainWindow::loseSession, session, &Session::resetSession);
+    connect(session, &Session::addSummaryToHistory, history, &History::addSession);
+    connect(menu, &Menu::sessionStart, session, &Session::startSession);
 }
 
 MainWindow::~MainWindow()
@@ -145,11 +146,6 @@ void MainWindow::updateCoherence(QString level) {
     }
 }
 
-void MainWindow::updateBattery() {
-    --batteryLevel;
-}
-
-
 void MainWindow::factoryReset(){
     history->deleteHistory();
     history->initHistory();
@@ -163,9 +159,10 @@ void MainWindow::changePowerStatus() {
         on = false;
         updateScreen("Blank");
         updateCoherence("Off");
+        emit loseSession(true);
     }
     // else if (session->batteryLevel > 0) { // device is off and battery isn't empty --> turn on device
-    else if (batteryLevel > 0) {
+    else if (session->getBatteryLevel() > 0) {
         on = true;
         menu->initialize();
         updateScreen("Menu");

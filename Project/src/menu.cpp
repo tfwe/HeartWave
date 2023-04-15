@@ -45,6 +45,7 @@ void Menu::buttonPressed(QString button) {
         QString newScreen;
         if (selected == session) {
             newScreen = "Session";
+            emit sessionStart();
         }
         else if (selected == history) {
             newScreen = "History";

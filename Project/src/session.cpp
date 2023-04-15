@@ -49,7 +49,7 @@ void Session::endSession() {
     timer->stop();
     emit updateCoherence("Off");
 
-    SessionSummary* newSummary = new SessionSummary(calculateAverage(), runTime, calculateAchievementScore(), coherenceData);
+    SessionSummary* newSummary = new SessionSummary(calculateAverage(), runTime, calculateAchievementScore(), coherenceData, ui_session->parent());
 
     qInfo() << newSummary->getDate()->toString();
     emit addSummaryToHistory(newSummary);

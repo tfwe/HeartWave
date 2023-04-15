@@ -9,12 +9,12 @@ class SessionSummary : public QObject
     Q_OBJECT
 public:
     explicit SessionSummary(QObject *parent = nullptr);
-    SessionSummary(double, QTime*, double, QVector<double>);
+    SessionSummary(double, QTime*, double, QVector<double>, QObject*);
 
+    void init();
     void calculatePercentages(QVector<double>);
 
     // getters
-    QString getChallengeLevel();
     double getLowCoherenceTime();
     double getMedCoherenceTime();
     double getHighCoherenceTime();
@@ -29,18 +29,33 @@ signals:
     void updateScreen(QString);
 
 public slots:
-    //void buttonPressed(QString);
+    void buttonPressed(QString);
 
 private:
+    // attributes
     QDateTime* date;
-    QString challengeLevel = "";
     double lowCoherenceTime = 0;
     double medCoherenceTime = 0;
     double highCoherenceTime = 0;
-    double averageCoherence = 0;
-    QTime* sessionLength = 0;
-    double achievement = 0;
+    double averageCoherence ;
+    QTime* sessionLength;
+    double achievement;
+    //TODO: get rid of id?
     int id;
+
+    // ui form elements
+    QWidget* ui_sessionSummary;
+    QLabel* ui_date;
+    QLabel* ui_lowPercent;
+    QLabel* ui_medPercent;
+    QLabel* ui_highPercent;
+    QLabel* ui_averageCoherence;
+    QLabel* ui_sessionLength;
+    QLabel* ui_achievementScore;
+
+
+    // private methods
+
 
 
 };

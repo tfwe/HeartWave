@@ -2,7 +2,9 @@
 
 History::History(QObject *parent) : QObject(parent) {}
 
-History::History(QObject *parent, QWidget *ui_history) : QObject(parent) {
+History::History(QObject *parent, QWidget *ui_history, QWidget *ui_sessionSummary) :
+    QObject(parent), ui_sessionSummary(ui_sessionSummary)
+{
 
     scrollHistory = new QScrollArea(ui_history);
     scrollHistory->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
@@ -15,6 +17,8 @@ History::History(QObject *parent, QWidget *ui_history) : QObject(parent) {
     uiHistory->setLayout(layoutHistory);
     //uiHistory->setStyleSheet("background-color: #F4EEE0");
     initHistory();
+
+    // getting sessionSummary form fields
 }
 
 History::History() {}
@@ -93,10 +97,16 @@ void History::buttonPressed(QString button) {
         }
     }
     else if(button == "Circle"){
-        if(sessionHistory.size() > 0){
-            qDebug()<<"Test1";
+        if(sessionHistory.size() > 0) {
+            // TODO: use sessionSummary init() method to set up session summary screen
             frame = getSelected();
             index = getIndex(frame);
+            sessionHistory.at(index)->init();
+
+            emit updateScreen("SessionSummary");
+
+            /*
+            qDebug()<<"Test1";
             qDebug()<<"INDEX: " << index;
             qDebug()<<"SESSIONSUM DATA: DATE              = "<<sessionHistory.at((index/2))->getDate()->toString();
             qDebug()<<"                 ChallengeLevel    = "<<sessionHistory.at((index/2))->getChallengeLevel();
@@ -107,6 +117,7 @@ void History::buttonPressed(QString button) {
             qDebug()<<"                 SessionLength     = "<<sessionHistory.at((index/2))->getSessionLength()->toString("mm:ss");
             qDebug()<<"                 Achievement       = "<<sessionHistory.at((index/2))->getAchievement();
             qDebug()<<"                 ID                = "<<sessionHistory.at((index/2))->getSessionID();
+            */
         }
     }
 }
@@ -144,6 +155,8 @@ int History::getIndex(QFrame* frame){
             return i;
         }
     }
+
+    return -1; // to get rid of warning
 }
 
 void History::addSession(SessionSummary* sess){

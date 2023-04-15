@@ -10,7 +10,7 @@ MainWindow::MainWindow(QWidget *parent)
     menu = new Menu(this, ui->menu);
     session = new Session(this, ui->session);
     //sessionSummary = new SessionSummary(this, ui->sessionSummary);
-    history = new History(this, ui->history);
+    history = new History(this, ui->history, ui->sessionSummary);
     settings = new Settings(this, ui->settings);
 
     updateScreen("Blank");
@@ -128,8 +128,6 @@ void MainWindow::buttonPressed(QString button) {
         history->initHistory();
     }
     // else the screen is blank and the device is off --> ignore button press*/
-
-    updateCoherence("Red");
 }
 
 void MainWindow::updateCoherence(QString level) {

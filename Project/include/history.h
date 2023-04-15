@@ -12,7 +12,7 @@ class History : public QObject
     Q_OBJECT
 public:
     explicit History(QObject *parent = nullptr);
-    History(QObject*, QWidget*);
+    History(QObject*, QWidget*, QWidget*);
     History();
     //QVector<int> intsHistory;
 
@@ -36,13 +36,14 @@ public slots:
 
 
 private:
-    QWidget *uiHistory;
+    QWidget *uiHistory; // what is uiHistory?
     QScrollArea* scrollHistory;
     QVBoxLayout *layoutHistory;
     QVector<SessionSummary*> sessionHistory;
     QFrame *selectedOption;
     QTimer* time;
 
+    QWidget* ui_sessionSummary; // needed to display data
 
 };
 

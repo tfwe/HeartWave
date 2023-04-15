@@ -634,7 +634,7 @@
            </palette>
           </property>
           <property name="currentIndex">
-           <number>4</number>
+           <number>5</number>
           </property>
           <widget class="QWidget" name="blank"/>
           <widget class="QWidget" name="menu">
@@ -1245,7 +1245,7 @@
                </spacer>
               </item>
               <item>
-               <widget class="QLabel" name="averageCoherenceSummaryValue">
+               <widget class="QLabel" name="averageCoherenceValue">
                 <property name="text">
                  <string/>
                 </property>
@@ -1279,7 +1279,7 @@
                </spacer>
               </item>
               <item>
-               <widget class="QLabel" name="sessionLengthSummaryValue">
+               <widget class="QLabel" name="sessionLengthValue">
                 <property name="text">
                  <string/>
                 </property>
@@ -1310,7 +1310,7 @@
                </spacer>
               </item>
               <item>
-               <widget class="QLabel" name="achievementScoreSummaryValue">
+               <widget class="QLabel" name="achievementScoreValue">
                 <property name="text">
                  <string/>
                 </property>
@@ -1321,10 +1321,28 @@
             <item>
              <layout class="QHBoxLayout" name="horizontalLayout_18">
               <item>
-               <widget class="QPushButton" name="returnToHistory">
-                <property name="text">
-                 <string>Return to history</string>
+               <widget class="QFrame" name="returnToHistory">
+                <property name="minimumSize">
+                 <size>
+                  <width>20</width>
+                  <height>0</height>
+                 </size>
                 </property>
+                <property name="frameShape">
+                 <enum>QFrame::StyledPanel</enum>
+                </property>
+                <property name="frameShadow">
+                 <enum>QFrame::Raised</enum>
+                </property>
+                <layout class="QGridLayout" name="gridLayout_4">
+                 <item row="0" column="0">
+                  <widget class="QPushButton" name="label_9">
+                   <property name="text">
+                    <string>Return to history</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
                </widget>
               </item>
               <item>
@@ -1341,10 +1359,28 @@
                </spacer>
               </item>
               <item>
-               <widget class="QPushButton" name="deleteSessionSummary">
-                <property name="text">
-                 <string>Delete session</string>
+               <widget class="QFrame" name="deleteSessionSummary">
+                <property name="minimumSize">
+                 <size>
+                  <width>20</width>
+                  <height>0</height>
+                 </size>
                 </property>
+                <property name="frameShape">
+                 <enum>QFrame::StyledPanel</enum>
+                </property>
+                <property name="frameShadow">
+                 <enum>QFrame::Raised</enum>
+                </property>
+                <layout class="QGridLayout" name="gridLayout_9">
+                 <item row="0" column="0">
+                  <widget class="QPushButton" name="label_10">
+                   <property name="text">
+                    <string>Delete session</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
                </widget>
               </item>
              </layout>

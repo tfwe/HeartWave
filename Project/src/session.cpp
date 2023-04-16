@@ -174,20 +174,28 @@ void Session::updateCurrentCoherence(){
     currentCoherence->setText(QString{ "%1" }.arg(coherenceData.last(), 4, '0', 2));
 
     if(coherenceData.last() < 0.6){
+        if(firstTimeLow){
+            qInfo("Beep");
+            firstTimeLow = false;
+        }
         emit updateCoherence("Low");
     } else if(coherenceData.last() > 2.1){
+        if(firstTimeHigh){
+            qInfo("Beep");
+            firstTimeHigh = false;
+        }
         emit updateCoherence("High");
     } else{
+        if(firstTimeMed){
+            qInfo("Beep");
+            firstTimeMed = false;
+        }
         emit updateCoherence("Med");
     }
 }
 
 double Session::readNewHRV(){
     return HRVInputData[numDataPoints];
-}
-
-double Session::readNewCoherence(){
-    return coherenceInputData[numDataPoints];
 }
 
 double Session::calculateNewCoherence(){

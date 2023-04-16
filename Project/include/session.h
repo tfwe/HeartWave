@@ -9,35 +9,36 @@
  *
  * Data members:
  *  ui_session: the ui session screen object
- *  heartRateIcon:
- *  batteryIcon:
- *  breathPacer:
- *  graph:
- *  sessionLength:
- *  sessionAchievement:
- *  currentCoherence:
+ *  heartRateIcon: the heart rate detected icon
+ *  batteryIcon: the battery level indicator
+ *  breathPacer: the breath pacer slider
+ *  graph: the hrv data graph
+ *  sessionLength: the current session length ui QLabel
+ *  sessionAchievement: the current acheievement score ui QLabel
+ *  currentCoherence: the current coherence score ui QLabel
  *  heartRateDetected: to keep track of whether the sensor is working (toggled by heart button on the device)
  *  batteryLevel: the amount of battery power left
- *  breathLength:
- *  breathCounter:
- *  breathDirection:
- *  timer:
- *  numDataPoints:
- *  runTime:
- *  HRVData:
- *  coherenceData:
- *  averageCoherence:
- *  achievementScore:
- *  HRVInputData:
- *  coherenceInputData:
- *  graphXAxis:
+ *  breathLength: the length of the breath pacer
+ *  breathCounter: the current index of the breath pacer
+ *  breathDirection: whether the breath pacer is movng up or down
+ *  timer: QTimer object that triggers the session to work in real time
+ *  numDataPoints: number of HRV data points collected
+ *  runTime: length of the current session
+ *  HRVData: stores collected HRVData
+ *  coherenceData: stores collcted coherence data
+ *  HRVInputData: input data for HRV graph
+ *  graphXAxis: stores data for the graph x axis
+ *  firstTimeHigh: whether the new coherence level beep has been triggered for the high coherence level
+ *  firstTimeMid: whether the new coherence level beep has been triggered for the mid coherence level
+ *  firstTimeLow: whether the new coherence level beep has been triggered for the low coherence level
+ *
  *
  * Slots:
  *  startSession: connected to UNKNOWN, triggered when UNKNOWN
- *  endSession:
- *  resetSession:
- *  timerTrigger:
- *  updateBreathLength:
+ *  endSession: saves the current session to history
+ *  resetSession: rsets the session screen for the next run
+ *  timerTrigger: performs the real time updates for the session
+ *  updateBreathLength: changes the breath length to match the settings
  *
  * Methods:
  *  getter for battery level
@@ -89,6 +90,9 @@ private:
     QLabel* currentCoherence;
     bool heartRateDetected = true;
     int batteryLevel = 120;
+    bool firstTimeHigh = true;
+    bool firstTimeLow = true;
+    bool firstTimeMed = true;
 
     int breathLength = 10;
     int breathCounter = 1;
@@ -99,8 +103,6 @@ private:
     QTime* runTime;
     QVector<double> HRVData;
     QVector<double> coherenceData;
-    double averageCoherence;
-    int achievementScore;
 
     double HRVInputData [200] =
     {84.1218683, 71.47864202, 63.87429302, 74.33053116, 82.09204908, 72.56269707, 72.81695977, 83.95128512, 60.53757046, 81.12549021, 80.94982937, 74.75022073, 76.87240178, 69.21939489, 67.73252151, 66.9228123, 78.13140762, 75.67454719, 68.41503922, 59.6217498, 68.6203091, 76.29407138, 72.75568068, 78.33822181, 92.9963927, 72.13301318, 98.82207981, 110.8415245, 76.60761647, 80.84972142, 76.62997257, 66.96686712, 84.54271685, 90.06937102, 77.23717339, 71.91811856, 69.21907997, 77.128743, 72.6801499, 84.55637466,
@@ -112,15 +114,12 @@ private:
      76.95294044, 72.19892061, 60.53944743, 54.74104154, 68.5781049, 82.86592945, 77.34127198, 72.9313886, 87.08236357, 72.23461001, 65.63918401, 64.19280078, 63.7071113, 74.64216525, 81.39054, 59.76737691, 72.02092, 80.31412351,
      75.50588425, 70.17504049, 79.946533, 85.38548245, 60.96779068, 70.98746748, 76.5191374, 71.33077088, 68.3614352, 79.48562282, 69.75128473, 80.60783497, 80.067175, 64.96512617, 68.21662413, 64.91156674, 86.24821743, 63.65734618,
      61.16331324, 59.04148907, 68.24655349, 61.76965135, 89.82719194, 69.0053649, 72.33021186, 74.11711469, 95.31168833, 70.7213593, 73.03784986, 57.10000603, 70.00710444, 79.57466738}; //Data to be read and added to HRVData during session.
-    double coherenceInputData [40] =
-    {1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0,
-     1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, 1.0, 1.0, 3.0, 2.0, 3.0, }; //Data to be read and added to coheranceData during session.
+
     QVector<double> graphXAxis;
 
     // private methods
     void updateCurrentCoherence();
     double readNewHRV();
-    double readNewCoherence();
     double calculateNewCoherence();
     double calculateAverage();
     double calculateAchievementScore();

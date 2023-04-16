@@ -48,7 +48,6 @@ private:
 
     // private methods
     void updateSelected(QFrame*);
-    //void getData();
 };
 
 #endif // MENU_H

@@ -29,7 +29,6 @@
   - HeartWave\_UML.pdf
   - HeartWave\_Traceability\_Matrix.pdf
   - HeartWave\_Use\_Cases.pdf
-
 - Project
   - forms: mainwindow.ui
   - include: all headers
@@ -37,7 +36,7 @@
   - src: all source code
   - HeartWave.pro
 - build-HeartWave-Desktop-Debug
-  -
+  - ui\_mainwindow.h
 - .gitignore
 - README.md
 - Team Project - HeartWave.pdf

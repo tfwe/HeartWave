@@ -5,13 +5,15 @@
   - Use Cases
   - Sequence Diagrams
   - Session
+  - Traceability Matrix
+  - UML Diagram
 - Émile Greer
   - UI: device buttons, layout, stylesheet, static UI for all screens
   - Menu
   - Settings
 - Kyle Welsh
   - Session
-  - Tracability matrix
+  - Traceability matrix
   - README
 - Vikrant Kumar
   - History: dynamic UI for history screen + back-end implementation
@@ -24,7 +26,10 @@
 ## File Organization
 - Documentation
   - Sequence Diagrams
-  - COMP 3004 - HeartWave UML.svg
+  - HeartWave\_UML.pdf
+  - HeartWave\_Traceability\_Matrix.pdf
+  - HeartWave\_Use\_Cases.pdf
+
 - Project
   - forms: mainwindow.ui
   - include: all headers

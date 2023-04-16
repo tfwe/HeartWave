@@ -32,16 +32,17 @@ psw: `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`
   - Sequence Diagrams
   - Session
 - Émile Greer
-  - UI
-  - History
+  - UI: device buttons, layout, stylesheet, static UI for all screens
+  - Menu
   - Settings
 - Kyle Welsh
   - Session
   - Tracability matrix
   - README
 - Vikrant Kumar
+  - History: dynamic UI for history screen + back-end implementation
+  - SessionSummary
   - History
-  - SessionHistory
   - Use Cases
   - Sequence Diagrams
 
@@ -51,11 +52,11 @@ psw: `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`
   - Sequence Diagrams
   - COMP 3004 - HeartWave UML.svg
 - Project
-  - forms
-  - include
-  - resources
-  - src
-  -HeartWave.pro
+  - forms: mainwindow.ui
+  - include: all headers
+  - resources: .qrc file, stylesheet, icons
+  - src: all source code
+  - HeartWave.pro
 - build-HeartWave-Desktop-Debug
   -
 - .gitignore

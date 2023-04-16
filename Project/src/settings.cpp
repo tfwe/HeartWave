@@ -60,7 +60,6 @@ void Settings::buttonPressed(QString button) {
             int value = 10;
             breathTimeValue->setText(QString::number(value));
             emit breathTime(value);
-            // What's the difference between these two signals?
             emit settingFactoryReset();
             emit factoryResetSession(false);
         }

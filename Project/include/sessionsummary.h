@@ -41,10 +41,6 @@ public:
     int getSessionID();
     void setId(int);
 
-signals:
-
-public slots:
-
 private:
     // attributes
     QDateTime* date;

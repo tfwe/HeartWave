@@ -6,17 +6,15 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     // create ui objects
-    qInfo() << "create ui objects";
     ui->setupUi(this);
     menu = new Menu(this, ui->menu);
     session = new Session(this, ui->session);
-    summaryScreen = new SummaryScreen(ui->summaryScreen);
+    summaryScreen = new SummaryScreen(this, ui->summaryScreen);
     history = new History(this, ui->history, ui->summaryScreen);
     settings = new Settings(this, ui->settings);
 
     updateScreen("Blank");
 
-    qInfo() << "setup ui icons";
     // setup buttons/icons off screen
     ui->returnArrow->setIcon(QIcon(":/icons/return"));
     ui->returnArrow->setIconSize(QSize(64, 64));
@@ -49,9 +47,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->decreaseBreathTime->setPixmap(QPixmap::fromImage(QImage(":/icons/down")));
 
     /** SIGNLAS AND SLOTS **/
-    qInfo() << "setup slots and signals";
     // connecting ui button presses to back-end behaviour
-    qInfo() << "buttons";
     connect(ui->powerButton, &QPushButton::clicked, this, &MainWindow::changePowerStatus);
     connect(ui->downArrow, &QPushButton::clicked,
             [this] { this->buttonPressed("Down"); });
@@ -73,7 +69,6 @@ MainWindow::MainWindow(QWidget *parent)
             [this] {this->buttonPressed("Toggle Heart"); });
 
     // back-end sending updates to ui
-    qInfo() << "back-end to ui";
     connect(menu, &Menu::updateScreen, this, &MainWindow::updateScreen);
     connect(session, &Session::updateScreen, this, &MainWindow::updateScreen);
     connect(summaryScreen, &SummaryScreen::updateScreen, this, &MainWindow::updateScreen);
@@ -82,7 +77,6 @@ MainWindow::MainWindow(QWidget *parent)
     connect(session, &Session::updateCoherence, this, &MainWindow::updateCoherence);
 
     // back-end to back-end
-    qInfo() << "back-end to back-end";
     connect(settings, &Settings::breathTime, session, &Session::updateBreathLength);
     connect(settings, &Settings::settingFactoryReset, this, &MainWindow::factoryReset);
     connect(settings, &Settings::factoryResetSession, session, &Session::resetSession);
@@ -110,7 +104,6 @@ MainWindow::~MainWindow()
 /* slots */
 
 void MainWindow::buttonPressed(QString button) {
-    qInfo() << button << "pressed";
 
     // send button press to screen currently displayed
     QWidget* currentScreen = ui->screen->currentWidget();
@@ -130,8 +123,6 @@ void MainWindow::buttonPressed(QString button) {
         summaryScreen->buttonPressed(button);
     }
 
-    // TODO: is there a way that this can be implemented in the history class?
-    // e.g. when leaving the history screen to go back to the main menu?
     if (button == "Return") {
         history->initHistory();
     }
@@ -161,7 +152,6 @@ void MainWindow::factoryReset(){
 
 
 void MainWindow::changePowerStatus() {
-    //qInfo() << "changePowerStatus";
     if (on) { // device is on --> turn off device
         on = false;
         updateScreen("Blank");
@@ -177,7 +167,6 @@ void MainWindow::changePowerStatus() {
 }
 
 void MainWindow::updateScreen(QString newScreen) {
-    qInfo() << "update screen to" << newScreen;
     if (newScreen == "Blank") {
         ui->screen->setCurrentWidget(ui->blank);
     }

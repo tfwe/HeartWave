@@ -35,14 +35,15 @@ public:
     // public methods
     void buttonPressed(QString);
 
+    // getters
+    QFrame* getSelected();
+    int getIndex(QFrame* frame);
 
 signals:
     void updateScreen(QString);
     void sendToSumScreen(SessionSummary*);
 
 public slots:
-    QFrame* getSelected();
-    int getIndex(QFrame* frame);
     void initHistory();
     void clearAll();
     void addSession(SessionSummary* sess);

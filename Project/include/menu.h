@@ -28,8 +28,6 @@ public:
     Menu(QObject*, QWidget*);
     ~Menu();
 
-    //History sessionHistory;
-
     // public methods
     void initialize();
     void buttonPressed(QString);
@@ -48,7 +46,6 @@ private:
 
     // private methods
     void updateSelected(QFrame*);
-    //void getData();
 };
 
 #endif // MENU_H

@@ -39,9 +39,6 @@ signals:
 
 private:
     Ui::MainWindow *ui;
-    QGraphicsScene redScene;
-    QGraphicsScene blueScene;
-    QGraphicsScene greenScene;
 
     Menu* menu;
     Session* session;
@@ -53,9 +50,6 @@ private:
 
     // private methods
     void coherenceLight(QString);
-
-
-
 
 };
 #endif // MAINWINDOW_H

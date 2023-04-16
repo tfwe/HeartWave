@@ -23,14 +23,14 @@
  *  STILL WORKING ON IT
  */
 
-class SummaryScreen : public QWidget
+class SummaryScreen : public QObject
 {
     Q_OBJECT
 public:
-    explicit SummaryScreen(QWidget *parent = nullptr);
+    explicit SummaryScreen(QObject *parent = nullptr);
+    SummaryScreen(QObject*, QWidget*);
 
     // public methods
-    //void initialize(QString, QString, QString, QString, QString, QString, QString);
     void buttonPressed(QString);
 
 signals:

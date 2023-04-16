@@ -2,9 +2,11 @@
 
 /* constructor */
 
-SummaryScreen::SummaryScreen(QWidget *parent) : QWidget(parent) {
+SummaryScreen::SummaryScreen(QObject *parent) : QObject(parent) {}
+
+SummaryScreen::SummaryScreen(QObject *parent, QWidget *ui) : QObject(parent) {
     // get ui elements
-    summaryScreen = parent;
+    summaryScreen = ui;
     date = summaryScreen->findChild<QLabel*>("dateValue");
     lowPercent = summaryScreen->findChild<QLabel*>("lowPercent");
     medPercent = summaryScreen->findChild<QLabel*>("medPercent");
@@ -21,9 +23,7 @@ SummaryScreen::SummaryScreen(QWidget *parent) : QWidget(parent) {
 
 /* public methods */
 
-//void SummaryScreen::initialize(QString d, QString lc, QString mc, QString hc, QString ac, QString sl, QString a) {
 void SummaryScreen::initialize(SessionSummary* s){
-    qInfo() << "initialize summary screen"; //QString{ "%1" }.arg(s->getHighCoherenceTime(), 4, '0', 2)
     currentSum = s;
     date->setText(s->getDate()->toString());
     lowPercent->setText((QString{ "%1" }.arg(s->getLowCoherenceTime(), 4, '0', 2)) + "%");
@@ -64,7 +64,6 @@ void SummaryScreen::buttonPressed(QString button) {
 /* private methods */
 
 void SummaryScreen::updateSelected(QFrame* s) {
-    qInfo() << "update selected frame";
     if (selected == s) { // nothing has changed
         return;
     }

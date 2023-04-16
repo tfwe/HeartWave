@@ -7,6 +7,7 @@
   - Session
   - Traceability Matrix
   - UML Diagram
+  - readme
 - Émile Greer
   - UI: device buttons, layout, stylesheet, static UI for all screens
   - Menu
@@ -14,7 +15,7 @@
 - Kyle Welsh
   - Session
   - Traceability matrix
-  - README
+  - readme
 - Vikrant Kumar
   - History: dynamic UI for history screen + back-end implementation
   - SessionSummary
@@ -29,6 +30,7 @@
   - HeartWave\_UML.pdf
   - HeartWave\_Traceability\_Matrix.pdf
   - HeartWave\_Use\_Cases.pdf
+
 - Project
   - forms: mainwindow.ui
   - include: all headers
@@ -36,7 +38,7 @@
   - src: all source code
   - HeartWave.pro
 - build-HeartWave-Desktop-Debug
-  - ui\_mainwindow.h
+  -
 - .gitignore
 - README.md
 - Team Project - HeartWave.pdf

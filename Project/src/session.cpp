@@ -49,7 +49,6 @@ void Session::startSession() {
 
         emit updateCoherence("Low");
     }
-
 }
 
 //Stop timer, add summary to history
@@ -71,18 +70,26 @@ void Session::resetSession(bool isOff){
         timer->stop();
     }
 
+    //reset data
     numDataPoints = 0;
     runTime = new QTime(0,0,1);
     HRVData.clear();
     coherenceData.clear();
     graphXAxis.clear();
+
+    //reset ui
     currentCoherence->setText("0.0");
     sessionLength->setText("00.00");
     sessionAchievement->setText("0.0");
+
+    //reset graph
     graph->graph(0)->setData(graphXAxis, HRVData);
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
+
+    //reset breath pacer
     breathCounter = 1;
+    breathDirection = 1;
     breathPacer->setSliderPosition(0);
 }
 
@@ -93,9 +100,7 @@ void Session::buttonPressed(QString button) {
         timer->stop();
     }
     else if(button == "Circle"){
-        if(timer->isActive()){
-            endSession();
-        }
+        endSession();
     }
     else if (button == "Toggle Heart") {
         // heart rate sensor connected/disconnected
@@ -218,7 +223,7 @@ double Session::calculateAverage() {
     for(int i = 0; i < coherenceData.size(); i++){
         accumulator += coherenceData.at(i);
     }
-
+    if(accumulator == 0){ return 0; }
     return accumulator/coherenceData.size();
 }
 

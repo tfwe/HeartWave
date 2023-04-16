@@ -1229,7 +1229,7 @@
               <item>
                <widget class="QLabel" name="averageCoherenceSummary">
                 <property name="text">
-                 <string>Avereage coherence:</string>
+                 <string>Average coherence:</string>
                 </property>
                </widget>
               </item>

@@ -992,7 +992,7 @@ public:
         medPercent->setText(QString());
         label_5->setText(QApplication::translate("MainWindow", "High", nullptr));
         highPercent->setText(QString());
-        averageCoherenceSummary->setText(QApplication::translate("MainWindow", "Avereage coherence:", nullptr));
+        averageCoherenceSummary->setText(QApplication::translate("MainWindow", "Average coherence:", nullptr));
         averageCoherenceValue->setText(QString());
         sessionLengthSummary->setText(QApplication::translate("MainWindow", "Session length:", nullptr));
         sessionLengthValue->setText(QString());

@@ -161,7 +161,12 @@ void History::deleteSession(SessionSummary* sess){
             sessionHistory.removeAt(i);
         }
     }
-    initHistory();
+    if(sessionHistory.size() == 0){
+        emit updateScreen("Menu");
+    }
+    else{
+        initHistory();
+    }
 }
 
 //Clears all elements in history array

@@ -149,6 +149,9 @@ int History::getIndex(QFrame* frame){
 void History::addSession(SessionSummary* sess){
     sess->setId(sessionHistory.size());
     sessionHistory.push_back(sess);
+
+    emit updateScreen("SessionSummary");
+    emit sendToSumScreen(sessionHistory.last());
 }
 
 //Deletes session summary in array

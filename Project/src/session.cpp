@@ -62,8 +62,6 @@ void Session::endSession() {
     qInfo() << newSummary->getDate()->toString();
     emit addSummaryToHistory(newSummary);
 
-    //display session summary here
-
     resetSession(false);
 }
 
@@ -78,9 +76,9 @@ void Session::resetSession(bool isOff){
     HRVData.clear();
     coherenceData.clear();
     graphXAxis.clear();
-    ui_session->findChild<QLabel*>("coherenceValue")->setText("0.0");
-    ui_session->findChild<QLabel*>("lengthValue")->setText("00.00");
-    ui_session->findChild<QLabel*>("achievementValue")->setText("0.0");
+    currentCoherence->setText("0.0");
+    sessionLength->setText("00.00");
+    sessionAchievement->setText("0.0");
     graph->graph(0)->setData(graphXAxis, HRVData);
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
@@ -112,6 +110,10 @@ void Session::buttonPressed(QString button) {
 
             timer->start(1000);
         }
+    }
+    else if(button == "Battery"){
+        batteryLevel = 120;
+        batteryIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-full")));
     }
 }
 

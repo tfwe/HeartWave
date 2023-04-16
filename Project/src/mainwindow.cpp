@@ -117,7 +117,7 @@ void MainWindow::buttonPressed(QString button) {
     if (currentScreen == ui->menu) {
         menu->buttonPressed(button);
     }
-    else if (currentScreen == ui->session) {
+    else if (currentScreen == ui->session || button == "Battery") {
         session->buttonPressed(button);
     }
     else if (currentScreen == ui->settings) {

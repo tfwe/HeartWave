@@ -29,9 +29,9 @@ void SummaryScreen::initialize(SessionSummary* s){
     lowPercent->setText((QString::number(s->getLowCoherenceTime())) + "%");
     medPercent->setText((QString::number(s->getMedCoherenceTime())) + "%");
     highPercent->setText((QString::number(s->getHighCoherenceTime())) + "%");
-    averageCoherence->setText((QString::number(s->getAverageCoherence())) + "%");
+    averageCoherence->setText(QString{ "%1" }.arg(s->getAverageCoherence(), 4, '0', 2));
     sessionLength->setText((s->getSessionLength()->toString("mm:ss")));
-    achievementScore->setText((QString::number(s->getAchievement())));
+    achievementScore->setText(QString{ "%1" }.arg(s->getAchievement(), 4, '0', 2));
 
     updateSelected(returnToHistoryOption);
 }

@@ -31,6 +31,16 @@ void SessionSummary::calculatePercentages(QVector<double> data) {
     highCoherenceTime = 100 * (high/data.size());
     medCoherenceTime = 100 * (medium/data.size());
     lowCoherenceTime = 100 * (low/data.size());
+
+    if(high == 0){
+        highCoherenceTime = 0;
+    }
+    if(medium == 0){
+        medCoherenceTime = 0;
+    }
+    if(low == 0){
+        lowCoherenceTime = 0;
+    }
 }
 
 /* getters */

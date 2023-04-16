@@ -218,7 +218,7 @@ double Session::calculateAverage() {
     for(int i = 0; i < coherenceData.size(); i++){
         accumulator += coherenceData.at(i);
     }
-
+    if(accumulator == 0){ return 0; }
     return accumulator/coherenceData.size();
 }
 

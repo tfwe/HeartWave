@@ -25,6 +25,8 @@
 - Documentation
   - Sequence Diagrams
   - COMP 3004 - HeartWave UML.svg
+  - Use Cases
+  - Tracability Matrix
 - Project
   - forms: mainwindow.ui
   - include: all headers

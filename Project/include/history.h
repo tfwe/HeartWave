@@ -11,12 +11,12 @@
 /* Class purpose: displays session history. user can choose a session to display its details
  *
  * Data members:
- *  uiHistory:
- *  scrollHistory:
- *  layoutHistory:
- *  sessionHistory:
+ *  uiHistory: child ui for displaying sessions
+ *  scrollHistory: parent ui for enabling scroll
+ *  layoutHistory: formatting ui
+ *  sessionHistory: vector for storing all sessions
  *  selectedOption: the frame that is currently selected (needed for button logic)
- *  ui_sessionSummary:
+ *  ui_sessionSummary: ui for displaying session data
  *
  * Methods:
  *  buttonPressed: button logic

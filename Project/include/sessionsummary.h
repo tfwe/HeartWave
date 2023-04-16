@@ -13,6 +13,7 @@
  *  averageCoherence: the average coherence of the session
  *  sessionLength: the length of the session
  *  achievement: the achievement score of the session
+ *  id: the id of the session
  *
  * Methods:
  *  getters for all the data members
@@ -37,8 +38,8 @@ public:
     QTime* getSessionLength();
     double getAchievement();
     QDateTime* getDate();
-    int getSessionID(); // delete?
-    void setId(int); // delete?
+    int getSessionID();
+    void setId(int);
 
 signals:
 
@@ -53,9 +54,7 @@ private:
     double averageCoherence ;
     QTime* sessionLength;
     double achievement;
-    //TODO: get rid of id?
     int id;
-
 };
 
 #endif // SESSIONSUMMARY_H

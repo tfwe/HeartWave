@@ -97,7 +97,6 @@ void History::buttonPressed(QString button) {
     }
     else if(button == "Circle"){
         if(sessionHistory.size() > 0) {
-            // TODO: use summaryScreen initialize() method to set up session summary screen
             emit updateScreen("SessionSummary");
             frame = getSelected();
             index = getIndex(frame);

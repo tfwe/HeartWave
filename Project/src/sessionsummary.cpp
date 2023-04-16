@@ -53,6 +53,4 @@ QTime* SessionSummary::getSessionLength() { return sessionLength; }
 double SessionSummary::getAchievement() { return achievement; }
 QDateTime* SessionSummary::getDate() { return date; }
 int SessionSummary::getSessionID() { return id;}
-
-// TODO: can we get rid of id?
 void SessionSummary::setId(int i) { id = i; }

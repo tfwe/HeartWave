@@ -1,29 +1,3 @@
-# HeartWave
-COMP 3004 Group Project
-
-Google sheets: https://docs.google.com/spreadsheets/d/1uA1A4A2D4X4nyWvmgrk0D7UY7m4w4g8ge5LxH38SWgk/edit#gid=0
-
-
-### Quick reminder for using git
-Before you start: `git pull` (to get the most up to date versions first)
-
-When you're done working:
-
-`git add .` (if you created any new files)
-
-`git commit .`
-
-`git push`
-  
-pushing will ask you for your username and password
-
-username: `tfwe`
-
-psw: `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`
-
-
-
-********  Start of final README doc  *********
 # COMP3004 Team 19: HeartWave
 
 ## Team Members
@@ -51,6 +25,8 @@ psw: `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`
 - Documentation
   - Sequence Diagrams
   - COMP 3004 - HeartWave UML.svg
+  - Use Cases
+  - Tracability Matrix
 - Project
   - forms: mainwindow.ui
   - include: all headers
@@ -62,3 +38,6 @@ psw: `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`
 - .gitignore
 - README.md
 - Team Project - HeartWave.pdf
+
+## Design decisions
+The overall design pattern used is the Mediator. The MainWindow object serves as the mediator between the user interface (buttons presses) and the back-end logic. The device can display the following screens: blank, menu, session, summary, history, settings. Each type of screen is associated with an object (of the same name), and the MainWindow also mediates interactions between those objects, primarily via slots and signals. Any changes to what is displayed on screen is managed by the corresponding screen object, and so the mediator pattern is not strictly enforced throughout.

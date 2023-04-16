@@ -23,12 +23,12 @@ SummaryScreen::SummaryScreen(QWidget *parent) : QWidget(parent) {
 
 //void SummaryScreen::initialize(QString d, QString lc, QString mc, QString hc, QString ac, QString sl, QString a) {
 void SummaryScreen::initialize(SessionSummary* s){
-    qInfo() << "initialize summary screen";
+    qInfo() << "initialize summary screen"; //QString{ "%1" }.arg(s->getHighCoherenceTime(), 4, '0', 2)
     currentSum = s;
     date->setText(s->getDate()->toString());
-    lowPercent->setText((QString::number(s->getLowCoherenceTime())) + "%");
-    medPercent->setText((QString::number(s->getMedCoherenceTime())) + "%");
-    highPercent->setText((QString::number(s->getHighCoherenceTime())) + "%");
+    lowPercent->setText((QString{ "%1" }.arg(s->getLowCoherenceTime(), 4, '0', 2)) + "%");
+    medPercent->setText((QString{ "%1" }.arg(s->getMedCoherenceTime(), 4, '0', 2)) + "%");
+    highPercent->setText((QString{ "%1" }.arg(s->getHighCoherenceTime(), 4, '0', 2)) + "%");
     averageCoherence->setText(QString{ "%1" }.arg(s->getAverageCoherence(), 4, '0', 2));
     sessionLength->setText((s->getSessionLength()->toString("mm:ss")));
     achievementScore->setText(QString{ "%1" }.arg(s->getAchievement(), 4, '0', 2));
@@ -54,8 +54,10 @@ void SummaryScreen::buttonPressed(QString button) {
     else if (button == "Right" && selected == returnToHistoryOption) {
         updateSelected(deleteSessionOption);
     }
-    else if (button == "Return" || button == "Menu") {
+    else if (button == "Return") {
         emit updateScreen("History");
+    } else if(button == "Menu"){
+        emit updateScreen("Menu");
     }
 }
 

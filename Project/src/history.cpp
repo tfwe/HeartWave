@@ -78,7 +78,7 @@ void History::buttonPressed(QString button) {
 
     qDebug()<<allFrames.size();
 
-    if (button == "Return") {
+    if (button == "Return" || button == "Menu") {
         emit updateScreen("Menu");
     }
     else if(button == "Down"){

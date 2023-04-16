@@ -16,7 +16,7 @@
   - Session
   - Traceability matrix
   - readme
-- Vikrant Kumar
+- Vikrant Kumar (101195442)
   - History: dynamic UI for history screen + back-end implementation
   - SessionSummary
   - History

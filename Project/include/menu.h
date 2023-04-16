@@ -28,8 +28,6 @@ public:
     Menu(QObject*, QWidget*);
     ~Menu();
 
-    //History sessionHistory;
-
     // public methods
     void initialize();
     void buttonPressed(QString);

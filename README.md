@@ -1,18 +1,18 @@
 # COMP3004 Team 19: HeartWave
 
 ## Team Members
-- Carlo Flores
+- Carlo Flores (101156348)
   - Use Cases
   - Sequence Diagrams
   - Session
   - Traceability Matrix
   - UML Diagram
   - readme
-- Émile Greer
+- Émile Greer (100914184)
   - UI: device buttons, layout, stylesheet, static UI for all screens
   - Menu
   - Settings
-- Kyle Welsh
+- Kyle Welsh (101189164)
   - Session
   - Traceability matrix
   - readme
@@ -38,7 +38,6 @@
   - src: all source code
   - HeartWave.pro
 - build-HeartWave-Desktop-Debug
-  -
 - .gitignore
 - README.md
 - Team Project - HeartWave.pdf

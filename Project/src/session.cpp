@@ -82,11 +82,12 @@ void Session::resetSession(bool isOff){
     graph->graph(0)->setData(graphXAxis, HRVData);
     graph->xAxis->setRange(0,numDataPoints);
     graph->replot();
+    breathCounter = 1;
     breathPacer->setSliderPosition(0);
 }
 
 void Session::buttonPressed(QString button) {
-    if (button == "Return") {
+    if (button == "Return" || button == "Menu") {
         emit updateScreen("Menu");
 
         timer->stop();
@@ -152,8 +153,8 @@ void Session::timerTrigger(){
         batteryIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-half")));
     } else if(batteryLevel == 24){
         batteryIcon->setPixmap(QPixmap::fromImage(QImage(":/icons/battery-empty")));
-    } else if(batteryLevel == 0){
-        //Power off?
+    } else if(batteryLevel <= 0){
+        emit batteryDead();
     }
 }
 

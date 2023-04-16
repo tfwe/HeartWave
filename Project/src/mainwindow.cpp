@@ -48,8 +48,6 @@ MainWindow::MainWindow(QWidget *parent)
     ui->increaseBreathTime->setPixmap(QPixmap::fromImage(QImage(":/icons/up")));
     ui->decreaseBreathTime->setPixmap(QPixmap::fromImage(QImage(":/icons/down")));
 
-
-
     /** SIGNLAS AND SLOTS **/
     qInfo() << "setup slots and signals";
     // connecting ui button presses to back-end behaviour
@@ -95,6 +93,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(history, &History::sendToSumScreen, summaryScreen, &SummaryScreen::initialize);
     connect(summaryScreen, &SummaryScreen::deleteSessionSum, history, &History::deleteSession);
+
+    connect(session, &Session::batteryDead, this, &MainWindow::changePowerStatus);
 }
 
 MainWindow::~MainWindow()

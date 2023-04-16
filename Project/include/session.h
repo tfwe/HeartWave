@@ -69,6 +69,7 @@ signals:
     void updateCoherence(QString); // to change the lights on the device (valid strings are "Low", "Med", "High", "Off")
     void addSummaryToHistory(SessionSummary*);
     void showSummary();
+    void batteryDead();
 
 public slots:
     void startSession();

@@ -18,7 +18,6 @@ Session::Session(QObject *parent, QWidget *ui) : QObject(parent), ui_session(ui)
     runTime = new QTime(0,0,1);
 
     // setup for graph
-    // should have a graph variable, instead of finding multiple times
     graph = ui_session->findChild<QCustomPlot*>("graph");
     graph->addGraph();
     graph->xAxis->setRange(0,1);
@@ -58,7 +57,6 @@ void Session::endSession() {
 
     SessionSummary* newSummary = new SessionSummary(calculateAverage(), runTime, calculateAchievementScore(), coherenceData);
 
-    qInfo() << newSummary->getDate()->toString();
     emit addSummaryToHistory(newSummary);
 
     resetSession(false);
@@ -126,8 +124,6 @@ void Session::buttonPressed(QString button) {
 //Updates screen and data every second.
 void Session::timerTrigger(){
 
-    // should create a breathPacer variable and set the max/min in the constructor instead
-
     breathPacer->setSliderPosition(breathCounter);
     if (breathCounter == breathLength/2 || breathCounter == 0) {
         breathDirection *= -1;  // change direction
@@ -166,8 +162,6 @@ void Session::timerTrigger(){
 // this will update when breath length is changed in settings screen
 void Session::updateBreathLength(int value) {
     breathLength = value;
-
-    // TODO: change slider accordingly
 }
 
 int Session::getBatteryLevel() { return batteryLevel; }
@@ -175,10 +169,6 @@ int Session::getBatteryLevel() { return batteryLevel; }
 
 /* private methods */
 void Session::updateCurrentCoherence(){
-    //Want to use your own coherence data?
-    //coherenceData.append(readNewCoherence());
-    //ui_session->findChild<QLabel*>("coherenceValue")->setText(QString::number(readNewCoherence()));
-
     //Calculating coherence data
     coherenceData.append(calculateNewCoherence());
     currentCoherence->setText(QString{ "%1" }.arg(coherenceData.last(), 4, '0', 2));

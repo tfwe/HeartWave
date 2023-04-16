@@ -24,15 +24,12 @@ History::History() {}
 //Initialize history page and display content
 void History::initHistory(){
     clearAll();
-    qDebug()<<sessionHistory.size();
 
     if(sessionHistory.size() == 0){
-        qDebug()<<"HIST VEC EMPTY";
         QLabel *emptyHistory = new QLabel("NO SESSIONS IN HISTORY", scrollHistory);
         emptyHistory->setGeometry(120,70,400,100);
     }
     else{
-        qDebug()<<"HIST VEC NOT EMPTY";
         for(int i=0; i < sessionHistory.size(); i++){
             QFrame *add = new QFrame();
             QString date = " "+sessionHistory.at(i)->getDate()->toString();
@@ -57,7 +54,6 @@ void History::initHistory(){
 
 //Clears all data on history page
 void History::clearAll(){
-    qDebug()<<"CLEAR ALL";
     QList<QLabel*> allLabels = scrollHistory->findChildren<QLabel*>();
     foreach (QLabel *l, allLabels) {
         l->deleteLater();
@@ -75,8 +71,6 @@ void History::buttonPressed(QString button) {
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     QFrame* frame;
     int index;
-
-    qDebug()<<allFrames.size();
 
     if (button == "Return" || button == "Menu") {
         emit updateScreen("Menu");

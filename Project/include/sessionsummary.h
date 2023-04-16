@@ -37,8 +37,8 @@ public:
     QTime* getSessionLength();
     double getAchievement();
     QDateTime* getDate();
-    int getSessionID(); // delete?
-    void setId(int); // delete?
+    int getSessionID();
+    void setId(int);
 
 signals:
 
@@ -53,7 +53,6 @@ private:
     double averageCoherence ;
     QTime* sessionLength;
     double achievement;
-    //TODO: get rid of id?
     int id;
 
 };

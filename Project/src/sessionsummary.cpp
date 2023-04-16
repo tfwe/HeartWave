@@ -43,7 +43,7 @@ void SessionSummary::calculatePercentages(QVector<double> data) {
     }
 }
 
-/* getters */
+/* getters + setters */
 
 double SessionSummary::getLowCoherenceTime() { return lowCoherenceTime; }
 double SessionSummary::getMedCoherenceTime() { return medCoherenceTime; }
@@ -54,5 +54,4 @@ double SessionSummary::getAchievement() { return achievement; }
 QDateTime* SessionSummary::getDate() { return date; }
 int SessionSummary::getSessionID() { return id;}
 
-// TODO: can we get rid of id?
 void SessionSummary::setId(int i) { id = i; }

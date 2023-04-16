@@ -31,7 +31,6 @@ public:
     SummaryScreen(QObject*, QWidget*);
 
     // public methods
-    //void initialize(QString, QString, QString, QString, QString, QString, QString);
     void buttonPressed(QString);
 
 signals:

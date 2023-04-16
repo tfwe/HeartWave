@@ -123,8 +123,6 @@ void MainWindow::buttonPressed(QString button) {
         summaryScreen->buttonPressed(button);
     }
 
-    // TODO: is there a way that this can be implemented in the history class?
-    // e.g. when leaving the history screen to go back to the main menu?
     if (button == "Return") {
         history->initHistory();
     }
@@ -154,7 +152,6 @@ void MainWindow::factoryReset(){
 
 
 void MainWindow::changePowerStatus() {
-    //qInfo() << "changePowerStatus";
     if (on) { // device is on --> turn off device
         on = false;
         updateScreen("Blank");

@@ -67,7 +67,6 @@ void History::clearAll(){
 
 //Handles button presses on history page
 void History::buttonPressed(QString button) {
-    qDebug() << "ARROW PRESSED IN HISTORY" << button;
     QList<QFrame*> allFrames = scrollHistory->findChildren<QFrame*>();
     QFrame* frame;
     int index;
